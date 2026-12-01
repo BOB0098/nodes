@@ -6,6 +6,14 @@ on:
     # GitHub 的 cron 在整点前后延迟最严重，偏移 17 分钟能显著降低迟到/丢执行概率
     - cron: '17 */3 * * *'
   workflow_dispatch:
+    inputs:
+      # P1：缩水保护保留比例（默认 0.5）。隔离后条数低于上一版该比例
+      # 时恢复上一版并标记降级发布；sanitize_public.py 与
+      # check_consistency.py 经 MIN_RETAIN_RATIO 环境变量读取。
+      min_retain_ratio:
+        description: "缩水保护保留比例（默认 0.5）"
+        required: false
+        default: "0.5"
 
 permissions:
   contents: write
@@ -171,10 +179,27 @@ jobs:
       # P22 发布门禁之一：公开产物脱敏审计。若某个脚本改了输出字段，把带
       # uuid/password 的完整 URI 或明文 token 写进 data/*.json 或页面，
       # 这里命中即中断——异常凭据不会进公开仓库。
+      # P1：命中不再直接中断整轮——先写 --report 命中清单（只含文件与类型，
+      # 已隐藏内容），下一步隔离坏节点后降级发布；洗不干净的由隔离步退出码 1 拦下。
       - name: 公开产物脱敏审计
         if: steps.gate.outputs.skip != 'true'
         # P27：--git 让 git 全历史令牌检查也成为发布门禁（checkout 带历史）
-        run: python3 audit_privacy.py --git
+        run: python3 audit_privacy.py --git --report data/audit_report.json || echo "审计命中，转入隔离处理"
+
+      # P1：隔离坏节点 + 降级发布。审计命中时只剔除命中的条目，其余照常发布；
+      # 剔除后不到上一版 min_retain_ratio 时恢复上一版并标记 degraded；
+      # 重审计仍命中则退出 1，硬底线不变。
+      - name: 隔离坏节点并降级发布
+        if: steps.gate.outputs.skip != 'true'
+        env:
+          MIN_RETAIN_RATIO: ${{ inputs.min_retain_ratio }}
+        run: python3 sanitize_public.py --from-audit data/audit_report.json
+
+      # 隔离改了 nodes.json / index.html，构建清单的产物哈希已过期，重钉一次。
+      # 台账仍是本轮的完整台账，重跑只更新产物哈希，不放宽阶段校验。
+      - name: 重新生成构建清单
+        if: steps.gate.outputs.skip != 'true'
+        run: python3 build_manifest.py --write
 
       # 发布门禁：页面、数据、订阅、状态必须同一轮同一个数，且产物哈希
       # 与 manifest 吻合。旧版时间正则认不出「2026-11-25 14:15」，把相差
@@ -183,6 +208,8 @@ jobs:
       # 远端保留上一版可用产物。
       - name: 一致性检查
         if: steps.gate.outputs.skip != 'true'
+        env:
+          MIN_RETAIN_RATIO: ${{ inputs.min_retain_ratio }}
         run: python3 check_consistency.py
 
       - name: 提交更新
