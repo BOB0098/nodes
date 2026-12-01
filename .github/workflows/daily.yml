@@ -7,7 +7,13 @@ on:
     - cron: '17 */3 * * *'
   workflow_dispatch:
     inputs:
-      # P1：缩水保护保留比例（默认 0.5）。隔离后条数低于上一版该比例
+      # P4：每榜上限（默认 200）。picks.py 经 NODES_TOP_N 环境变量读取，
+      # 榜单、订阅、页面共用同一上限；手动触发时可临时调大/调小。
+      top_n:
+        description: "每榜上限（默认 200）"
+        required: false
+        default: "200"
+      # P1/P4：缩水保护保留比例（默认 0.5）。隔离后条数低于上一版该比例
       # 时恢复上一版并标记降级发布；sanitize_public.py 与
       # check_consistency.py 经 MIN_RETAIN_RATIO 环境变量读取。
       min_retain_ratio:
@@ -138,6 +144,8 @@ jobs:
 
       - name: 生成优选榜单
         if: steps.gate.outputs.skip != 'true'
+        env:
+          NODES_TOP_N: ${{ inputs.top_n }}
         run: python3 picks.py && python3 run_ledger.py mark picks
 
       # P28：每轮追加一行真实的分数分布观测，攒够 7 个自然日再评估 best
@@ -212,6 +220,13 @@ jobs:
           MIN_RETAIN_RATIO: ${{ inputs.min_retain_ratio }}
         run: python3 check_consistency.py
 
+      # P5：用本轮 data/*.json 的数字刷新 README 顶部状态表，并写
+      # health_report.md。数字不变时脚本不碰文件，不会凭空制造提交。
+      # 放在一致性检查之后：脚本失败则整轮不提交，远端保留上一版。
+      - name: 刷新 README 状态表
+        if: steps.gate.outputs.skip != 'true'
+        run: python3 readme_status.py
+
       - name: 提交更新
         if: steps.gate.outputs.skip != 'true'
         run: |
@@ -222,7 +237,7 @@ jobs:
           # docs/P4-source-quality.md 与 docs/P19-governance.md 每轮分别由 score.py / governance.py 重写，随数据一起提交
           # data/build_manifest.json 由本轮 build_manifest.py 生成，必须与产物同提交，
           # 否则下一轮一致性检查会拿旧哈希比新数据，把正常更新误判成篡改。
-          git add index.html data/ docs/P4-source-quality.md docs/P19-governance.md docs/P20-subscriptions.md
+          git add index.html data/ README.md health_report.md docs/P4-source-quality.md docs/P19-governance.md docs/P20-subscriptions.md
           if git diff --cached --quiet; then
             echo "内容无变化，不提交"
             exit 0
