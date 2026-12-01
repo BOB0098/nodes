@@ -61,6 +61,31 @@ REASON = {
 _UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
                       r"[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
 
+# 名字里混进凭据的清洗（Step 19 六连败根因，2026-11-30 定位）：
+# 上游个别 hysteria2 URI 把查询参数错写进了 # 片段，例如
+#   hysteria2://<uuid>@host:port?sni=...#&obfs=salamander&obfs-password=<真口令>#️⃣6@oneclick
+# 解析后名字就带着真实口令；名字会原样写进公开的 data/nodes.json 与
+# picks.json，脱敏审计（audit_privacy.py 的凭据字段规则）命中即拦下整轮
+# 发布。审计本身没错——真口令确实不能进公开仓库——所以修解析层，不动审计。
+# 做法：名字含 password=/passwd=/token=/secret=/api-key= 等凭据键时，只保留
+# 最后一个 # 之后的干净片段（如 6@oneclick）；没有干净片段就用“协议+节点”
+# 兜底。指纹 FP_KEYS 不含 name，清洗不影响节点历史连续性。
+_CRED_IN_NAME_RE = re.compile(
+    r"(?i)(?:password|passwd|pwd|token|api[-_]?key|access[-_]?key|"
+    r"client[-_]?secret|secret|auth)\s*[:=]"
+)
+
+
+def _clean_name(name, proto=""):
+    if not name:
+        return ""
+    if _CRED_IN_NAME_RE.search(name):
+        tail = name.rsplit("#", 1)[-1].strip()
+        if tail and not _CRED_IN_NAME_RE.search(tail):
+            return tail
+        return f"{proto}节点" if proto else "节点"
+    return name
+
 
 def _b64d(s):
     """宽松 base64 解码：补 padding、兼容 -_ 与无 padding。"""
@@ -711,6 +736,9 @@ def _finalize(nodes, rejects=None):
     """补齐 uri / fp / addr；丢弃回环、私有地址与无地址条目。"""
     out = []
     for n in nodes:
+        # 先清洗名字：再往下的隔离区记录、指纹、订阅重建都会用到它，
+        # 含凭据的名字绝不能再流进 data/quarantine.json 等公开产物。
+        n["name"] = _clean_name(n.get("name") or "", n.get("type") or "")
         if "network" in n and not isinstance(n["network"], str):
             if rejects is not None:
                 rejects.append({"kind": "node", "type": n.get("type") or "",
