@@ -50,6 +50,7 @@ UA = "clash.meta"
 GROUPS = [
     ("all", "全部节点", lambda n, s, c: True),
     ("best", "优选（本轮通过，不在连续失败中）", None),
+    ("verified", "验证通过（稳定 + 本轮通过）", None),
     ("stable", "稳定（测过 ≥3 次、成功率 ≥80%）", None),
     ("lowlat", f"低延迟（≤{LOWLAT_MS}ms）", None),
     ("fast", f"高速（≥{FAST_BPS // 1000}KB/s）", None),
@@ -63,7 +64,7 @@ GROUPS = [
 ]
 
 # 由 picks.json 决定成员的分组
-PICK_GROUPS = {"best", "stable", "lowlat", "fast"}
+PICK_GROUPS = {"best", "verified", "stable", "lowlat", "fast"}
 
 
 def select(key, pred, nodes, ck, sc, pick_sets=None, pick_order=None):

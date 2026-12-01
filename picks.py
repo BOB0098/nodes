@@ -48,7 +48,14 @@ LOWLAT_MS = 300
 # 免费节点测速 P50 约 400KB/s；1MB/s 约在前 20%
 FAST_BPS = 1_000_000
 MIN_TRIES = 2          # 榜单最低样本量：一次成功可能只是运气
-LIMIT = 200            # 每榜上限，页面/订阅都用不完
+# 每榜上限。workflow_dispatch 输入 top_n 经环境变量传入（默认 200，
+# 与订阅、页面共用同一上限，改一处三处都变，不会出现榜单 200、订阅 50）。
+try:
+    LIMIT = int(os.environ.get("NODES_TOP_N") or 200)
+except ValueError:
+    LIMIT = 200
+if not (1 <= LIMIT <= 1000):
+    LIMIT = 200
 HIST_KEEP_DAYS = 7     # 历史候选的最近成功窗口
 
 
@@ -198,6 +205,15 @@ def build(check=None, hist=None, scores=None, full=None, today=None):
             and r["stability"] != "poor" and r["now_ok"]]
     best.sort(key=lambda r: (-(r["score"] or 0), -(r["rate"] or 0), r["fp"]))
 
+    # P4 验证通过档：复用“稳定”规则（测过 ≥3 次、成功率 ≥80%、无连续失败）
+    # 再加“本轮检测通过”。本档是给“先给我几十个最稳的”用的最小开箱档。
+    # 注意：任务书原口径里的“国内可直连”没有节点级探针——流水线只在海外
+    # runner 上做 mihomo 真握手，没有国内视角的连通性数据；这里不伪造
+    # 一个“国内可达”字段，先按“稳定 + 本轮通过”出档，口径如实写在 basis
+    # 里。后续若加国内探针，再把条件补进来。
+    verified = [r for r in rows if r["stability"] == "stable" and r["now_ok"]]
+    verified.sort(key=lambda r: (-r["rate"], -r["tries"], r["ms"] or 9999, r["fp"]))
+
     basis = {
         "stable": {
             "title": "稳定",
@@ -219,12 +235,18 @@ def build(check=None, hist=None, scores=None, full=None, today=None):
             "rule": "本轮检测通过，且不在「连续失败」状态",
             "order": "评分 ↓ → 成功率 ↓",
         },
+        "verified": {
+            "title": "验证通过",
+            "rule": "稳定规则（测过 ≥3 次且成功率 ≥80%，无连续失败）+ 本轮检测通过；"
+                    "国内直连暂无节点级探针，未纳入本档口径",
+            "order": "成功率 ↓ → 测试次数 ↓ → 中位延迟 ↑",
+        },
     }
 
     lists = {"stable": take(stable), "lowlat": take(lowlat),
-             "fast": take(fast), "best": take(best)}
+             "fast": take(fast), "best": take(best), "verified": take(verified)}
     matched = {"stable": len(stable), "lowlat": len(lowlat),
-               "fast": len(fast), "best": len(best)}
+               "fast": len(fast), "best": len(best), "verified": len(verified)}
     doc = {
         "updated": datetime.now(CST).strftime("%Y-%m-%d %H:%M"),
         "window_days": history.WINDOW_DAYS,
@@ -258,7 +280,7 @@ def save(doc, force=None):
 def summarize(doc):
     c, m = doc["counts"], doc.get("matched") or doc["counts"]
     parts = []
-    for k in ("stable", "lowlat", "fast", "best"):
+    for k in ("stable", "lowlat", "fast", "best", "verified"):
         tail = f"（符合 {m[k]}）" if m.get(k, 0) != c[k] else ""
         parts.append(f"{doc['basis'][k]['title']} {c[k]}{tail}")
     return "优选榜单：" + " · ".join(parts)
@@ -314,6 +336,12 @@ def selftest():
     be = [r["fp"] for r in doc["lists"]["best"]]
     chk("d" * 32 not in be, "连败的节点不进综合榜（分数高也不进）")
     chk("c" * 32 in be, "仅测一次但本轮通过的仍可进综合榜")
+
+    # P4 验证通过档：稳定 + 本轮通过；仅测一次的、连败的都不进
+    ve = [r["fp"] for r in doc["lists"]["verified"]]
+    chk(ve == ["a" * 32, "b" * 32], f"验证档 = 稳定且本轮通过（{len(ve)} 条）")
+    chk("c" * 32 not in ve, "仅测一次的不进验证档（样本不足）")
+    chk("d" * 32 not in ve, "连败的不进验证档")
 
     # 缺失数据不伪装成零
     row = next(r for r in doc["lists"]["lowlat"] if r["fp"] == "a" * 32)

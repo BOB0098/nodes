@@ -21,6 +21,11 @@ content_type_ok() / read_limited() / open_source()，供审核路径复用：
 "HTTP 200 但返回登录页 HTML" 这种源以前会被当成订阅解析失败，
 现在能在拉取阶段就有明确原因。
 
+P7 质量分：每源一个 0-1 的 EWMA（本轮分 = 解析成功率 × 真测通过率，
+新分 = 0.7×旧分 + 0.3×本轮分，首轮直接取本轮分），落盘进
+source_governance.json 与 data/health.json 的 sources 段；连续 10 轮
+解析为 0 的源自动标记停用（只标不删，见 sources.yaml governance 配置）。
+
 用法：
     python3 governance.py --selftest
     python3 governance.py            # 汇总；CI 或 NODES_FORCE_WRITE=1 才落盘
@@ -55,6 +60,9 @@ OBS_ROUNDS = 3         # 新增源观察轮数
 MIN_KEYS = 20          # 重合度计算的最小样本，低于此数不判重合
 OVERLAP_WARN = 0.5     # 部分重合
 OVERLAP_HIGH = 0.8     # 高度重合
+EWMA_ALPHA = 0.3       # P7：质量分 EWMA 平滑系数（新分 = 0.7×旧分 + 0.3×本轮分）
+ZERO_PARSE_DISABLE_ROUNDS = 10  # P7 默认阈值，可被 sources.yaml governance 覆盖
+HEALTH_PATH = os.path.join(DATA, "health.json")
 UA = "Mozilla/5.0 (compatible; nodes-governance/1.0)"
 
 
@@ -289,6 +297,60 @@ def _pct(a, b):
     return round(a / b * 100, 1) if b else None
 
 
+def _gov_config(doc=None):
+    """sources.yaml 顶层 governance 配置 → {ewma_alpha, zero_parse_disable_rounds}。
+
+    缺失或非法时回退默认值，不中断当轮。治理层只读这份配置，不改 sources.yaml。
+    """
+    cfg = (doc or {}).get("governance") if isinstance(doc, dict) else None
+    if not isinstance(cfg, dict):
+        cfg = {}
+    try:
+        alpha = float(cfg.get("ewma_alpha", EWMA_ALPHA))
+    except (TypeError, ValueError):
+        alpha = EWMA_ALPHA
+    if not 0 < alpha <= 1:
+        alpha = EWMA_ALPHA
+    try:
+        threshold = int(cfg.get("zero_parse_disable_rounds", ZERO_PARSE_DISABLE_ROUNDS))
+    except (TypeError, ValueError):
+        threshold = ZERO_PARSE_DISABLE_ROUNDS
+    if threshold < 1:
+        threshold = ZERO_PARSE_DISABLE_ROUNDS
+    return {"ewma_alpha": alpha, "zero_parse_disable_rounds": threshold}
+
+
+def _round_quality(r, t):
+    """本轮质量分口径（P7）→ (parse_rate, real_rate, round_score)，均为 0-1 或 None。
+
+    解析成功率 = parsed / declared（源文件有声明条数时）；无声明时解析出
+    条数即 1，否则 0。kept 不进这个口径：kept 是去重后归属该源的条数，
+    共享节点只算给一个源，用它算解析成功率会把重合度高的源系统性压低。
+    真测通过率 = node_scores.json 当轮抽样握手通过率（valid_ok / valid_tested）。
+    本轮分 = 解析成功率 × 真测通过率；解析为 0 时本轮分 0；
+    有解析但无真测样本时本轮分 None（本轮不更新 EWMA，不拿缺数当 0 惩罚）。
+    """
+    parsed = r.get("parsed")
+    declared = r.get("declared")
+    if isinstance(parsed, int) and parsed > 0 and isinstance(declared, int) and declared > 0:
+        parse_rate = min(1.0, max(0.0, parsed / declared))
+    elif isinstance(parsed, int) and parsed > 0:
+        parse_rate = 1.0
+    else:
+        parse_rate = 0.0
+    ntest, nok = int(t.get("tested") or 0), int(t.get("ok") or 0)
+    real_rate = (nok / ntest) if ntest > 0 else None
+    if real_rate is not None:
+        real_rate = min(1.0, max(0.0, real_rate))
+    if parse_rate == 0.0:
+        round_score = 0.0
+    elif real_rate is None:
+        round_score = None
+    else:
+        round_score = round(parse_rate * real_rate, 4)
+    return round(parse_rate, 4), (round(real_rate, 4) if real_rate is not None else None), round_score
+
+
 def discovery(sources, screening):
     """来源发现依据：每条都在 candidates.json / screening.json / sources.yaml
     三处之一有可追溯记录，URL 一律脱敏（可能带订阅 token）。"""
@@ -330,16 +392,26 @@ def _current_run_id():
     return os.environ.get("GITHUB_RUN_ID") or os.environ.get("NODES_RUN_ID")
 
 
-def per_source(sources, stats, scores, prev=None, run_id=None):
-    """逐源指标 + 30 轮滚动历史 + 观察期判定。
+def per_source(sources, stats, scores, prev=None, run_id=None, gov_cfg=None):
+    """逐源指标 + 30 轮滚动历史 + 观察期判定 + P7 质量分 EWMA 与自动标记停用。
 
     状态直接取 score.py 当轮结果：治理层再跑一遍状态机会把 watch 推成
     degraded，一个单轮失败就变成降级，和评分口径打架。
 
     轮次身份是逻辑 workflow run（GITHUB_RUN_ID），而不是分钟精度的
     checked_at。旧 round 没有 run_id 时不按时间戳回配，避免追溯合并。
+
+    P7：每轮观测记 parse_rate / real_rate / round_score；EWMA 在每轮按
+    保留的 rounds 重放算出（同一 run 重跑替换旧观测后重算，不重复计入；
+    窗口滑出旧轮时用 ewma_base 承接滑出轮次之后的 EWMA 值）。连续零解析
+    轮数取 rounds 末尾 parsed 为 0/缺失的连续段；达到 sources.yaml
+    governance.zero_parse_disable_rounds 即标 auto_disabled，只写进治理
+    输出文件，不改 sources.yaml、不删源、不改源列表顺序。
     """
     run_id = run_id or _current_run_id()
+    cfg = _gov_config({"governance": gov_cfg})
+    alpha = cfg["ewma_alpha"]
+    threshold = cfg["zero_parse_disable_rounds"]
     prev_doc = prev or {}
     prev_src = prev_doc.get("sources") or {}
     baseline = set(prev_doc.get("baseline") or [])
@@ -373,9 +445,14 @@ def per_source(sources, stats, scores, prev=None, run_id=None):
                 round_ids.append(item_id)
                 known_ids.add(item_id)
         ok_http = r.get("http") == 200 and isinstance(r.get("parsed"), int)
+        t = (tested_by_id.get(source_id) or tested_by_name.get(name)
+             or tested_by_name.get(source_id) or {})
+        parse_rate, real_rate, round_score = _round_quality(r, t)
         observation = {"ts": r.get("checked_at") or now, "ok": bool(ok_http),
                        "http": r.get("http"), "parsed": r.get("parsed"),
-                       "kept": r.get("kept"), "dup_pct": r.get("dup_rate")}
+                       "kept": r.get("kept"), "dup_pct": r.get("dup_rate"),
+                       "parse_rate": parse_rate, "real_rate": real_rate,
+                       "round_score": round_score}
         if run_id:
             observation["run_id"] = str(run_id)
             already_counted = str(run_id) in known_ids
@@ -396,9 +473,36 @@ def per_source(sources, stats, scores, prev=None, run_id=None):
         else:
             # 无显式 run 身份的本地调用保持原有“每次调用一轮”行为。
             rounds.append(observation)
+        rounds_pre = rounds
         rounds = rounds[-WINDOW:]
-        t = (tested_by_id.get(source_id) or tested_by_name.get(name)
-             or tested_by_name.get(source_id) or {})
+        # P7 EWMA 重放：round_score 为 None 的轮次（有解析、无真测样本）不更新；
+        # 旧数据里的观测没有 round_score，同样跳过，EWMA 从首个有分轮次开始算。
+        ewma = prev_r.get("ewma_base")
+        ewma_after = []
+        for _item in rounds_pre:
+            _sc = _item.get("round_score") if isinstance(_item, dict) else None
+            if isinstance(_sc, (int, float)):
+                ewma = round(_sc, 4) if ewma is None else round((1 - alpha) * ewma + alpha * _sc, 4)
+            ewma_after.append(ewma)
+        dropped = len(rounds_pre) - len(rounds)
+        ewma_base = ewma_after[dropped - 1] if dropped > 0 else prev_r.get("ewma_base")
+        # P7 连续零解析：rounds 末尾 parsed 为 0 或缺失的连续段（与 http 码无关，
+        # 200 但空文件同样是解析为 0）。
+        zero_streak = 0
+        for _item in reversed(rounds):
+            _p = _item.get("parsed") if isinstance(_item, dict) else None
+            if _p is None or _p == 0:
+                zero_streak += 1
+            else:
+                break
+        auto_disabled = zero_streak >= threshold
+        if auto_disabled:
+            auto_reason = (f"连续 {zero_streak} 轮解析为 0（阈值 {threshold} 轮），"
+                           "自动标记停用；源配置未删除、顺序未改，恢复：修好源后"
+                           "标记随轮数自动清除，或在 sources.yaml 里把该源 enabled 改回 true")
+            auto_at = prev_r.get("auto_disabled_at") if prev_r.get("auto_disabled") else now
+        else:
+            auto_reason, auto_at = None, None
         ntest, nok = int(t.get("tested") or 0), int(t.get("ok") or 0)
         state = r.get("state") or "ok"
         old_state = prev_r.get("state")
@@ -428,6 +532,16 @@ def per_source(sources, stats, scores, prev=None, run_id=None):
             "valid_ok": nok if ntest else None,
             "valid_tested": ntest or None,
             "valid_pct": _pct(nok, ntest) if ntest else None,
+            # P7：ewma_base 是重放锚点（保留窗口外最末轮之后的 EWMA 值），
+            # 没有它窗口滑动后重算会丢历史；round_score 是本轮分，None=本轮未更新。
+            "ewma": ewma, "ewma_base": ewma_base, "ewma_alpha": alpha,
+            "parse_rate": parse_rate, "real_rate": real_rate,
+            "round_score": round_score,
+            "zero_parse_streak": zero_streak,
+            "auto_disabled": auto_disabled,
+            "auto_disabled_reason": auto_reason,
+            "auto_disabled_rounds": zero_streak if auto_disabled else None,
+            "auto_disabled_at": auto_at,
             "grade_cap": "B" if under_obs else None,
             "under_observation": under_obs,
             "rounds": rounds,
@@ -437,6 +551,10 @@ def per_source(sources, stats, scores, prev=None, run_id=None):
 
 def build(prev=None):
     _, sources, _ = sources_io.load()
+    try:
+        gov_cfg = _gov_config(sources_io.load_doc())
+    except Exception:
+        gov_cfg = _gov_config()
     stats = _load(STATS_PATH, {"sources": []})
     scores = _load(SCORES_PATH, {"by_source": {}})
     nodes = _load(NODES_PATH, {"nodes": []}).get("nodes") or []
@@ -465,13 +583,22 @@ def build(prev=None):
         row["a_id"], row["b_id"] = row["a"], row["b"]
         row["a"] = name_by_id.get(row["a"], row["a"])
         row["b"] = name_by_id.get(row["b"], row["b"])
-    m = per_source(sources, stats, scores, prev)
+    m = per_source(sources, stats, scores, prev, gov_cfg=gov_cfg)
     by_source_id = {s["id"]: m["sources"][s["name"]]
                     for s in sources if s.get("enabled") and s.get("id")
                     and s.get("name") in m["sources"]}
+    auto_disabled = [
+        {"id": r.get("id"), "name": name, "reason": r.get("auto_disabled_reason"),
+         "rounds": r.get("auto_disabled_rounds"),
+         "streak": r.get("zero_parse_streak")}
+        for name, r in m["sources"].items() if r.get("auto_disabled")
+    ]
     d = {
         "schema": SCHEMA, "updated": _stamp(),
         "window": WINDOW, "obs_rounds": OBS_ROUNDS,
+        "quality": {"ewma_alpha": gov_cfg["ewma_alpha"],
+                    "zero_parse_disable_rounds": gov_cfg["zero_parse_disable_rounds"],
+                    "auto_disabled": auto_disabled},
         "whitelist": {
             "file": "sources.yaml",
             "registered": len(sources), "enabled": len(enabled_names),
@@ -487,7 +614,52 @@ def build(prev=None):
         "sources": m["sources"], "by_source_id": by_source_id,
         "baseline": m["baseline"],
     }
+    # 发现依据表也带上质量分与停用标记：它是「有哪些源」的全量表（含未启用源），
+    # 审计时不用再去逐源行里对名字。
+    for x in d["discovery"]:
+        row = m["sources"].get(x["name"])
+        if row:
+            x["ewma"] = row.get("ewma")
+            x["auto_disabled"] = bool(row.get("auto_disabled"))
+            x["auto_disabled_reason"] = row.get("auto_disabled_reason")
     return d
+
+
+def health_sources_section(d):
+    """从治理结果拼 data/health.json 的 sources 段。
+
+    health.json 原有键是 URL（每源的连通/指纹记录），这里只新增一个
+    sources 键，不动任何 URL 键；collector.update_health() 透传旧键，
+    下轮也不会把这个段当成 URL 记录处理。
+    """
+    items = {}
+    for name, r in (d.get("sources") or {}).items():
+        key = r.get("id") or name
+        items[key] = {
+            "id": r.get("id"), "name": name,
+            "ewma": r.get("ewma"),
+            "parse_rate": r.get("parse_rate"),
+            "real_rate": r.get("real_rate"),
+            "zero_parse_streak": r.get("zero_parse_streak", 0),
+            "auto_disabled": bool(r.get("auto_disabled")),
+            "auto_disabled_reason": r.get("auto_disabled_reason"),
+            "auto_disabled_rounds": r.get("auto_disabled_rounds"),
+        }
+    q = d.get("quality") or {}
+    return {"updated": d.get("updated"),
+            "ewma_alpha": q.get("ewma_alpha"),
+            "zero_parse_disable_rounds": q.get("zero_parse_disable_rounds"),
+            "items": items}
+
+
+def write_health_sources(d, path=HEALTH_PATH):
+    """把 sources 段合并进 data/health.json：保留原有 URL 键，只写/覆盖 sources 键。"""
+    health = _load(path, {})
+    if not isinstance(health, dict):
+        health = {}
+    health["sources"] = health_sources_section(d)
+    netsafe.write_atomic(path, json.dumps(health, ensure_ascii=False, indent=1))
+    return health
 
 
 def render_md(d):
@@ -522,14 +694,24 @@ def render_md(d):
         L.append(f"\n> 数据来自 {d.get('overlap_source')}。" + d["overlap_note"] + "\n")
 
     L.append("\n## 2. 逐源指标\n")
-    L.append("| 源 | 状态 | 抓取成功率 | 最近成功 | 连败 | 真实可用 | 重复率 | 观察期 |")
-    L.append("|---|---|---:|---|---:|---:|---:|---|")
+    L.append("| 源 | 状态 | 质量分 EWMA | 抓取成功率 | 最近成功 | 连败 | 零解析 | 真实可用 | 重复率 | 观察期 |")
+    L.append("|---|---|---:|---:|---|---:|---:|---:|---:|---|")
     for n, r in d["sources"].items():
         vp = f"{r['valid_ok']}/{r['valid_tested']}（{r['valid_pct']}%）" if r.get("valid_pct") is not None else "—"
         dp = f"{r['dup_pct']}%" if r.get("dup_pct") is not None else "—"
-        L.append(f"| {n} | {r['state_label']} | {r.get('fetch_success_pct') or '—'}% | "
-                 f"{r.get('last_success') or '—'} | {r['fails_streak']} | {vp} | {dp} | "
+        ew = f"{r['ewma']:.0%}" if r.get("ewma") is not None else "—"
+        zp = f"{r.get('zero_parse_streak', 0)} 轮"
+        if r.get("auto_disabled"):
+            zp += "（已自动标记停用）"
+        L.append(f"| {n} | {r['state_label']} | {ew} | {r.get('fetch_success_pct') or '—'}% | "
+                 f"{r.get('last_success') or '—'} | {r['fails_streak']} | {zp} | {vp} | {dp} | "
                  f"{'是（上限 B）' if r['under_observation'] else '否'} |")
+    q = d.get("quality") or {}
+    L.append(f"\n> 质量分 EWMA：本轮分 = 解析成功率 × 真测通过率，"
+             f"新分 = {1 - q.get('ewma_alpha', EWMA_ALPHA):.1f}×旧分 + "
+             f"{q.get('ewma_alpha', EWMA_ALPHA):.1f}×本轮分，首轮直接取本轮分；"
+             f"连续 {q.get('zero_parse_disable_rounds', ZERO_PARSE_DISABLE_ROUNDS)} 轮解析为 0 "
+             "自动标记停用，只标记、不删源（恢复见 sources.yaml governance 注释）。\n")
 
     L.append("\n## 3. 发现依据\n")
     L.append("| 源 | 依据 | 仓库 | 首次出现 | 审核结论 | 星数 | 备注 |")
@@ -597,7 +779,10 @@ def selftest():
     chk(guard_url("https://1.1.1.1/clash.yaml") is True, "公网地址放行")
     try:
         guard_url("https://secret.example.com/x?token=ghp_123456789012345678901234567890123456")
-    except netsafe.Unresolvable as e:
+    except (netsafe.Blocked, netsafe.Unresolvable) as e:
+        # 两种都算「解析失败」：Unresolvable 是 DNS 不通；Blocked 是本机 DNS
+        # 把它解析到了非公网地址（如沙箱 198.18.x.x）。不断言具体哪一种，
+        # 只断言失败信息不泄漏 token。
         chk("ghp_" not in str(e), "解析失败信息不泄漏 token")
 
     # 3) 超大响应 / 超时 / 内容类型
@@ -680,6 +865,94 @@ def selftest():
         score.GOV_PATH = old_path
         os.remove(capfile)
 
+    # 5) P7：EWMA 质量分 + 连续零解析自动标记停用
+    def qsrc(names):
+        return [{"id": n, "name": n, "enabled": True} for n in names]
+
+    def qstats(specs):
+        return {"sources": [{"name": n, "http": 200, "parsed": p, "declared": d,
+                             "kept": k, "fails_streak": 0, "checked_at": _stamp()}
+                            for n, (p, d, k) in specs.items()]}
+
+    def qscores(specs):
+        return {"by_source": {n: {"tested": t, "ok": o} for n, (t, o) in specs.items()}}
+
+    # 正常源：解析 90/100、真测 80/100 → 首轮 EWMA 直接取本轮分 0.72
+    m7 = per_source(qsrc(["好源"]), qstats({"好源": (90, 100, 90)}),
+                    qscores({"好源": (100, 80)}),
+                    {"baseline": ["好源"], "sources": {}}, run_id="p7-good-1")
+    g7 = m7["sources"]["好源"]
+    chk(g7["ewma"] == 0.72 and g7["parse_rate"] == 0.9 and g7["real_rate"] == 0.8,
+        f"首轮 EWMA 直接取本轮分 0.72（得 {g7.get('ewma')}）")
+    chk(0 <= g7["ewma"] <= 1, "EWMA 在 0-1 之间")
+    # 同分再跑一轮 → 0.7×0.72+0.3×0.72=0.72；同一 run 重跑不重复计入
+    m7b = per_source(qsrc(["好源"]), qstats({"好源": (90, 100, 90)}),
+                     qscores({"好源": (100, 80)}), m7, run_id="p7-good-2")
+    chk(m7b["sources"]["好源"]["ewma"] == 0.72, "同分一轮后 EWMA 不变")
+    m7c = per_source(qsrc(["好源"]), qstats({"好源": (90, 100, 90)}),
+                     qscores({"好源": (100, 80)}), m7b, run_id="p7-good-2")
+    chk(m7c["sources"]["好源"]["ewma"] == 0.72, "同一 run 重跑不重复计入 EWMA")
+    # 真测掉到 50/100 → 本轮 0.45，EWMA=0.7×0.72+0.3×0.45=0.639
+    m7d = per_source(qsrc(["好源"]), qstats({"好源": (90, 100, 90)}),
+                     qscores({"好源": (100, 50)}), m7c, run_id="p7-good-3")
+    chk(m7d["sources"]["好源"]["ewma"] == 0.639,
+        f"EWMA 按 0.7/0.3 滚动（得 {m7d['sources']['好源'].get('ewma')}）")
+    # 解析成功但真测为 0 → 本轮 0，EWMA 向 0 衰减：0.7×0.639=0.4473
+    m7e = per_source(qsrc(["好源"]), qstats({"好源": (90, 100, 90)}),
+                     qscores({"好源": (100, 0)}), m7d, run_id="p7-good-4")
+    chk(m7e["sources"]["好源"]["ewma"] == 0.4473,
+        f"真测为 0 时 EWMA 衰减（得 {m7e['sources']['好源'].get('ewma')}）")
+    # 无真测样本的轮次不更新 EWMA
+    m7f = per_source(qsrc(["好源"]), qstats({"好源": (90, 100, 90)}),
+                     qscores({}), m7e, run_id="p7-good-5")
+    chk(m7f["sources"]["好源"]["ewma"] == 0.4473, "无真测样本时 EWMA 不动")
+    # 旧字段未被破坏
+    chk(m7f["sources"]["好源"]["state"] == "ok"
+        and m7f["sources"]["好源"]["fetch_success_pct"] == 100.0
+        and len(m7f["sources"]["好源"]["rounds"]) == 5, "旧字段（状态/抓取成功率/轮次）未变")
+    # 全零源：连续 10 轮解析为 0，第 9 轮不标、第 10 轮标 disabled
+    prev0 = {"baseline": ["零源"], "sources": {}}
+    for i in range(1, 11):
+        m0 = per_source(qsrc(["零源"]), qstats({"零源": (0, 100, 0)}),
+                        qscores({"零源": (0, 0)}), prev0, run_id=f"p7-zero-{i}")
+        z0 = m0["sources"]["零源"]
+        if i == 9:
+            chk(not z0["auto_disabled"] and z0["zero_parse_streak"] == 9,
+                "第 9 轮零解析不标停用")
+        if i == 10:
+            chk(z0["auto_disabled"] and z0["zero_parse_streak"] == 10
+                and z0["auto_disabled_rounds"] == 10
+                and "10" in (z0["auto_disabled_reason"] or ""),
+                "第 10 轮零解析标停用且写清轮数")
+            chk(z0["ewma"] == 0.0 and 0 <= z0["ewma"] <= 1, "全零源 EWMA 为 0")
+        prev0 = m0
+    # 配置阈值可覆盖：阈值 3 时 3 轮即标；非法配置回退默认值
+    m3 = {"baseline": ["零源"], "sources": {}}
+    for i in range(1, 4):
+        m3 = per_source(qsrc(["零源"]), qstats({"零源": (0, 100, 0)}),
+                        qscores({"零源": (0, 0)}), m3, run_id=f"p7-zero3-{i}",
+                        gov_cfg={"zero_parse_disable_rounds": 3})
+    chk(m3["sources"]["零源"]["auto_disabled"], "阈值 3 时 3 轮即标停用")
+    chk(_gov_config({"governance": {"ewma_alpha": 9, "zero_parse_disable_rounds": 0}}) ==
+        {"ewma_alpha": 0.3, "zero_parse_disable_rounds": 10}, "非法治理配置回退默认值")
+    # health.json 合并：URL 键保留，只新增 sources 段
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({"https://example.com/sub": {"streak_bad": 0, "rate": 100}}, f)
+        hpath = f.name
+    try:
+        doc7 = {"updated": "2026-12-01 23:00",
+                "quality": {"ewma_alpha": 0.3, "zero_parse_disable_rounds": 10},
+                "sources": {"好源": dict(m7d["sources"]["好源"])}}
+        merged = write_health_sources(doc7, hpath)
+        chk(merged["https://example.com/sub"]["rate"] == 100, "health.json 原有 URL 记录保留")
+        row7 = merged["sources"]["items"]["好源"]
+        chk(row7["ewma"] == 0.639 and row7["parse_rate"] == 0.9
+            and row7["real_rate"] == 0.5 and row7["zero_parse_streak"] == 0
+            and row7["auto_disabled"] is False,
+            "health.json sources 段含 EWMA/解析/真测/零解析轮数")
+    finally:
+        os.remove(hpath)
+
     print("\n" + ("全部通过" if ok else "有失败项"))
     return 0 if ok else 1
 
@@ -687,11 +960,16 @@ def selftest():
 def _print_summary(d):
     print(f"来源治理：{d['whitelist']['enabled']} 个启用源，"
           f"{len(d['duplicates'])} 组同源地址，{len(d['overlap'])} 组内容重合，"
-          f"{sum(1 for r in d['sources'].values() if r['under_observation'])} 个观察期")
+          f"{sum(1 for r in d['sources'].values() if r['under_observation'])} 个观察期，"
+          f"{len((d.get('quality') or {}).get('auto_disabled') or [])} 个自动标记停用")
     for n, r in d["sources"].items():
         vp = f"{r['valid_pct']:.0f}%" if r.get("valid_pct") is not None else "—"
+        ew = f"{r['ewma']:.0%}" if r.get("ewma") is not None else "—"
         print(f"  {n:<18} {r['state_label']:<6} 抓取 {str(r.get('fetch_success_pct')):>5}%  "
-              f"有效 {vp:>5}  重复 {str(r.get('dup_pct')):>5}%  连败 {r['fails_streak']}")
+              f"有效 {vp:>5}  重复 {str(r.get('dup_pct')):>5}%  连败 {r['fails_streak']}  "
+              f"质量 {ew:>5}  零解析 {r.get('zero_parse_streak', 0)} 轮")
+    for x in (d.get("quality") or {}).get("auto_disabled") or []:
+        print(f"  自动停用：{x['name']}——{x['reason']}")
 
 
 def main():
@@ -703,11 +981,13 @@ def main():
     force = os.environ.get("NODES_FORCE_WRITE") == "1"
     in_ci = os.environ.get("GITHUB_ACTIONS") == "true" or force
     if not in_ci:
-        print("  （本地运行，不写入 source_governance.json）")
+        print("  （本地运行，不写入 source_governance.json / health.json）")
         return
     netsafe.write_atomic(GOV_PATH, json.dumps(d, ensure_ascii=False, indent=1))
     netsafe.write_atomic(MD_PATH, render_md(d))
-    print(f"  已写 {os.path.relpath(GOV_PATH, BASE)} 与 {os.path.relpath(MD_PATH, BASE)}")
+    write_health_sources(d)
+    print(f"  已写 {os.path.relpath(GOV_PATH, BASE)}、{os.path.relpath(MD_PATH, BASE)}"
+          f" 与 {os.path.relpath(HEALTH_PATH, BASE)}（sources 段）")
 
 
 if __name__ == "__main__":
