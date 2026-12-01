@@ -61,27 +61,42 @@ REASON = {
 _UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
                       r"[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
 
-# 名字里混进凭据的清洗（Step 19 六连败根因，2026-11-30 定位）：
-# 上游个别 hysteria2 URI 把查询参数错写进了 # 片段，例如
-#   hysteria2://<uuid>@host:port?sni=...#&obfs=salamander&obfs-password=<真口令>#️⃣6@oneclick
-# 解析后名字就带着真实口令；名字会原样写进公开的 data/nodes.json 与
-# picks.json，脱敏审计（audit_privacy.py 的凭据字段规则）命中即拦下整轮
-# 发布。审计本身没错——真口令确实不能进公开仓库——所以修解析层，不动审计。
-# 做法：名字含 password=/passwd=/token=/secret=/api-key= 等凭据键时，只保留
-# 最后一个 # 之后的干净片段（如 6@oneclick）；没有干净片段就用“协议+节点”
-# 兜底。指纹 FP_KEYS 不含 name，清洗不影响节点历史连续性。
+# 名字里混进凭据的清洗（Step 19 六连败根因，2026-11-30 定位；2026-12-01
+# 二次加固：原版只覆盖 password/token 等少数键，审计的凭据键比它多，
+# 一个 uuid=/cred=/private-key= 或名字里塞了整条节点 URI，就能再把整轮
+# 拦下来、天天发失败通知。做法：凭据键与审计 audit_privacy.py 的
+# CRED_KEY_RE 对齐，再加整条 URI、URL 内嵌凭据、高熵令牌三类兜底。）
+# 做法：名字含凭据键时，只保留最后一个 # 之后的干净片段（如 6@oneclick）；
+# 没有干净片段就用“协议+节点”兜底。指纹 FP_KEYS 不含 name，清洗不影响
+# 节点历史连续性。
 _CRED_IN_NAME_RE = re.compile(
-    r"(?i)(?:password|passwd|pwd|token|api[-_]?key|access[-_]?key|"
-    r"client[-_]?secret|secret|auth)\s*[:=]"
+    r"(?i)(?:cred|password|passwd|pwd|uuid|private[-_]?key|auth|"
+    r"api[-_]?key|access[-_]?key|client[-_]?secret|token|secret)\s*[:=]"
 )
+_URI_IN_NAME_RE = re.compile(
+    r"(?i)\b(?:vmess|vless|ssr|ss|trojan|hysteria2?|tuic|anytls)://[A-Za-z0-9+/=_\-.]{20,}"
+)
+_URL_CRED_IN_NAME_RE = re.compile(r"https?://[^/\s:@]+:[^/\s@]+@")
+_TOKEN_NAME_RE = re.compile(r"^[A-Za-z0-9_-]{32,}={0,2}$")
 
 
 def _clean_name(name, proto=""):
     if not name:
         return ""
-    if _CRED_IN_NAME_RE.search(name):
+    if (
+        _CRED_IN_NAME_RE.search(name)
+        or _URI_IN_NAME_RE.search(name)
+        or _URL_CRED_IN_NAME_RE.search(name)
+        or _TOKEN_NAME_RE.fullmatch(name.strip())
+    ):
         tail = name.rsplit("#", 1)[-1].strip()
-        if tail and not _CRED_IN_NAME_RE.search(tail):
+        if (
+            tail
+            and not _CRED_IN_NAME_RE.search(tail)
+            and not _URI_IN_NAME_RE.search(tail)
+            and not _URL_CRED_IN_NAME_RE.search(tail)
+            and not _TOKEN_NAME_RE.fullmatch(tail)
+        ):
             return tail
         return f"{proto}节点" if proto else "节点"
     return name
@@ -583,7 +598,10 @@ def _reject_of(raw, kind, reason=None):
                 "reason": REASON["bad_record"]}
     t = str(raw.get("type") or "").lower()
     return {"kind": kind, "type": t,
-            "name": str(raw.get("name") or raw.get("tag") or "")[:40],
+            # 隔离区也要进公开仓库：名字同样要过 _clean_name，否则一个
+            # 被拒绝的 Clash/sing-box 节点带着 password= 的名字就能
+            # 经 quarantine.json 再把第 19 步拦下来。
+            "name": _clean_name(str(raw.get("name") or raw.get("tag") or ""), t)[:40],
             "server": str(raw.get("server") or "")[:60],
             "port": raw.get("port") or raw.get("server_port") or 0,
             "reason": reason or (REASON["unknown_type"] if t else REASON["bad_record"])}
