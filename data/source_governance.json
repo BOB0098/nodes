@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-28 16:01",
+ "updated": "2026-12-01 23:27",
  "window": 30,
  "obs_rounds": 3,
  "whitelist": {
@@ -403,9 +403,9 @@
    "a": "radarhub",
    "b": "radarhub·singbox",
    "jaccard": 0.989,
-   "shared": 267,
-   "size_a": 270,
-   "size_b": 267,
+   "shared": 268,
+   "size_a": 271,
+   "size_b": 268,
    "kind": "高度重合",
    "a_id": "radarhub-clash",
    "b_id": "radarhub-singbox"
@@ -413,100 +413,68 @@
   {
    "a": "尔毛子·可连Clash",
    "b": "尔毛子·全量Clash",
-   "jaccard": 0.971,
-   "shared": 231,
-   "size_a": 231,
-   "size_b": 238,
+   "jaccard": 0.959,
+   "shared": 210,
+   "size_a": 210,
+   "size_b": 219,
    "kind": "高度重合",
    "a_id": "ermao-clash-reachable",
    "b_id": "ermao-clash-full"
   },
   {
    "a": "尔毛子·全量Clash",
-   "b": "bzfq21",
-   "jaccard": 0.959,
-   "shared": 231,
-   "size_a": 238,
-   "size_b": 234,
-   "kind": "高度重合",
-   "a_id": "ermao-clash-full",
-   "b_id": "bzfq21"
-  },
-  {
-   "a": "尔毛子·可连Clash",
-   "b": "bzfq21",
-   "jaccard": 0.929,
-   "shared": 224,
-   "size_a": 231,
-   "size_b": 234,
-   "kind": "高度重合",
-   "a_id": "ermao-clash-reachable",
-   "b_id": "bzfq21"
-  },
-  {
-   "a": "尔毛子·全量Clash",
    "b": "尔毛子·V2Ray",
-   "jaccard": 0.837,
-   "shared": 236,
-   "size_a": 238,
-   "size_b": 280,
-   "kind": "高度重合",
+   "jaccard": 0.779,
+   "shared": 219,
+   "size_a": 219,
+   "size_b": 281,
+   "kind": "部分重合",
    "a_id": "ermao-clash-full",
    "b_id": "ermao-v2ray"
   },
   {
-   "a": "尔毛子·V2Ray",
-   "b": "bzfq21",
-   "jaccard": 0.816,
-   "shared": 231,
-   "size_a": 280,
-   "size_b": 234,
-   "kind": "高度重合",
-   "a_id": "ermao-v2ray",
-   "b_id": "bzfq21"
-  },
-  {
    "a": "尔毛子·可连Clash",
    "b": "尔毛子·V2Ray",
-   "jaccard": 0.812,
-   "shared": 229,
-   "size_a": 231,
-   "size_b": 280,
-   "kind": "高度重合",
+   "jaccard": 0.747,
+   "shared": 210,
+   "size_a": 210,
+   "size_b": 281,
+   "kind": "部分重合",
    "a_id": "ermao-clash-reachable",
    "b_id": "ermao-v2ray"
   }
  ],
- "overlap_source": "source_keys.json（2026-11-28 15:48）",
+ "overlap_source": "source_keys.json（2026-12-01 23:13）",
  "overlap_note": "地址以 sha256 前 16 位存储（明文不落盘）。旧轮次无 source_keys.json 时用去重后的 nodes.json 兜底，那种口径下重合恒为 0，不能当成「没有重合」。样本 <20 条不判。",
  "sources": {
   "尔毛子·可连Clash": {
    "id": "ermao-clash-reachable",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 249,
-   "kept": 238,
+   "parsed": 247,
+   "kept": 236,
    "dup_pct": 100.0,
-   "valid_ok": 45,
+   "valid_ok": 33,
    "valid_tested": 90,
-   "valid_pct": 50.0,
+   "valid_pct": 36.7,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -578,6 +546,15 @@
      "kept": 238,
      "dup_pct": 100.0,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 247,
+     "kept": 236,
+     "dup_pct": 100.0,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -585,29 +562,30 @@
    "id": "radarhub-clash",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 494,
-   "kept": 338,
-   "dup_pct": 99.0,
-   "valid_ok": 72,
+   "parsed": 491,
+   "kept": 328,
+   "dup_pct": 98.0,
+   "valid_ok": 76,
    "valid_tested": 90,
-   "valid_pct": 80.0,
+   "valid_pct": 84.4,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -679,6 +657,15 @@
      "kept": 338,
      "dup_pct": 99.0,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 491,
+     "kept": 328,
+     "dup_pct": 98.0,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -686,29 +673,30 @@
    "id": "ermao-clash-full",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 318,
-   "kept": 60,
-   "dup_pct": 98.7,
-   "valid_ok": 10,
-   "valid_tested": 60,
-   "valid_pct": 16.7,
+   "parsed": 344,
+   "kept": 92,
+   "dup_pct": 96.5,
+   "valid_ok": 20,
+   "valid_tested": 90,
+   "valid_pct": 22.2,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -780,6 +768,15 @@
      "kept": 60,
      "dup_pct": 98.7,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 344,
+     "kept": 92,
+     "dup_pct": 96.5,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -787,29 +784,30 @@
    "id": "anaer",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 2053,
-   "kept": 2002,
-   "dup_pct": 4.4,
-   "valid_ok": 1,
+   "parsed": 2077,
+   "kept": 2033,
+   "dup_pct": 4.0,
+   "valid_ok": 5,
    "valid_tested": 90,
-   "valid_pct": 1.1,
+   "valid_pct": 5.6,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -881,6 +879,15 @@
      "kept": 2002,
      "dup_pct": 4.4,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 2077,
+     "kept": 2033,
+     "dup_pct": 4.0,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -888,29 +895,30 @@
    "id": "barabama",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 1090,
-   "kept": 749,
-   "dup_pct": 35.3,
-   "valid_ok": 30,
+   "parsed": 706,
+   "kept": 509,
+   "dup_pct": 30.7,
+   "valid_ok": 25,
    "valid_tested": 90,
-   "valid_pct": 33.3,
+   "valid_pct": 27.8,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -982,6 +990,15 @@
      "kept": 749,
      "dup_pct": 35.3,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 706,
+     "kept": 509,
+     "dup_pct": 30.7,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -989,29 +1006,30 @@
    "id": "pawdroid",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 13,
+   "parsed": 11,
    "kept": 8,
-   "dup_pct": 92.3,
-   "valid_ok": 7,
+   "dup_pct": 81.8,
+   "valid_ok": 4,
    "valid_tested": 8,
-   "valid_pct": 87.5,
+   "valid_pct": 50.0,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -1083,6 +1101,15 @@
      "kept": 8,
      "dup_pct": 92.3,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 11,
+     "kept": 8,
+     "dup_pct": 81.8,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -1090,26 +1117,27 @@
    "id": "ermao-v2ray",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 368,
-   "kept": 201,
-   "dup_pct": 52.4,
+   "parsed": 414,
+   "kept": 214,
+   "dup_pct": 51.7,
    "valid_ok": 14,
    "valid_tested": 90,
    "valid_pct": 15.6,
@@ -1184,6 +1212,15 @@
      "kept": 201,
      "dup_pct": 52.4,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 414,
+     "kept": 214,
+     "dup_pct": 51.7,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -1191,29 +1228,30 @@
    "id": "aliilapro",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 4799,
-   "kept": 4475,
-   "dup_pct": 47.4,
-   "valid_ok": 8,
+   "parsed": 4960,
+   "kept": 4658,
+   "dup_pct": 46.7,
+   "valid_ok": 9,
    "valid_tested": 90,
-   "valid_pct": 8.9,
+   "valid_pct": 10.0,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -1285,6 +1323,15 @@
      "kept": 4475,
      "dup_pct": 47.4,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 4960,
+     "kept": 4658,
+     "dup_pct": 46.7,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -1292,28 +1339,29 @@
    "id": "v2rayfree",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 22,
-   "kept": 9,
-   "dup_pct": 68.2,
+   "parsed": 21,
+   "kept": 6,
+   "dup_pct": 76.2,
    "valid_ok": 0,
-   "valid_tested": 9,
+   "valid_tested": 6,
    "valid_pct": 0.0,
    "grade_cap": null,
    "under_observation": false,
@@ -1386,6 +1434,15 @@
      "kept": 9,
      "dup_pct": 68.2,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 21,
+     "kept": 6,
+     "dup_pct": 76.2,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -1393,29 +1450,30 @@
    "id": "free18",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 343,
-   "kept": 252,
-   "dup_pct": 27.1,
-   "valid_ok": 40,
+   "parsed": 341,
+   "kept": 246,
+   "dup_pct": 30.2,
+   "valid_ok": 44,
    "valid_tested": 90,
-   "valid_pct": 44.4,
+   "valid_pct": 48.9,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -1487,6 +1545,15 @@
      "kept": 252,
      "dup_pct": 27.1,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 341,
+     "kept": 246,
+     "dup_pct": 30.2,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -1494,26 +1561,27 @@
    "id": "matinghanbari",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 3867,
-   "kept": 1674,
-   "dup_pct": 56.7,
+   "parsed": 3884,
+   "kept": 1695,
+   "dup_pct": 56.4,
    "valid_ok": 1,
    "valid_tested": 90,
    "valid_pct": 1.1,
@@ -1588,6 +1656,15 @@
      "kept": 1674,
      "dup_pct": 56.7,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 3884,
+     "kept": 1695,
+     "dup_pct": 56.4,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -1595,24 +1672,25 @@
    "id": "radarhub-singbox",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 488,
+   "parsed": 485,
    "kept": 4,
    "dup_pct": 99.2,
    "valid_ok": 4,
@@ -1689,6 +1767,15 @@
      "kept": 4,
      "dup_pct": 99.2,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 485,
+     "kept": 4,
+     "dup_pct": 99.2,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -1696,29 +1783,30 @@
    "id": "bzfq21",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 337,
-   "kept": 181,
-   "dup_pct": 46.3,
-   "valid_ok": 18,
+   "parsed": 345,
+   "kept": 198,
+   "dup_pct": 42.6,
+   "valid_ok": 15,
    "valid_tested": 90,
-   "valid_pct": 20.0,
+   "valid_pct": 16.7,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -1790,6 +1878,15 @@
      "kept": 181,
      "dup_pct": 46.3,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 345,
+     "kept": 198,
+     "dup_pct": 42.6,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -1797,29 +1894,30 @@
    "id": "awesome-vpn",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 23,
-   "kept": 10,
-   "dup_pct": 56.5,
-   "valid_ok": 8,
-   "valid_tested": 10,
-   "valid_pct": 80.0,
+   "parsed": 39,
+   "kept": 23,
+   "dup_pct": 41.0,
+   "valid_ok": 21,
+   "valid_tested": 23,
+   "valid_pct": 91.3,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -1891,6 +1989,15 @@
      "kept": 10,
      "dup_pct": 56.5,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 39,
+     "kept": 23,
+     "dup_pct": 41.0,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -1898,29 +2005,30 @@
    "id": "andrejewild",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
    "parsed": 20,
    "kept": 18,
    "dup_pct": 10.0,
-   "valid_ok": 5,
+   "valid_ok": 1,
    "valid_tested": 18,
-   "valid_pct": 27.8,
+   "valid_pct": 5.6,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -1992,6 +2100,15 @@
      "kept": 18,
      "dup_pct": 10.0,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 20,
+     "kept": 18,
+     "dup_pct": 10.0,
+     "run_id": "46676352374"
     }
    ]
   }
@@ -2001,29 +2118,30 @@
    "id": "ermao-clash-reachable",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 249,
-   "kept": 238,
+   "parsed": 247,
+   "kept": 236,
    "dup_pct": 100.0,
-   "valid_ok": 45,
+   "valid_ok": 33,
    "valid_tested": 90,
-   "valid_pct": 50.0,
+   "valid_pct": 36.7,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -2095,6 +2213,15 @@
      "kept": 238,
      "dup_pct": 100.0,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 247,
+     "kept": 236,
+     "dup_pct": 100.0,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -2102,29 +2229,30 @@
    "id": "radarhub-clash",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 494,
-   "kept": 338,
-   "dup_pct": 99.0,
-   "valid_ok": 72,
+   "parsed": 491,
+   "kept": 328,
+   "dup_pct": 98.0,
+   "valid_ok": 76,
    "valid_tested": 90,
-   "valid_pct": 80.0,
+   "valid_pct": 84.4,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -2196,6 +2324,15 @@
      "kept": 338,
      "dup_pct": 99.0,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 491,
+     "kept": 328,
+     "dup_pct": 98.0,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -2203,29 +2340,30 @@
    "id": "ermao-clash-full",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 318,
-   "kept": 60,
-   "dup_pct": 98.7,
-   "valid_ok": 10,
-   "valid_tested": 60,
-   "valid_pct": 16.7,
+   "parsed": 344,
+   "kept": 92,
+   "dup_pct": 96.5,
+   "valid_ok": 20,
+   "valid_tested": 90,
+   "valid_pct": 22.2,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -2297,6 +2435,15 @@
      "kept": 60,
      "dup_pct": 98.7,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 344,
+     "kept": 92,
+     "dup_pct": 96.5,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -2304,29 +2451,30 @@
    "id": "anaer",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 2053,
-   "kept": 2002,
-   "dup_pct": 4.4,
-   "valid_ok": 1,
+   "parsed": 2077,
+   "kept": 2033,
+   "dup_pct": 4.0,
+   "valid_ok": 5,
    "valid_tested": 90,
-   "valid_pct": 1.1,
+   "valid_pct": 5.6,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -2398,6 +2546,15 @@
      "kept": 2002,
      "dup_pct": 4.4,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 2077,
+     "kept": 2033,
+     "dup_pct": 4.0,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -2405,29 +2562,30 @@
    "id": "barabama",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 1090,
-   "kept": 749,
-   "dup_pct": 35.3,
-   "valid_ok": 30,
+   "parsed": 706,
+   "kept": 509,
+   "dup_pct": 30.7,
+   "valid_ok": 25,
    "valid_tested": 90,
-   "valid_pct": 33.3,
+   "valid_pct": 27.8,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -2499,6 +2657,15 @@
      "kept": 749,
      "dup_pct": 35.3,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 706,
+     "kept": 509,
+     "dup_pct": 30.7,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -2506,29 +2673,30 @@
    "id": "pawdroid",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 13,
+   "parsed": 11,
    "kept": 8,
-   "dup_pct": 92.3,
-   "valid_ok": 7,
+   "dup_pct": 81.8,
+   "valid_ok": 4,
    "valid_tested": 8,
-   "valid_pct": 87.5,
+   "valid_pct": 50.0,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -2600,6 +2768,15 @@
      "kept": 8,
      "dup_pct": 92.3,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 11,
+     "kept": 8,
+     "dup_pct": 81.8,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -2607,26 +2784,27 @@
    "id": "ermao-v2ray",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 368,
-   "kept": 201,
-   "dup_pct": 52.4,
+   "parsed": 414,
+   "kept": 214,
+   "dup_pct": 51.7,
    "valid_ok": 14,
    "valid_tested": 90,
    "valid_pct": 15.6,
@@ -2701,6 +2879,15 @@
      "kept": 201,
      "dup_pct": 52.4,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 414,
+     "kept": 214,
+     "dup_pct": 51.7,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -2708,29 +2895,30 @@
    "id": "aliilapro",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 4799,
-   "kept": 4475,
-   "dup_pct": 47.4,
-   "valid_ok": 8,
+   "parsed": 4960,
+   "kept": 4658,
+   "dup_pct": 46.7,
+   "valid_ok": 9,
    "valid_tested": 90,
-   "valid_pct": 8.9,
+   "valid_pct": 10.0,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -2802,6 +2990,15 @@
      "kept": 4475,
      "dup_pct": 47.4,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 4960,
+     "kept": 4658,
+     "dup_pct": 46.7,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -2809,28 +3006,29 @@
    "id": "v2rayfree",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 22,
-   "kept": 9,
-   "dup_pct": 68.2,
+   "parsed": 21,
+   "kept": 6,
+   "dup_pct": 76.2,
    "valid_ok": 0,
-   "valid_tested": 9,
+   "valid_tested": 6,
    "valid_pct": 0.0,
    "grade_cap": null,
    "under_observation": false,
@@ -2903,6 +3101,15 @@
      "kept": 9,
      "dup_pct": 68.2,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 21,
+     "kept": 6,
+     "dup_pct": 76.2,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -2910,29 +3117,30 @@
    "id": "free18",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 343,
-   "kept": 252,
-   "dup_pct": 27.1,
-   "valid_ok": 40,
+   "parsed": 341,
+   "kept": 246,
+   "dup_pct": 30.2,
+   "valid_ok": 44,
    "valid_tested": 90,
-   "valid_pct": 44.4,
+   "valid_pct": 48.9,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -3004,6 +3212,15 @@
      "kept": 252,
      "dup_pct": 27.1,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 341,
+     "kept": 246,
+     "dup_pct": 30.2,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -3011,26 +3228,27 @@
    "id": "matinghanbari",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 3867,
-   "kept": 1674,
-   "dup_pct": 56.7,
+   "parsed": 3884,
+   "kept": 1695,
+   "dup_pct": 56.4,
    "valid_ok": 1,
    "valid_tested": 90,
    "valid_pct": 1.1,
@@ -3105,6 +3323,15 @@
      "kept": 1674,
      "dup_pct": 56.7,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 3884,
+     "kept": 1695,
+     "dup_pct": 56.4,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -3112,24 +3339,25 @@
    "id": "radarhub-singbox",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 488,
+   "parsed": 485,
    "kept": 4,
    "dup_pct": 99.2,
    "valid_ok": 4,
@@ -3206,6 +3434,15 @@
      "kept": 4,
      "dup_pct": 99.2,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 485,
+     "kept": 4,
+     "dup_pct": 99.2,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -3213,29 +3450,30 @@
    "id": "bzfq21",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 337,
-   "kept": 181,
-   "dup_pct": 46.3,
-   "valid_ok": 18,
+   "parsed": 345,
+   "kept": 198,
+   "dup_pct": 42.6,
+   "valid_ok": 15,
    "valid_tested": 90,
-   "valid_pct": 20.0,
+   "valid_pct": 16.7,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -3307,6 +3545,15 @@
      "kept": 181,
      "dup_pct": 46.3,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 345,
+     "kept": 198,
+     "dup_pct": 42.6,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -3314,29 +3561,30 @@
    "id": "awesome-vpn",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
-   "parsed": 23,
-   "kept": 10,
-   "dup_pct": 56.5,
-   "valid_ok": 8,
-   "valid_tested": 10,
-   "valid_pct": 80.0,
+   "parsed": 39,
+   "kept": 23,
+   "dup_pct": 41.0,
+   "valid_ok": 21,
+   "valid_tested": 23,
+   "valid_pct": 91.3,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -3408,6 +3656,15 @@
      "kept": 10,
      "dup_pct": 56.5,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 39,
+     "kept": 23,
+     "dup_pct": 41.0,
+     "run_id": "46676352374"
     }
    ]
   },
@@ -3415,29 +3672,30 @@
    "id": "andrejewild",
    "enabled": true,
    "first_seen": "2026-11-25 13:59",
-   "rounds_seen": 8,
+   "rounds_seen": 9,
    "round_ids": [
     "p24-approved-1795695070-197232",
     "45924264333",
     "45997647665",
     "46082575660",
-    "46122869923"
+    "46122869923",
+    "46676352374"
    ],
    "intake": "legacy",
    "state": "ok",
    "state_label": "正常",
    "transitions": [],
    "fetch_success_pct": 100.0,
-   "last_success": "11-28 15:48",
+   "last_success": "12-01 23:13",
    "fails_streak": 0,
    "fails_total": 0,
    "last_error": null,
    "parsed": 20,
    "kept": 18,
    "dup_pct": 10.0,
-   "valid_ok": 5,
+   "valid_ok": 1,
    "valid_tested": 18,
-   "valid_pct": 27.8,
+   "valid_pct": 5.6,
    "grade_cap": null,
    "under_observation": false,
    "rounds": [
@@ -3509,6 +3767,15 @@
      "kept": 18,
      "dup_pct": 10.0,
      "run_id": "46122869923"
+    },
+    {
+     "ts": "12-01 23:13",
+     "ok": true,
+     "http": 200,
+     "parsed": 20,
+     "kept": 18,
+     "dup_pct": 10.0,
+     "run_id": "46676352374"
     }
    ]
   }
