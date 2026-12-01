@@ -30,6 +30,8 @@ P27 增强：
     python3 audit_privacy.py --git      # 加扫 git 全历史
     python3 audit_privacy.py --log X    # 加扫指定日志（CI 落盘后传入）
     python3 audit_privacy.py --selftest # 自测
+    python3 audit_privacy.py --report data/audit_report.json  # 命中清单落盘（只含
+        # 文件与类型，已隐藏内容），供下一步隔离脚本剔除坏节点；退出码不变
 """
 import json
 import math
@@ -193,6 +195,25 @@ def audit_git_history():
     return hits, True
 
 
+def write_report(path, hits):
+    """把命中清单落盘成 JSON，供隔离脚本按文件/类型剔除。
+
+    只写文件路径与命中类型，不写任何秘密片段（audit_text 本来就只返回
+    "[已隐藏]"）。报告本身即使进公开仓库也同样安全。
+    """
+    import datetime
+    doc = {
+        "updated": datetime.datetime.now(
+            datetime.timezone(datetime.timedelta(hours=8))
+        ).strftime("%Y-%m-%d %H:%M"),
+        "hits": [{"file": rel, "type": typ} for rel, typ, _ in hits],
+        "total": len(hits),
+    }
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+    return doc
+
+
 def selftest():
     ok = True
     def chk(cond, msg):
@@ -214,6 +235,16 @@ def selftest():
     chk(len(audit_text("token=ghp_123456789012345678901234567890123456", "governance.py")) == 0, "豁免测试假 token")
     chk(len(audit_text('"reason": "凭据不是合法 UUID（vmess/vless 无法握手）"', "q.json")) == 0, "豁免中文原因说明里的词")
     chk(len(audit_text('"name": "示例 ss 节点"', "t.json")) == 0, "豁免无 scheme 的说明文字")
+    # --report：只写文件与类型，不带秘密内容
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        rp = os.path.join(td, "audit_report.json")
+        doc = write_report(rp, [("data/nodes.json", "凭据字段", REDACTED)])
+        back = json.load(open(rp, encoding="utf-8"))
+        chk(back["total"] == 1 and back["hits"] == [{"file": "data/nodes.json", "type": "凭据字段"}],
+            "--report 落盘只含文件与类型")
+        chk("secret-value-123" not in open(rp, encoding="utf-8").read(),
+            "--report 不含秘密片段")
     print("  selftest:", "通过" if ok else "失败")
     return ok
 
@@ -221,9 +252,22 @@ def selftest():
 def main():
     args = sys.argv[1:]
     log_paths = []
+    report_path = None
     i = 0
     while i < len(args):
         arg = args[i]
+        if arg == "--report":
+            if i + 1 >= len(args) or args[i + 1].startswith("--"):
+                print("审计报告失败：--report 缺少路径，拒绝通过")
+                return 2
+            report_path = args[i + 1]
+            i += 2
+            continue
+        if arg.startswith("--report="):
+            report_path = arg.partition("=")[2]
+            if not report_path:
+                print("审计报告失败：--report 缺少路径，拒绝通过")
+                return 2
         if arg == "--log":
             if i + 1 >= len(args) or args[i + 1].startswith("--"):
                 print("日志扫描失败：--log 缺少路径，拒绝通过")
@@ -285,6 +329,9 @@ def main():
         for rel, typ, frag in all_hits[:20]:
             print(f"  ✘ {rel}: {typ} → 内容已隐藏")
         print(f"结论：命中 {len(all_hits)} 处疑似凭据 → 拦下发布")
+        if report_path:
+            write_report(report_path, all_hits)
+            print(f"  命中清单已写入 {report_path}（只含文件与类型）")
         return 1
     if public_scan_failed:
         print(f"  公开产物检查失败：{public_scan_failed} 个目标无法检查（错误详情已隐藏）")
@@ -293,6 +340,8 @@ def main():
     if log_scan_failed:
         print("结论：日志扫描不完整 → 拒绝通过")
         return 2
+    if report_path:
+        write_report(report_path, all_hits)
     print("结论：未发现凭据/令牌泄漏 → 允许发布")
     return 0
 

@@ -102,6 +102,39 @@ def _clean_name(name, proto=""):
     return name
 
 
+def public_name(region, proto, seq):
+    """P2：公开名字统一重命名。只含地区 + 协议 + 序号，不含上游原文——
+    上游名字里能藏的东西（凭据、URI、长令牌、钓鱼文字）种类无限，
+    清洗规则永远追不上；重命名是断根，清洗只是打补丁。"""
+    return f"{(region or '其他')}-{(proto or '其他')}-{seq:04d}"
+
+
+def assign_public_names(rows):
+    """给一批节点分配公开名，返回与输入同顺序的名字列表。
+
+    确定性：按（地区、协议、地址、来源、来源 ID、原名）排序后按
+    （地区、协议）分组从 1 开始编号。同一批输入在采集、榜单、订阅
+    三处算出的名字完全一致；同地址同协议的多凭据节点靠行序号区分，
+    不会重名。原名只作排序 tiebreak，不进结果。
+    """
+    order = sorted(range(len(rows)), key=lambda i: (
+        rows[i].get("region") or "其他",
+        rows[i].get("proto") or "其他",
+        rows[i].get("addr") or "",
+        rows[i].get("src") or "",
+        ",".join(rows[i].get("src_ids") or []),
+        rows[i].get("name") or "",
+    ))
+    counters = {}
+    names = [""] * len(rows)
+    for i in order:
+        r = rows[i]
+        key = ((r.get("region") or "其他"), (r.get("proto") or "其他"))
+        counters[key] = counters.get(key, 0) + 1
+        names[i] = public_name(key[0], key[1], counters[key])
+    return names
+
+
 def _b64d(s):
     """宽松 base64 解码：补 padding、兼容 -_ 与无 padding。"""
     s = s.strip().replace("\n", "")

@@ -207,6 +207,13 @@ def collect(use_cache=False):
                          # 但要让 mihomo 真的连上，必须有 network/sni/flow/reality 这些。
                          # 不进页面、不进 data/nodes.json，只进 gitignore 的 export/
                          "cfg": {k: v for k, v in node.items() if k != "uri"}})
+    # P2：公开名字统一重命名（地区-协议-序号），上游原名不再进公开产物。
+    # region 已在上面由原名算出，顺序不能反；原名只留 orig_name 内部备查，
+    # assemble() 不输出它，data/nodes.json 里没有这个字段。
+    _pub = nodes_parse.assign_public_names(kept)
+    for n, pn in zip(kept, _pub):
+        n["orig_name"] = n["name"]
+        n["name"] = pn
     return kept, stats, errors, raw_total, uniq, rejects
 
 
@@ -729,6 +736,16 @@ def _load_quarantine():
         return {}
 
 
+def _load_degraded():
+    """P1：降级发布状态。sanitize_public.py 在审计命中隔离后写
+    data/degraded.json；读不到（干净轮次）返回 {}，页面不显示标记。"""
+    try:
+        d = json.load(open(os.path.join(OUT_DATA, "degraded.json"), encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
 def _load_sub_counts():
     """订阅各分组的条数。订阅文件本身含凭据不进仓库，页面只能显示「有几条」。
     读不到就是空 dict，页面那块自动不显示，不编造数字。"""
@@ -816,6 +833,9 @@ def assemble(nodes, raw_total, errors, counts, probes, delta, health, srcstat=No
         # 隔离区是「声明数与入库数的缺口」的另一半，比「几个源被隔离」有用得多：
         # 用户看到 15,306 变 10,216，第一反应就是「剩下的去哪了」
         "quarantine": _load_quarantine(),
+        # P1：降级发布标记。干净轮次 degraded.json 不存在或 degraded=false，
+        # 页面不显示；隔离/缩水恢复后显示“降级发布：已剔除 N 条”。
+        "degraded": _load_degraded(),
         "isolated": sum(1 for g in groups for it in g["items"]
                         if it.get("src_state") == "isolated"),
         "protos": dict(Counter(n["proto"] for n in nodes).most_common()),
@@ -1048,7 +1068,10 @@ def main():
     netsafe.write_atomic(full, json.dumps(
         [{"src": n["src"], "src_ids": n.get("src_ids", []),
           "src_names": n.get("src_names", []),
-          "fp": n["fp"], "uri": n["uri"], **n["cfg"]} for n in nodes],
+          "fp": n["fp"], "uri": n["uri"], **n["cfg"],
+          # P2：nodes_full 里的 name 也用公开重命名后的名字（榜单与订阅
+          # 都读这里），原名只留 orig_name 内部备查。
+          "name": n["name"], "orig_name": n.get("orig_name", "")} for n in nodes],
         ensure_ascii=False))
     try:
         os.chmod(full, 0o600)

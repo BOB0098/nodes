@@ -115,8 +115,11 @@ def main():
             shutil.copy2(src, dst)
         print(f"  已备份 {len(rels)} 个产物到临时副本")
 
-        # 2. 副本节点数跌到上一版 60% 以下，不重生成 manifest。
-        retained_count = (previous_count * 59) // 100
+        # 2. 副本节点数跌到上一版 50% 以下，不重生成 manifest。
+        # P1 对齐：check_consistency 的缩水门槛已从 60% 改为 50%（与
+        # sanitize 的隔离保留比例一致），演练注入的故障必须低于新门槛，
+        # 否则门禁不触发、演练测不到东西。
+        retained_count = (previous_count * 49) // 100
         doc["nodes"] = nodes[:retained_count]
         stats["dedup"] = retained_count
         with open(target, "w", encoding="utf-8") as output:

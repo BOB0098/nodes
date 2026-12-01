@@ -40,7 +40,17 @@ DATA = os.path.join(BASE, "data")
 MANIFEST = os.path.join(DATA, "build_manifest.json")
 SCHEMA = 2
 MAX_SKEW_MIN = 90
-MIN_KEEP_RATIO = 0.60   # 本轮条数不得低于上一版的 60%
+MIN_KEEP_RATIO = 0.50   # 本轮条数不得低于上一版的 50%。
+# P1 对齐：缩水保护（隔离后保留上一版）的阈值就是 0.5，沿用旧 0.60 会让
+# “隔离后剩 55%”这种合法降级发布在一致性检查里被误判为故障。
+# workflow_dispatch 输入 min_retain_ratio 经环境变量传入；环境变量优先。
+try:
+    MIN_KEEP_RATIO = float(os.environ.get("MIN_RETAIN_RATIO")
+                           or os.environ.get("NODES_MIN_RETAIN_RATIO") or 0.50)
+except ValueError:
+    MIN_KEEP_RATIO = 0.50
+if not (0 < MIN_KEEP_RATIO <= 1):
+    MIN_KEEP_RATIO = 0.50
 
 
 def load(path):

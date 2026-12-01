@@ -121,6 +121,11 @@ def build_clash(nodes):
             names.append(p["name"])
     if not proxies:
         return None
+    # P3：url-test 组只放优选节点。分组本身可能上万条（all 组 10,219 条），
+    # 全塞进 url-test 会让客户端每 5 分钟对上万个节点挨个握手，手机根本扛不住。
+    # 超过 500 条时只取前 200 条——分组顺序就是榜单顺序（优选在前），
+    # 所以前 200 条就是最能打的 200 条；select 组仍保留全部节点，手动选不受限。
+    test_names = names if len(names) <= 500 else names[:200]
     cfg = {
         "mixed-port": 7890,
         "allow-lan": False,
@@ -131,7 +136,7 @@ def build_clash(nodes):
             {"name": "节点选择", "type": "select", "proxies": ["自动选择"] + names},
             {"name": "自动选择", "type": "url-test", "url":
              "http://www.gstatic.com/generate_204", "interval": 300,
-             "tolerance": 50, "proxies": names},
+             "tolerance": 50, "proxies": test_names},
         ],
         "rules": ["MATCH,节点选择"],
     }
@@ -226,10 +231,12 @@ def build_singbox(nodes):
             tags.append(tag)
     if not outs:
         return None
+    # P3：与 Clash 侧同口径——urltest 只放前 200 个优选，超大分组不全塞。
+    test_tags = tags if len(tags) <= 500 else tags[:200]
     head = [
         {"type": "selector", "tag": "节点选择", "outbounds": ["自动选择"] + tags,
          "default": "自动选择"},
-        {"type": "urltest", "tag": "自动选择", "outbounds": tags,
+        {"type": "urltest", "tag": "自动选择", "outbounds": test_tags,
          "url": "http://www.gstatic.com/generate_204", "interval": "5m"},
     ]
     doc = {"log": {"level": "info"},
@@ -382,6 +389,20 @@ def selftest():
     y = build_clash(ns)
     chk(verify("clash", y, 3)[0], "Clash YAML 可反解且条数一致")
     chk("节点选择" in y and "自动选择" in y, "策略组存在")
+    # P3：url-test 组已存在（generate_204 / 300 秒），超大分组只放前 200
+    big = [dict(ns[0], server=f"10.0.{i // 256}.{i % 256}", name=f"N-{i}")
+           for i in range(600)]
+    yb = yaml.safe_load(build_clash(big))
+    ut = next(g for g in yb["proxy-groups"] if g["type"] == "url-test")
+    sel = next(g for g in yb["proxy-groups"] if g["type"] == "select")
+    chk(ut["url"] == "http://www.gstatic.com/generate_204" and ut["interval"] == 300,
+        "url-test 用 generate_204、每 300 秒重测")
+    chk(len(ut["proxies"]) == 200 and len(sel["proxies"]) == 601,
+        f"600 条分组：url-test 只取前 200（{len(ut['proxies'])}），select 保留全部（{len(sel['proxies'])}）")
+    jb = json.loads(build_singbox(big))
+    sbut = next(o for o in jb["outbounds"] if o.get("type") == "urltest")
+    chk(len(sbut["outbounds"]) == 200 and sbut["interval"] == "5m",
+        "sing-box urltest 同口径只取前 200、间隔 5m")
     j = build_singbox(ns)
     chk(verify("singbox", j, 3)[0], "sing-box JSON 可反解")
     chk('"selector"' in j and '"urltest"' in j, "selector/urltest 存在")

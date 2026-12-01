@@ -263,8 +263,9 @@ class DrillPublishIsolationTest(unittest.TestCase):
         self.assertEqual(len(interrupted), 1, interrupted)
         changed_copy = json.loads(
             (interrupted[0] / "data/nodes.json").read_text(encoding="utf-8"))
-        self.assertEqual(changed_copy["stats"]["dedup"], 5)
-        self.assertEqual(len(changed_copy["nodes"]), 5)
+        # P1 对齐：演练注入改为上一版的 49%（10 条 → 4 条），与 50% 门槛一致
+        self.assertEqual(changed_copy["stats"]["dedup"], 4)
+        self.assertEqual(len(changed_copy["nodes"]), 4)
 
 
 if __name__ == "__main__":

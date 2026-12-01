@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191B1A" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="免费节点订阅索引：三协议分组、真实可用率、一键复制与二维码导入。">
 <title>节点配置链接 · 免费节点订阅索引</title>
 <style>
@@ -13,13 +14,18 @@
    列表为主体：细分割线 + 轻量容器，去掉大卡片/大阴影/大按钮。
    改版只动这一段，不碰采集逻辑。 */
 :root{
+  color-scheme:light dark;
   --bg:#F7F7F5; --surface:#FFFFFF; --surface-2:#F2F2EF;
   --ink:#242A28; --ink-2:#67706C; --ink-3:#7C827E; --line:#E9EAE6;
   --accent:#34745B; --accent-soft:rgba(52,116,91,.09); --accent-line:rgba(52,116,91,.22);
   /* 协议辅助色：小圆点/小标签用，不做大面积装饰 */
   --c-clash:#8B84D6; --c-v2ray:#69B99A; --c-singbox:#A27BD2;
   --ok:#5FA981; --warn:#D9954B; --bad:#D97070;
-  --ok-ink:#3E7C5E; --warn-ink:#A66724; --bad-ink:#B14C4C;
+  /* ok/warn 文字色比原版略深一档：状态 pill 与降级 badge 都是彩色淡底，
+     原 #3E7C5E/#A66724 在淡底上只有 4.4/3.7:1，加深后 pill 上 5.2/5.6:1、badge 上 5.1:1 */
+  --ok-ink:#35704F; --warn-ink:#8A5410; --bad-ink:#B14C4C;
+  /* 状态标签淡底：文字色不变，只加一层同色淡底，层级比纯文字高一级 */
+  --ok-soft:rgba(95,169,129,.13); --warn-soft:rgba(217,149,75,.14); --bad-soft:rgba(217,112,112,.13);
   --r-card:12px; --r-sub:10px;
   --sh-1:0 1px 2px rgba(36,42,40,.06);
   --sh-press:0 1px 2px rgba(36,42,40,.08) inset;
@@ -40,15 +46,20 @@
     --accent:#7BB99D; --accent-soft:rgba(123,185,157,.12); --accent-line:rgba(123,185,157,.26);
     --ok:#6FCB98; --warn:#E8A85F; --bad:#E88484;
     --ok-ink:#7DD3A6; --warn-ink:#E8A85F; --bad-ink:#E88484;
+    --ok-soft:rgba(111,203,152,.15); --warn-soft:rgba(232,168,95,.16); --bad-soft:rgba(232,132,132,.16);
     --sh-1:0 1px 2px rgba(0,0,0,.3);
   }
   .dmodal{
     --d-bg:#26231F; --d-surface:#2E2A25; --d-ink:#F1EAE0; --d-ink-2:#B7AFA2;
     --d-btn:#3D7A58; --d-btn-ink:#FFFFFF; --d-line:#3D382F;
   }
+  /* 深色下警告底用暖琥珀，避免浅色那套偏黄底在深底上发灰 */
+  .degraded-badge{background:rgba(232,168,95,.18);border-color:rgba(232,168,95,.55)}
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+/* 图标描边按文字粗细渲染：不随 viewBox 缩放变细（better-ui icons.md） */
+svg :is(path,rect,circle){vector-effect:non-scaling-stroke}
 body{
   margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
   font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased;
@@ -75,10 +86,16 @@ header{padding:20px 2px 10px}
 .brand .logo svg{width:16px;height:16px}
 .brand h1{font-size:20px;font-weight:750;letter-spacing:.3px;margin:0;line-height:1.2}
 .brand .tag{font-size:11px;color:var(--ink-2);margin-left:2px;align-self:flex-end;padding-bottom:3px}
-.head-meta{margin-top:7px;font-size:12px;color:var(--ink-2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.head-meta{margin-top:7px;font-size:12px;color:var(--ink-2);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .head-meta .dot{width:5px;height:5px;border-radius:50%;background:var(--ok);flex:none}
 .head-meta b{color:var(--ink);font-weight:650}
 .head-meta .sep{color:var(--ink-3)}
+/* P1：降级发布标记——本轮因审计隔离/缩水恢复而未全量更新时显示。
+   降级是异常态：加粗、加深底色、加 "!" 标记、靠右对齐，不能淹没在灰色文字里。
+   注意：display 覆盖了 [hidden] 的默认隐藏，必须显式补回 [hidden]{display:none} */
+.degraded-badge{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:11px;font-weight:700;color:var(--warn-ink);background:rgba(217,149,75,.18);border:1px solid rgba(217,149,75,.5);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.degraded-badge[hidden]{display:none}
+.degraded-badge::before{content:"!";font-size:11px;font-weight:800;line-height:1}
 
 /* ── 数据概览：紧凑单行指标条（去掉三张大统计卡）── */
 .ov-strip{
@@ -93,6 +110,9 @@ header{padding:20px 2px 10px}
 /* 关键字段完整可读：不用省略号隐藏内容（任务书 P23 三-1） */
 .ov-strip span{font-size:11px;color:var(--ink-2);white-space:nowrap}
 .ov-strip .ov-item.warn b{color:var(--warn-ink);font-size:13px}
+/* 可用率偏低时：数字前加警告圆点、标签同步变警告色，状态一眼可见 */
+.ov-strip .ov-item.warn b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warn);margin-right:5px}
+.ov-strip .ov-item.warn span{color:var(--warn-ink)}
 /* 窄屏（360~419）：收紧字号与间距，三项完整同屏显示 */
 @media (max-width:419px){
   .ov-strip{flex-wrap:wrap;row-gap:4px}
@@ -115,7 +135,8 @@ header{padding:20px 2px 10px}
 .g-head.v2ray .g-dot{background:var(--c-v2ray)}
 .g-head.singbox .g-dot{background:var(--c-singbox)}
 .g-title{font-size:14px;font-weight:700;letter-spacing:.2px}
-.g-count{font-size:12px;color:var(--ink-2);font-weight:600}
+/* 条数做成淡底 pill，与标题文字分层 */
+.g-count{font-size:12px;color:var(--ink-2);font-weight:600;background:var(--surface-2);border-radius:999px;padding:2px 8px}
 .g-core{margin-left:auto;font-size:11px;color:var(--ink-3)}
 .g-chev{margin-left:2px;width:14px;height:14px;color:var(--ink-3);transition:transform .25s var(--e-out)}
 .group.collapsed .g-chev{transform:rotate(-90deg)}
@@ -131,16 +152,22 @@ header{padding:20px 2px 10px}
 .row:active{background:var(--surface-2)}
 .row.dim .r-name,.row.dim .r2{opacity:.72}
 .r1{display:flex;align-items:center;gap:8px;min-height:36px}
+/* 窄屏：状态 pill 加宽后行内更挤，收紧间距保住 44px 按钮不被推出可视区 */
+@media (max-width:419px){
+  .r1{gap:6px}
+  .r-status{padding:1px 6px}
+}
 .r-name{font-size:14px;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:52%}
 .r-sub{
   font-size:10px;font-weight:650;color:var(--accent);background:var(--accent-soft);
   border-radius:5px;padding:1px 6px;flex:none;
 }
-.r-status{font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--ink-2)}
+/* 状态标签：文字色不变，加同色淡底 pill，行内一眼可扫；圆点保留 */
+.r-status{font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--ink-2);padding:2px 7px;border-radius:999px}
 .r-status i{width:6px;height:6px;border-radius:50%;flex:none}
-.r-status.ok{color:var(--ok-ink)} .r-status.ok i{background:var(--ok)}
-.r-status.warn{color:var(--warn-ink)} .r-status.warn i{background:var(--warn)}
-.r-status.bad{color:var(--bad-ink)} .r-status.bad i{background:var(--bad)}
+.r-status.ok{color:var(--ok-ink);background:var(--ok-soft)} .r-status.ok i{background:var(--ok)}
+.r-status.warn{color:var(--warn-ink);background:var(--warn-soft)} .r-status.warn i{background:var(--warn)}
+.r-status.bad{color:var(--bad-ink);background:var(--bad-soft)} .r-status.bad i{background:var(--bad)}
 .r-acts{margin-left:auto;display:flex;gap:2px;flex:none;margin-right:-6px}
 .rbtn{
   width:44px;height:44px;display:grid;place-items:center;border-radius:10px;
@@ -149,6 +176,16 @@ header{padding:20px 2px 10px}
 .rbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .rbtn:active{background:var(--surface-2);transform:translateY(1px)}
 .rbtn.copied{color:var(--ok-ink)}
+/* hover 只在 hover-capable 设备上（better-ui）：触屏 :hover 会粘滞成选中态 */
+@media (hover:hover){
+  .g-head:hover{background:var(--surface-2)}
+  .rbtn:hover{background:var(--surface-2);color:var(--ink)}
+  .tab:hover{color:var(--ink-2)}
+  .dm-btn:hover{filter:brightness(1.06)}
+  .dm-btn.ghost:hover{border-color:var(--d-ink-2)}
+  .dm-close:hover{border-color:var(--d-ink-2)}
+  .qr-x:hover{color:var(--d-ink)}
+}
 .r2{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin-top:1px}
 .r2 .sep{color:var(--ink-3)}
 .r2 b{color:var(--ink);font-weight:650}
@@ -177,8 +214,10 @@ header{padding:20px 2px 10px}
 .toast{
   position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);
   background:var(--ink);color:var(--bg);padding:9px 17px;border-radius:11px;
+  border:1px solid transparent; /* 阴影在 forced-colors 下会被去掉，透明边框留一条边 */
   font-size:13px;font-weight:600;box-shadow:var(--sh-1);z-index:90;
-  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--e-out);white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--e-out);
+  max-width:calc(100vw - 32px);text-align:center; /* 窄屏允许换行，不裁关键文案 */
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -198,14 +237,14 @@ header{padding:20px 2px 10px}
   max-height:88vh;overflow-y:auto;overscroll-behavior:contain;
 }
 .overlay.show .dmodal{transform:translateY(0)}
-.dm-head{display:flex;align-items:flex-start;gap:10px;padding:18px 18px 10px;position:sticky;top:0;background:var(--d-bg);z-index:1}
+.dm-head{display:flex;align-items:flex-start;gap:10px;padding:18px 18px 10px;position:sticky;top:0;background:var(--d-bg);z-index:1;border-bottom:1px solid var(--d-line)}
 .dm-head .grip{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:3px;background:var(--d-line)}
 .dm-title{font-size:17px;font-weight:720;line-height:1.25}
-.dm-status{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:650;margin-left:8px;vertical-align:2px}
+.dm-status{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:650;margin-left:8px;vertical-align:2px;padding:2px 8px;border-radius:999px}
 .dm-status i{width:6px;height:6px;border-radius:50%}
-.dm-status.ok{color:var(--ok-ink)} .dm-status.ok i{background:var(--ok)}
-.dm-status.warn{color:var(--warn-ink)} .dm-status.warn i{background:var(--warn)}
-.dm-status.bad{color:var(--bad-ink)} .dm-status.bad i{background:var(--bad)}
+.dm-status.ok{color:var(--ok-ink);background:var(--ok-soft)} .dm-status.ok i{background:var(--ok)}
+.dm-status.warn{color:var(--warn-ink);background:var(--warn-soft)} .dm-status.warn i{background:var(--warn)}
+.dm-status.bad{color:var(--bad-ink);background:var(--bad-soft)} .dm-status.bad i{background:var(--bad)}
 .dm-sub{font-size:12px;color:var(--d-ink-2);margin-top:3px}
 .dm-close{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--d-line);background:var(--d-surface);color:var(--d-ink);display:grid;place-items:center;flex:none;font-size:16px}
 .dm-close:active{transform:translateY(1px)}
@@ -217,6 +256,8 @@ header{padding:20px 2px 10px}
 .dm-key b .unit{font-size:11px;font-weight:600;color:var(--d-ink-2)}
 .dm-key span{font-size:11px;color:var(--d-ink-2)}
 .dm-key .weak b{color:var(--bad-ink)}
+/* P7 的 EWMA 是第 4 项：4 项时改 2×2，避免 3+1 留一个空位 */
+.dm-key:has(> :nth-child(4)){grid-template-columns:repeat(2,1fr)}
 .dm-card{background:var(--d-surface);border:1px solid var(--d-line);border-radius:var(--r-sub);padding:2px 13px}
 .dm-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--d-line)}
 .dm-row:last-child{border-bottom:0}
@@ -226,9 +267,17 @@ header{padding:20px 2px 10px}
 .dm-row .v .sub{font-weight:500;color:var(--d-ink-2);font-size:12px}
 .dm-row .v.mono{font-size:11.5px;font-weight:500;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .dm-row .v.sub{font-weight:500;color:var(--d-ink-2);font-size:12px}
+/* P6：备用通道小按钮——主强调色淡底 + 描边 pill，与主「复制订阅」实心按钮分层；
+   文字色用 --accent（深色下 #7BB99D 可读），不用 --d-btn（深色下 #3D7A58 在深底上太暗） */
+.ch-btn{display:inline-flex;align-items:center;min-height:32px;padding:5px 12px;margin-right:8px;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:650}
+.ch-btn:active{transform:translateY(1px)}
+@media (hover:hover){ .ch-btn:hover{border-color:var(--accent)} }
+/* 备用通道行：标签走主强调色加粗、说明另起一行，与普通信息行分开 */
+.dm-row:has(.ch-btn) .k{color:var(--accent);font-weight:700}
+.dm-row:has(.ch-btn) .v .sub{display:block;margin-top:7px}
 .dm-note{font-size:12px;color:var(--d-ink-2);line-height:1.6;margin:12px 2px 4px}
 .dm-warn{background:rgba(217,149,75,.12);border:1px solid rgba(217,149,75,.3);color:var(--warn-ink);border-radius:10px;padding:8px 12px;font-size:12px;margin:10px 2px}
-.dm-acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:var(--d-bg)}
+.dm-acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:var(--d-bg);border-top:1px solid var(--d-line)}
 .dm-btn{
   min-height:44px;border-radius:var(--r-sub);border:1px solid transparent;
   background:var(--d-btn);color:var(--d-btn-ink);font-size:13px;font-weight:650;
@@ -247,7 +296,7 @@ header{padding:20px 2px 10px}
 }
 .overlay.show .qr-sheet{transform:none}
 .qr-sheet h3{font-size:15px;margin:0 0 14px;font-weight:700}
-.qr-sheet .qr-c{width:220px;height:220px;max-width:100%;background:#fff;border-radius:12px;padding:10px;margin:0 auto;display:block}
+.qr-sheet .qr-c{width:220px;height:220px;max-width:100%;background:#fff;border-radius:12px;padding:10px;margin:0 auto;display:block;outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
 .qr-sheet .qr-tip{font-size:12px;color:var(--d-ink-2);margin:14px 0 0}
 .qr-sheet .qr-copy{margin-top:14px;width:100%;min-height:46px}
 .qr-sheet .qr-x{position:absolute;top:14px;right:16px;width:46px;height:46px;border:0;background:none;color:var(--d-ink-2);font-size:18px}
@@ -314,6 +363,7 @@ header{padding:20px 2px 10px}
     <div class="head-meta">
       <span class="dot"></span><span>数据更新 <b id="upd">—</b></span>
       <span class="sep">·</span><span>每 3 小时自动采集</span>
+      <span class="degraded-badge" id="degradedBadge" hidden></span>
     </div>
   </header>
 
@@ -371,7 +421,7 @@ header{padding:20px 2px 10px}
     <div class="dm-body" id="dmBody"></div>
     <div class="dm-acts">
       <button class="dm-btn" id="dmCopy" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>复制订阅</button>
-      <button class="dm-btn" id="dmQr" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg>二维码</button>
+      <button class="dm-btn ghost" id="dmQr" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg>二维码</button>
     </div>
   </div>
 </div>
@@ -716,6 +766,16 @@ const PICKS = __PICKS__;
     }
     const t = st.checked_at || DATA.updated || '—';
     document.getElementById('ovTime').textContent = String(t).slice(-5) || '—';
+    /* P1：降级发布标记。degraded 只在隔离/缩水恢复的轮次为 true，干净轮次不显示 */
+    const dg = st.degraded || {};
+    if (dg.degraded) {
+      const b = document.getElementById('degradedBadge');
+      b.hidden = false;
+      b.textContent = dg.reason === 'shrink_protection'
+        ? '降级发布：已恢复上一版数据'
+        : '降级发布：已剔除 ' + (dg.removed || 0) + ' 条异常节点';
+      b.title = '本轮审计发现异常内容，异常节点已剔除、其余照常发布；数据仍可用';
+    }
   })();
 
   /* ── 首页分组与卡片 ── */
@@ -815,6 +875,18 @@ const PICKS = __PICKS__;
     r.append(kk,vv); return r;
   }
   function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  /* P6：订阅双通道。raw.githubusercontent.com/<user>/<repo>/<branch>/<path>
+     可换 jsDelivr（cdn.jsdelivr.net/gh/<user>/<repo>@<branch>/<path>）与
+     ghproxy（ghproxy.net/<原地址>）两个备用地址；非 GitHub 源（博客、radarhub
+     等）没有等价通道，只给原地址。纯字符串映射，不改订阅内容本身。 */
+  function altChannels(url){
+    const m = /^https:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(.+)$/.exec(url || '');
+    if (!m) return null;
+    return {
+      jsdelivr: 'https://cdn.jsdelivr.net/gh/' + m[1] + '/' + m[2] + '@' + m[3] + '/' + m[4],
+      ghproxy: 'https://ghproxy.net/' + url
+    };
+  }
   function openDetail(it, d, cls, stt){
     cur={it,d};
     lastFocus=document.activeElement;
@@ -837,15 +909,35 @@ const PICKS = __PICKS__;
     key.appendChild(kItem(String(cnt),'可用节点'));
     key.appendChild(kItem(pct!==null?(pct+'<span class="unit">%</span>'):'不足','真实可用率', pct!==null&&pct<10));
     key.appendChild(kItem(esc(it.grade||'—')+(it.grade_score!=null?'<span class="unit"> '+it.grade_score+' 分</span>':''),'质量等级'));
+    /* P7：来源质量分 EWMA（governance.py 每轮算，嵌在 GOVERNANCE.by_source_id 里） */
+    const gov=(GOVERNANCE.by_source_id&&GOVERNANCE.by_source_id[it.sid])
+           ||(GOVERNANCE.sources&&GOVERNANCE.sources[d.name])||null;
+    if (gov&&gov.ewma!=null)
+      key.appendChild(kItem((gov.ewma*100).toFixed(0)+'<span class="unit">%</span>','质量分 EWMA'));
     dmBody.appendChild(key);
     // 次级信息：仓库 / 订阅地址 / 样本 / 直连 / 客户端 / 更新时间
     const box=document.createElement('div'); box.className='dm-card';
     box.appendChild(row('订阅地址',esc(it.url),true));
+    /* P6：备用通道。GitHub 源给 jsDelivr 与 ghproxy 两个等价地址，一个打不开换另一个 */
+    const alt=altChannels(it.url);
+    if (alt){
+      const r=document.createElement('div'); r.className='dm-row';
+      const kk=document.createElement('span'); kk.className='k'; kk.textContent='备用通道';
+      const vv=document.createElement('div'); vv.className='v';
+      const mk=(label,u)=>{ const b=document.createElement('button'); b.type='button'; b.className='ch-btn'; b.textContent=label; b.addEventListener('click',()=>copyText(u,'已复制 '+label+' 备用链接')); return b; };
+      vv.append(mk('jsDelivr',alt.jsdelivr), mk('ghproxy',alt.ghproxy));
+      const note=document.createElement('span'); note.className='sub'; note.textContent=' 一个打不开换另一个';
+      vv.appendChild(note);
+      r.append(kk,vv); box.appendChild(r);
+    }
     if (pct!==null) box.appendChild(row('检测样本','<span class="num">'+(it.rok||0)+' / '+it.rtest+' 次握手可用</span>'));
     else box.appendChild(row('检测样本','<span class="sub">样本不足，暂不显示可用率</span>'));
     box.appendChild(row('国内直连','<span class="sub">'+(it.cnbad?'部分情况不可直连，需代理更新':'未发现明显异常')+'</span>'));
     box.appendChild(row('适用客户端','<span class="sub">'+(it.ok&&it.ok.length?it.ok.map(esc).join('、'):'按分组内核选择')+'</span>'));
     box.appendChild(row('更新时间','<span class="num">'+ageText(it.age_h)+'</span>'));
+    /* P7：被自动标记停用的源，在详情卡里写清原因（只标不删，见 sources.yaml 注释） */
+    if (gov&&gov.auto_disabled)
+      box.appendChild(row('停用原因',esc(gov.auto_disabled_reason||'连续多轮解析为 0，已标记停用')));
     dmBody.appendChild(box);
     if (it.note){ const p=document.createElement('p'); p.className='dm-note'; p.textContent=it.note; dmBody.appendChild(p); }
     const w=document.createElement('div'); w.className='dm-warn';
