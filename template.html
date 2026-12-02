@@ -153,6 +153,10 @@ header{padding:16px 2px 10px}
 .g-head.clash .g-name{border-color:var(--c-clash)}
 .g-head.v2ray .g-name{border-color:var(--c-v2ray)}
 .g-head.singbox .g-name{border-color:var(--c-singbox)}
+/* 胶囊里面也上一层同色淡底（10%），不支持 color-mix 的旧浏览器自动回退到只有边框 */
+.g-head.clash .g-name{background:color-mix(in srgb,var(--c-clash) 10%,transparent)}
+.g-head.v2ray .g-name{background:color-mix(in srgb,var(--c-v2ray) 10%,transparent)}
+.g-head.singbox .g-name{background:color-mix(in srgb,var(--c-singbox) 10%,transparent)}
 /* 条数做成淡底 pill，与标题文字分层 */
 .g-count{font-size:12px;color:var(--ink-2);font-weight:500;background:var(--surface-2);border-radius:999px;padding:2px 8px}
 .g-core{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.28px;text-transform:uppercase;color:var(--ink-3)}
