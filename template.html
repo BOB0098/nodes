@@ -132,9 +132,6 @@ header{padding:16px 2px 10px}
 
 /* ── 协议分组 ── */
 .group{margin-bottom:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:4px 14px 10px}
-.group.clash{border-color:var(--c-clash)}
-.group.v2ray{border-color:var(--c-v2ray)}
-.group.singbox{border-color:var(--c-singbox)}
 /* 新鲜度圆点：只用颜色区分，不带文字；绿/橙/红三档与状态色共用同一套色值 */
 .fresh-dot{width:8px;height:8px;border-radius:50%;flex:none}
 .fresh-dot.ok{background:var(--ok)}
@@ -151,6 +148,11 @@ header{padding:16px 2px 10px}
 .g-head.v2ray .g-dot{background:var(--c-v2ray)}
 .g-head.singbox .g-dot{background:var(--c-singbox)}
 .g-title{font-size:14px;font-weight:500;letter-spacing:-.2px}
+/* 分组名加组颜色细框：圆点 + 标题一起框住，区别各组；整组大框已撤 */
+.g-name{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:2px 10px 2px 8px}
+.g-head.clash .g-name{border-color:var(--c-clash)}
+.g-head.v2ray .g-name{border-color:var(--c-v2ray)}
+.g-head.singbox .g-name{border-color:var(--c-singbox)}
 /* 条数做成淡底 pill，与标题文字分层 */
 .g-count{font-size:12px;color:var(--ink-2);font-weight:500;background:var(--surface-2);border-radius:999px;padding:2px 8px}
 .g-core{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.28px;text-transform:uppercase;color:var(--ink-3)}
@@ -851,7 +853,7 @@ const PICKS = __PICKS__;
     const head = document.createElement('button');
     head.type='button'; head.className='g-head '+cls;
     head.setAttribute('aria-expanded','true');
-    head.innerHTML = '<span class="g-dot"></span><span class="g-title"></span>'
+    head.innerHTML = '<span class="g-name"><span class="g-dot"></span><span class="g-title"></span></span>'
       +'<span class="g-count"></span><span class="g-core"></span>'
       +'<svg class="g-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     head.querySelector('.g-title').textContent = g.title==='sing-box 系' ? 'Sing-box 系' : g.title;
