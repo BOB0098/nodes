@@ -663,7 +663,12 @@ const PICKS = __PICKS__;
     'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/all_sub.txt':{name:'v2ray-configs',sub:'',repo:'https://github.com/MatinGhanbari/v2ray-configs'},
     'https://raw.githubusercontent.com/bzfq21/proxy-singbox/main/singbox-config.json':{name:'bzfq21',sub:'',repo:'https://github.com/bzfq21/proxy-singbox'},
     'https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/sing-box.json':{name:'awesome-vpn',sub:'',repo:'https://github.com/awesome-vpn/awesome-vpn'},
-    'https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt':{name:'Andrejewild',sub:'',repo:'https://github.com/Andrejewild/hiddify-singbox-configs-ru'}
+    'https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt':{name:'Andrejewild',sub:'',repo:'https://github.com/Andrejewild/hiddify-singbox-configs-ru'},
+    'https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml':{name:'Au1rxx',sub:'',repo:'https://github.com/Au1rxx/free-vpn-subscriptions'},
+    'https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/verified.yaml':{name:'LeilaoMi',sub:'verified',repo:'https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized'},
+    'https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt':{name:'FreeHarbor',sub:'verified',repo:'https://github.com/Leechuihui/FreeHarbor'},
+    'https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt':{name:'zixf',sub:'',repo:'https://github.com/chenzhihan1751-cyber/node-sub-zixf'},
+    'https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt':{name:'v2go',sub:'',repo:'https://github.com/Danialsamadi/v2go'}
   };
   const KEYS = {clash:'clash', v2ray:'v2ray', singbox:'singbox'};
   const GROUP_CLASS = ['clash','v2ray','singbox'];
@@ -671,8 +676,17 @@ const PICKS = __PICKS__;
     const d = DISPLAY[it.url];
     if (d) return d;
     // 兜底：从 URL 猜一个可读名，但绝不改 url 本身
+    // raw.githubusercontent.com/<owner>/<repo>/… 用 owner 当名，别用整串域名
     let n = 'source';
-    try { const u = new URL(it.url); n = u.hostname.replace(/^www\./,''); } catch(e){}
+    try {
+      const u = new URL(it.url);
+      if (u.hostname === 'raw.githubusercontent.com') {
+        const owner = u.pathname.split('/').filter(Boolean)[0];
+        n = owner || 'github';
+      } else {
+        n = u.hostname.replace(/^www\./,'');
+      }
+    } catch(e){}
     return {name:n, sub:'', repo:''};
   }
   function ageText(h){
@@ -918,15 +932,15 @@ const PICKS = __PICKS__;
     // 次级信息：仓库 / 订阅地址 / 样本 / 直连 / 客户端 / 更新时间
     const box=document.createElement('div'); box.className='dm-card';
     box.appendChild(row('订阅地址',esc(it.url),true));
-    /* P6：备用通道。GitHub 源给 jsDelivr 与 ghproxy 两个等价地址，一个打不开换另一个 */
+    /* P6：备用通道。GitHub 源给 jsDelivr 与 ghproxy 两个等价地址，主地址打不开时点任一按钮复制备用链接，内容相同 */
     const alt=altChannels(it.url);
     if (alt){
       const r=document.createElement('div'); r.className='dm-row';
-      const kk=document.createElement('span'); kk.className='k'; kk.textContent='备用通道';
+      const kk=document.createElement('span'); kk.className='k'; kk.textContent='备用订阅链接';
       const vv=document.createElement('div'); vv.className='v';
       const mk=(label,u)=>{ const b=document.createElement('button'); b.type='button'; b.className='ch-btn'; b.textContent=label; b.addEventListener('click',()=>copyText(u,'已复制 '+label+' 备用链接')); return b; };
       vv.append(mk('jsDelivr',alt.jsdelivr), mk('ghproxy',alt.ghproxy));
-      const note=document.createElement('span'); note.className='sub'; note.textContent=' 一个打不开换另一个';
+      const note=document.createElement('span'); note.className='sub'; note.textContent='主地址打不开时，点任一按钮复制，内容与主地址相同';
       vv.appendChild(note);
       r.append(kk,vv); box.appendChild(r);
     }
