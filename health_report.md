@@ -1,27 +1,32 @@
 # 健康报告
 
-- 数据更新时间：11-28 15:48
-- 源可用 / 总数：15 / 15（另有 3 条已停用源历史记录未计入）
-- 节点总数（去重后）：10,219（上游声明 15,745 条）
-- 真测通过（mihomo 真握手）：263 / 919（28.6%）
-- Top 来源：blog.ermao.net（24/24，100%）
+- 数据更新时间：12-02 10:52
+- 源可用 / 总数：20 / 20（另有 4 条已停用源历史记录未计入）
+- 节点总数（去重后）：12,087（上游声明 19,152 条）
+- 真测通过（mihomo 真握手）：466 / 1200（38.8%）
+- Top 来源：raw.githubusercontent.com（24/24，100%）
 
 ## 各源
 
 | 来源 | 可用率 | 通过 / 抽样 | 最近抓取 |
 | --- | --- | --- | --- |
-| blog.ermao.net | 100% | 24/24 | 11-28 15:48 |
-| blog.ermao.net | 100% | 24/24 | 11-28 15:48 |
-| raw.githubusercontent.com | 100% | 24/24 | 11-28 15:48 |
-| blog.ermao.net | 100% | 24/24 | 11-28 15:48 |
-| raw.githubusercontent.com | 100% | 24/24 | 11-28 15:48 |
-| raw.githubusercontent.com | 100% | 23/23 | 11-28 15:48 |
-| raw.githubusercontent.com | 96% | 23/24 | 11-28 15:48 |
-| radarhub.top | 92% | 22/24 | 11-28 15:48 |
-| radarhub.top | 92% | 22/24 | 11-28 15:48 |
-| raw.githubusercontent.com | 88% | 21/24 | 11-28 15:48 |
-| raw.githubusercontent.com | 94% | 17/18 | 11-28 15:48 |
-| raw.githubusercontent.com | 78% | 14/18 | 11-28 15:48 |
-| raw.githubusercontent.com | 100% | 12/12 | 11-28 15:48 |
-| raw.githubusercontent.com | 46% | 11/24 | 11-28 15:48 |
-| raw.githubusercontent.com | 42% | 10/24 | 11-28 15:48 |
+| raw.githubusercontent.com | 100% | 24/24 | 12-02 10:52 |
+| raw.githubusercontent.com | 100% | 24/24 | 12-02 10:52 |
+| raw.githubusercontent.com | 100% | 24/24 | 12-02 10:52 |
+| raw.githubusercontent.com | 100% | 24/24 | 12-02 10:52 |
+| raw.githubusercontent.com | 100% | 24/24 | 12-02 10:52 |
+| raw.githubusercontent.com | 100% | 24/24 | 12-02 10:52 |
+| raw.githubusercontent.com | 100% | 24/24 | 12-02 10:52 |
+| raw.githubusercontent.com | 100% | 24/24 | 12-02 10:52 |
+| blog.ermao.net | 96% | 23/24 | 12-02 10:52 |
+| radarhub.top | 96% | 23/24 | 12-02 10:52 |
+| blog.ermao.net | 96% | 23/24 | 12-02 10:52 |
+| raw.githubusercontent.com | 96% | 23/24 | 12-02 10:52 |
+| blog.ermao.net | 96% | 23/24 | 12-02 10:52 |
+| raw.githubusercontent.com | 96% | 23/24 | 12-02 10:52 |
+| radarhub.top | 96% | 23/24 | 12-02 10:52 |
+| raw.githubusercontent.com | 100% | 17/17 | 12-02 10:52 |
+| raw.githubusercontent.com | 74% | 14/19 | 12-02 10:52 |
+| raw.githubusercontent.com | 54% | 13/24 | 12-02 10:52 |
+| raw.githubusercontent.com | 100% | 11/11 | 12-02 10:52 |
+| raw.githubusercontent.com | 29% | 7/24 | 12-02 10:52 |
