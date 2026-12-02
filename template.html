@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17171C" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="免费节点订阅索引：三协议分组、真实可用率、一键复制与二维码导入。">
+<meta name="description" content="免费节点订阅索引：三协议分组、一键复制与二维码导入。">
 <title>节点配置链接 · 免费节点订阅索引</title>
 <style>
 /* ═══════════════ 设计系统 token（Cohere 2026 + 动效规范 v1.0）═══════════════
@@ -117,10 +117,6 @@ header{padding:20px 2px 10px}
 .ov-strip .unit{font-size:12px;font-weight:600;color:var(--ink-2)}
 /* 关键字段完整可读：不用省略号隐藏内容（任务书 P23 三-1） */
 .ov-strip span{font-size:11px;color:var(--ink-2);white-space:nowrap}
-.ov-strip .ov-item.warn b{color:var(--warn-ink);font-size:13px}
-/* 可用率偏低时：数字前加警告圆点、标签同步变警告色，状态一眼可见 */
-.ov-strip .ov-item.warn b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warn);margin-right:5px}
-.ov-strip .ov-item.warn span{color:var(--warn-ink)}
 /* 窄屏（360~419）：收紧字号与间距，三项完整同屏显示 */
 @media (max-width:419px){
   .ov-strip{flex-wrap:wrap;row-gap:4px}
@@ -176,17 +172,9 @@ header{padding:20px 2px 10px}
   .r-status{padding:1px 6px}
 }
 .r-name{font-size:14px;font-weight:500;letter-spacing:-.2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:52%}
-.r-sub{
-  font-size:10px;font-weight:650;color:var(--ink);background:var(--surface-2);
-  border-radius:5px;padding:1px 6px;flex:none;
-}
-/* verified 副标签：Cohere blog-filter-chip 式小暖点，文字本身保持可读对比度 */
-.r-sub::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--coral);margin-right:4px;vertical-align:1px}
-/* 状态标签：文字色不变，加同色淡底 pill，行内一眼可扫；圆点保留 */
+/* 状态标签只剩一种：已隔离（安全标签）；圆点保留 */
 .r-status{font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--ink-2);padding:2px 7px;border-radius:999px}
 .r-status i{width:6px;height:6px;border-radius:50%;flex:none}
-.r-status.ok{color:var(--ok-ink);background:var(--ok-soft)} .r-status.ok i{background:var(--ok)}
-.r-status.warn{color:var(--warn-ink);background:var(--warn-soft)} .r-status.warn i{background:var(--warn)}
 .r-status.bad{color:var(--bad-ink);background:var(--bad-soft)} .r-status.bad i{background:var(--bad)}
 .r-acts{margin-left:auto;display:flex;gap:2px;flex:none;margin-right:-6px}
 .rbtn{
@@ -210,8 +198,6 @@ header{padding:20px 2px 10px}
 .r2{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin-top:1px}
 .r2 .sep{color:var(--ink-3)}
 .r2 b{color:var(--ink);font-weight:650}
-.r2 .real b{color:var(--ok-ink)}
-.r2 .real.weak b{color:var(--bad-ink)}
 
 /* ── 底部导航 ── */
 .tabbar{
@@ -273,22 +259,17 @@ header{padding:20px 2px 10px}
 .dm-title{font-size:17px;font-weight:500;letter-spacing:-.3px;line-height:1.25}
 .dm-status{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:650;margin-left:8px;vertical-align:2px;padding:2px 8px;border-radius:999px}
 .dm-status i{width:6px;height:6px;border-radius:50%}
-.dm-status.ok{color:var(--ok-ink);background:var(--ok-soft)} .dm-status.ok i{background:var(--ok)}
-.dm-status.warn{color:var(--warn-ink);background:var(--warn-soft)} .dm-status.warn i{background:var(--warn)}
 .dm-status.bad{color:var(--bad-ink);background:var(--bad-soft)} .dm-status.bad i{background:var(--bad)}
 .dm-sub{font-size:12px;color:var(--d-ink-2);margin-top:3px}
 .dm-close{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--d-line);background:var(--d-surface);color:var(--d-ink);display:grid;place-items:center;flex:none;font-size:16px;transition:transform var(--t-press) var(--e-out)}
 .dm-close:active{transform:translateY(1px)}
 .dm-body{padding:0 18px 8px}
-/* 核心指标：可用率/节点数/质量等级 优先突出 */
-.dm-key{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 12px}
+/* 核心指标只剩可用节点一张卡，占满整行 */
+.dm-key{display:grid;grid-template-columns:1fr;gap:8px;margin:2px 0 12px}
 .dm-key .k-item{background:var(--d-surface);border-radius:var(--r-sub);padding:10px 12px}
 .dm-key b{display:block;font-size:16px;font-weight:500;letter-spacing:-.2px;line-height:1.3}
 .dm-key b .unit{font-size:11px;font-weight:600;color:var(--d-ink-2)}
 .dm-key span{font-size:11px;color:var(--d-ink-2)}
-.dm-key .weak b{color:var(--bad-ink)}
-/* P7 的 EWMA 是第 4 项：4 项时改 2×2，避免 3+1 留一个空位 */
-.dm-key:has(> :nth-child(4)){grid-template-columns:repeat(2,1fr)}
 .dm-card{background:var(--d-surface);border-radius:var(--r-sub);padding:2px 13px}
 .dm-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--d-line)}
 .dm-row:last-child{border-bottom:0}
@@ -441,7 +422,6 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 
   <section class="ov-strip num" id="overview" aria-label="数据概览">
     <div class="ov-item"><b id="ovSrc">—</b><span>数据来源</span></div>
-    <div class="ov-item"><b id="ovReal">—</b><span>真实可用率</span></div>
     <div class="ov-item"><b id="ovTime">—</b><span>检测时间</span></div>
   </section>
 
@@ -472,8 +452,6 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
   <div class="sec-card">
     <h2>常见问题</h2>
     <div class="qa"><b>复制后客户端提示导入失败？</b><p>先看客户端协议和首页分组对不对得上，Clash 链接只能进 Clash 系客户端。再点一次「复制」拿完整链接重试。</p></div>
-    <div class="qa"><b>真实可用率是什么意思？</b><p>节点经 mihomo 真实握手、拿到 204 响应才算可用，比只看端口通更严，所以数值偏低是正常的。</p></div>
-    <div class="qa"><b>为什么有的源节点很多、可用很少？</b><p>免费源里有大量失效或被转发的旧节点，本站按真实握手统计，只留真正能用的。</p></div>
     <div class="qa"><b>节点多久更新一次？</b><p>每 3 小时自动更新一次。如果某轮更新失败，页面会保留旧数据并显示降级提示。</p></div>
     <div class="qa"><b>订阅链接打不开？</b><p>主地址可能被墙，点详情里的「备用订阅链接」，内容和主地址一样。</p></div>
     <div class="qa"><b>二维码扫不出来？</b><p>链接太长时二维码可能放不下，改用「复制订阅链接」。</p></div>
@@ -728,26 +706,26 @@ const PICKS = __PICKS__;
   /* ═══════════ 展示名映射（前端独立字段，不动 sources.yaml 的 name / ID / URL）═══════════
      两个 ermaozi 来源用 sub 副标签区分；repo 为完整 GitHub 地址（详情用）。 */
   const DISPLAY = {
-    'https://blog.ermao.net/sub/reachable/clash/ermao.net':        {name:'ermaozi',   sub:'Reachable', repo:'https://github.com/ermaozi/get_subscribe'},
-    'https://blog.ermao.net/sub/clash/ermao.net':                  {name:'ermaozi',   sub:'Full',      repo:'https://github.com/ermaozi/get_subscribe'},
-    'https://blog.ermao.net/sub/v2ray/ermao.net':                  {name:'ermaozi',   sub:'',          repo:'https://github.com/ermaozi/get_subscribe'},
-    'https://radarhub.top/clash.yaml':                             {name:'radarhub',  sub:'',          repo:''},
-    'https://radarhub.top/sing-box.json':                          {name:'radarhub',  sub:'',          repo:''},
-    'https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml': {name:'anaer',     sub:'',          repo:'https://github.com/anaer/Sub'},
-    'https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml':{name:'Barabama',sub:'',repo:'https://github.com/Barabama/FreeNodes'},
-    'https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub':{name:'Pawdroid',sub:'',repo:'https://github.com/Pawdroid/Free-servers'},
-    'https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt':{name:'ALIILAPRO',sub:'',repo:'https://github.com/ALIILAPRO/v2rayNG-Config'},
-    'https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub':{name:'v2rayfree',sub:'',repo:'https://github.com/free-nodes/v2rayfree'},
-    'https://raw.githubusercontent.com/free18/v2ray/main/v.txt':   {name:'free18',    sub:'',          repo:'https://github.com/free18/v2ray'},
-    'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/all_sub.txt':{name:'v2ray-configs',sub:'',repo:'https://github.com/MatinGhanbari/v2ray-configs'},
-    'https://raw.githubusercontent.com/bzfq21/proxy-singbox/main/singbox-config.json':{name:'bzfq21',sub:'',repo:'https://github.com/bzfq21/proxy-singbox'},
-    'https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/sing-box.json':{name:'awesome-vpn',sub:'',repo:'https://github.com/awesome-vpn/awesome-vpn'},
-    'https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt':{name:'Andrejewild',sub:'',repo:'https://github.com/Andrejewild/hiddify-singbox-configs-ru'},
-    'https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml':{name:'Au1rxx',sub:'',repo:'https://github.com/Au1rxx/free-vpn-subscriptions'},
-    'https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/verified.yaml':{name:'LeilaoMi',sub:'verified',repo:'https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized'},
-    'https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt':{name:'FreeHarbor',sub:'verified',repo:'https://github.com/Leechuihui/FreeHarbor'},
-    'https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt':{name:'zixf',sub:'',repo:'https://github.com/chenzhihan1751-cyber/node-sub-zixf'},
-    'https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt':{name:'v2go',sub:'',repo:'https://github.com/Danialsamadi/v2go'}
+    'https://blog.ermao.net/sub/reachable/clash/ermao.net':        {name:'ermaozi', repo:'https://github.com/ermaozi/get_subscribe'},
+    'https://blog.ermao.net/sub/clash/ermao.net':                  {name:'ermaozi',      repo:'https://github.com/ermaozi/get_subscribe'},
+    'https://blog.ermao.net/sub/v2ray/ermao.net':                  {name:'ermaozi',          repo:'https://github.com/ermaozi/get_subscribe'},
+    'https://radarhub.top/clash.yaml':                             {name:'radarhub',          repo:''},
+    'https://radarhub.top/sing-box.json':                          {name:'radarhub',          repo:''},
+    'https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml': {name:'anaer',          repo:'https://github.com/anaer/Sub'},
+    'https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/clashmeta.yaml':{name:'Barabama',repo:'https://github.com/Barabama/FreeNodes'},
+    'https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub':{name:'Pawdroid',repo:'https://github.com/Pawdroid/Free-servers'},
+    'https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt':{name:'ALIILAPRO',repo:'https://github.com/ALIILAPRO/v2rayNG-Config'},
+    'https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub':{name:'v2rayfree',repo:'https://github.com/free-nodes/v2rayfree'},
+    'https://raw.githubusercontent.com/free18/v2ray/main/v.txt':   {name:'free18',          repo:'https://github.com/free18/v2ray'},
+    'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/base64/all_sub.txt':{name:'v2ray-configs',repo:'https://github.com/MatinGhanbari/v2ray-configs'},
+    'https://raw.githubusercontent.com/bzfq21/proxy-singbox/main/singbox-config.json':{name:'bzfq21',repo:'https://github.com/bzfq21/proxy-singbox'},
+    'https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/sing-box.json':{name:'awesome-vpn',repo:'https://github.com/awesome-vpn/awesome-vpn'},
+    'https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt':{name:'Andrejewild',repo:'https://github.com/Andrejewild/hiddify-singbox-configs-ru'},
+    'https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml':{name:'Au1rxx',repo:'https://github.com/Au1rxx/free-vpn-subscriptions'},
+    'https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/verified.yaml':{name:'LeilaoMi',repo:'https://github.com/LeilaoMi/AutoMergePublicNodes-Optimized'},
+    'https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt':{name:'FreeHarbor',repo:'https://github.com/Leechuihui/FreeHarbor'},
+    'https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt':{name:'zixf',repo:'https://github.com/chenzhihan1751-cyber/node-sub-zixf'},
+    'https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt':{name:'v2go',repo:'https://github.com/Danialsamadi/v2go'}
   };
   const KEYS = {clash:'clash', v2ray:'v2ray', singbox:'singbox'};
   const GROUP_CLASS = ['clash','v2ray','singbox'];
@@ -766,7 +744,7 @@ const PICKS = __PICKS__;
         n = u.hostname.replace(/^www\./,'');
       }
     } catch(e){}
-    return {name:n, sub:'', repo:''};
+    return {name:n, repo:''};
   }
   function ageText(h){
     if (h === null || h === undefined) return '—';
@@ -787,18 +765,6 @@ const PICKS = __PICKS__;
     if (h <= 24) return '24小时内更新';
     if (h <= 72) return '1至3天前更新';
     return '3天以上未更新';
-  }
-  function realPct(it){
-    if (!it.rtest) return null;
-    return Math.round((it.rok||0)/it.rtest*100);
-  }
-  function statusOf(it){
-    const p = realPct(it);
-    if (p === null) return {cls:'warn', txt:'样本不足'};
-    if (it.src_state === 'isolated') return {cls:'bad', txt:'已隔离'};
-    if (p >= 50) return {cls:'ok', txt:'正常'};
-    if (p >= 20) return {cls:'warn', txt:'偏低'};
-    return {cls:'bad', txt:'异常'};
   }
 
   /* ── 减少动画 / 低性能降级 ── */
@@ -863,13 +829,6 @@ const PICKS = __PICKS__;
     const st = DATA.stats || {};
     document.getElementById('upd').textContent = DATA.updated || st.checked_at || '—';
     countUp(document.getElementById('ovSrc'), st.sources ?? '—', '');
-    const rt = st.real_tested, ro = st.real_ok;
-    const ovReal = document.getElementById('ovReal');
-    if (rt && ro !== null && ro !== undefined) {
-      countUp(ovReal, Math.round(ro/rt*100), '%');
-    } else {
-      ovReal.textContent='样本不足'; ovReal.parentElement.classList.add('warn');
-    }
     const t = st.checked_at || DATA.updated || '—';
     document.getElementById('ovTime').textContent = String(t).slice(-5) || '—';
     /* P1：降级发布标记。degraded 只在隔离/缩水恢复的轮次为 true，干净轮次不显示 */
@@ -920,22 +879,20 @@ const PICKS = __PICKS__;
     });
     g.items.forEach((it, ii) => {
       const d = disp(it);
-      const stt = statusOf(it);
-      const pct = realPct(it);
+      const isolated = it.src_state==='isolated';
       const row = document.createElement('article');
-      row.className='row '+cls+(stt.cls==='bad' ? ' dim':'');
+      row.className='row '+cls+(isolated ? ' dim':'');
       row._it = it; row._d = d;
       row.style.setProperty('--ri', ii); /* 折叠时行按 20ms 交错淡出的序号 */
-      // 第一行：新鲜度圆点 + 名称 + 副标签 + 状态 + 轻量图标按钮
+      // 第一行：新鲜度圆点 + 名称 + 轻量图标按钮（已隔离时追加安全标签）
       const r1=document.createElement('div'); r1.className='r1';
       const name=document.createElement('span'); name.className='r-name'; name.textContent=d.name;
       const fc=freshCls(it.age_h);
       if (fc){ const dot=document.createElement('span'); dot.className='fresh-dot '+fc; dot.title=freshLabel(it.age_h); dot.setAttribute('aria-label', freshLabel(it.age_h)); r1.appendChild(dot); }
       r1.appendChild(name);
-      if (d.sub){ const sub=document.createElement('span'); sub.className='r-sub'; sub.textContent=d.sub; r1.appendChild(sub); }
-      const status=document.createElement('span'); status.className='r-status '+stt.cls;
-      status.innerHTML='<i></i>'; status.appendChild(document.createTextNode(stt.txt));
-      r1.appendChild(status);
+      if (isolated){ const status=document.createElement('span'); status.className='r-status bad';
+        status.innerHTML='<i></i>'; status.appendChild(document.createTextNode('已隔离'));
+        r1.appendChild(status); }
       const acts=document.createElement('div'); acts.className='r-acts';
       const copyBtn=document.createElement('button');
       copyBtn.type='button'; copyBtn.className='rbtn'; copyBtn.setAttribute('aria-label','复制 '+d.name+' 订阅链接');
@@ -952,11 +909,7 @@ const PICKS = __PICKS__;
       const r2a=document.createElement('span');
       const countValue=document.createElement('b'); countValue.textContent=String(cnt);
       r2a.append(countValue, document.createTextNode(' 节点')); r2.appendChild(r2a);
-      const sep1=document.createElement('span'); sep1.className='sep'; sep1.textContent='·'; r2.appendChild(sep1);
-      const real=document.createElement('span'); real.className='real'+(pct!==null&&pct<10?' weak':'');
-      real.innerHTML = pct!==null ? '真实 <b>'+pct+'%</b>' : '无真实样本';
-      r2.appendChild(real);
-      const sep2=document.createElement('span'); sep2.className='sep'; sep2.textContent='·'; r2.appendChild(sep2);
+      const sep=document.createElement('span'); sep.className='sep'; sep.textContent='·'; r2.appendChild(sep);
       const age=document.createElement('span'); age.textContent=ageText(it.age_h); r2.appendChild(age);
       row.append(r1, r2);
       // 整行点击打开详情（按钮除外）
@@ -975,7 +928,7 @@ const PICKS = __PICKS__;
           openQr(it.url, d.name+' 订阅二维码', e.target.closest('.rbtn'));
           return;
         }
-        if (!e.target.closest('button')) openDetail(it, d, cls, stt, row);
+        if (!e.target.closest('button')) openDetail(it, d, cls, row);
       });
       list.appendChild(row);
     });
@@ -1012,34 +965,30 @@ const PICKS = __PICKS__;
   }
   /* View Transitions 共享元素：行名 → 弹层标题（规范 §07 Web 优先检查 VT） */
   let vtN=0;
-  function openDetail(it, d, cls, stt, fromRow){
+  function openDetail(it, d, cls, fromRow){
     cur={it,d};
     lastFocus=document.activeElement;
     dmTitle.textContent=d.name;
-    // 状态标签（顶部）
+    // 安全标签（顶部）：只显示已隔离，其余情况隐藏
     const stEl=document.getElementById('dmStatus');
-    stEl.className='dm-status '+(stt?stt.cls:'ok');
-    stEl.innerHTML='<i></i>'+(stt?stt.txt:'');
+    const isolated = it.src_state==='isolated';
+    stEl.style.display = isolated ? '' : 'none';
+    if (isolated){ stEl.className='dm-status bad'; stEl.innerHTML='<i></i>已隔离'; }
     const gname = cls==='clash'?'Clash 系':cls==='v2ray'?'V2Ray 系':'Sing-box 系';
-    dmSub.textContent='聚合订阅源 · '+gname+(d.sub?' · '+d.sub:'');
+    dmSub.textContent='聚合订阅源 · '+gname;
     dmBody.replaceChildren();
-    // 核心指标：可用节点 / 真实可用率 / 质量等级 优先突出
-    const pct=realPct(it);
+    // 核心指标只剩可用节点一张卡（探测类标签已撤）
     const key=document.createElement('div'); key.className='dm-key num';
     const cnt=(it.count===null||it.count===undefined)?'—':it.count;
-    function kItem(v, label, weak){
-      const el=document.createElement('div'); el.className='k-item'+(weak?' weak':'');
+    function kItem(v, label){
+      const el=document.createElement('div'); el.className='k-item';
       el.innerHTML='<b>'+v+'</b><span>'+label+'</span>'; return el;
     }
     /* 数字用 data-count 挂到 countUp：有明确起点（0）与终点（真实值），不伪造 */
     key.appendChild(kItem(typeof cnt==='number'?'<span data-count="'+cnt+'">0</span>':String(cnt),'可用节点'));
-    key.appendChild(kItem(pct!==null?'<span data-count="'+pct+'">0</span><span class="unit">%</span>':'不足','真实可用率', pct!==null&&pct<10));
-    key.appendChild(kItem(esc(it.grade||'—')+(it.grade_score!=null?'<span class="unit"> '+it.grade_score+' 分</span>':''),'质量等级'));
-    /* P7：来源质量分 EWMA（governance.py 每轮算，嵌在 GOVERNANCE.by_source_id 里） */
+    /* P7 治理数据仍用于下方的停用原因行 */
     const gov=(GOVERNANCE.by_source_id&&GOVERNANCE.by_source_id[it.sid])
            ||(GOVERNANCE.sources&&GOVERNANCE.sources[d.name])||null;
-    if (gov&&gov.ewma!=null)
-      key.appendChild(kItem('<span data-count="'+Math.round(gov.ewma*100)+'">0</span><span class="unit">%</span>','质量分 EWMA'));
     dmBody.appendChild(key);
     key.querySelectorAll('[data-count]').forEach(sp=>countUp(sp, parseInt(sp.dataset.count,10), ''));
     // 次级信息：仓库 / 订阅地址 / 样本 / 直连 / 客户端 / 更新时间
@@ -1057,8 +1006,6 @@ const PICKS = __PICKS__;
       vv.appendChild(note);
       r.append(kk,vv); box.appendChild(r);
     }
-    if (pct!==null) box.appendChild(row('检测样本','<span class="num">'+(it.rok||0)+' / '+it.rtest+' 次握手可用</span>'));
-    else box.appendChild(row('检测样本','<span class="sub">样本不足，暂不显示可用率</span>'));
     box.appendChild(row('国内直连','<span class="sub">'+(it.cnbad?'部分情况不可直连，需代理更新':'未发现明显异常')+'</span>'));
     box.appendChild(row('适用客户端','<span class="sub">'+(it.ok&&it.ok.length?it.ok.map(esc).join('、'):'按分组内核选择')+'</span>'));
     box.appendChild(row('更新时间','<span class="num">'+ageText(it.age_h)+'</span>'));
