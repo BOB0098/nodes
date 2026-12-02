@@ -106,14 +106,14 @@ sources:
     format: clash
     license: GPL-3.0
     priority: 8
-    enabled: true
+    enabled: false
     card:
       tag: 全量节点
       note: 含未测速节点，量最大
       ok: [Clash]
       no: []
       freq: 每日更新
-    note: 与 ermao-clash-reachable 同仓库不同文件，重合度高，但定位不同（全量 vs 可连）。
+    note: 2026-12-02 用户决定停用（只保留可连版）：与 ermao-clash-reachable 同仓库不同文件，地址级比对可连版 230 个唯一地址 100% 被本源包含，页面同名易混且重复计数；保留登记防止重复接入，恢复只需把 enabled 改回 true。
 
   - id: anaer
     name: anaer
