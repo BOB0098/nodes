@@ -264,16 +264,10 @@ header{padding:16px 2px 10px}
 .dm-close{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--d-line);background:var(--d-surface);color:var(--d-ink);display:grid;place-items:center;flex:none;font-size:16px;transition:transform var(--t-press) var(--e-out)}
 .dm-close:active{transform:translateY(1px)}
 .dm-body{padding:0 16px 8px}
-/* 核心指标只剩节点数一张卡，占满整行 */
-.dm-key{display:grid;grid-template-columns:1fr;gap:8px;margin:2px 0 12px}
-.dm-key .k-item{background:var(--d-surface);border-radius:var(--r-sub);padding:12px}
-.dm-key b{display:block;font-size:16px;font-weight:500;letter-spacing:-.2px;line-height:1.3}
-.dm-key b .unit{font-size:11px;font-weight:600;color:var(--d-ink-2)}
-.dm-key span{font-size:11px;color:var(--d-ink-2)}
 .dm-card{background:var(--d-surface);border-radius:var(--r-sub);padding:2px 12px}
 .dm-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--d-line)}
 .dm-row:last-child{border-bottom:0}
-.dm-row .k{width:76px;flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.28px;color:var(--d-ink-2)}
+.dm-row .k{width:88px;flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.28px;color:var(--d-ink-2)}
 .dm-row .v{font-size:13px;font-weight:600;word-break:break-all;flex:1}
 .dm-row .v a{color:var(--link);text-decoration:none}
 .dm-row .v .sub{font-weight:500;color:var(--d-ink-2);font-size:12px}
@@ -354,12 +348,7 @@ html:not(.entered) #groups .group:nth-child(1){animation-delay:.12s}
 html:not(.entered) #groups .group:nth-child(2){animation-delay:.16s}
 html:not(.entered) #groups .group:nth-child(3){animation-delay:.2s}
 html:not(.entered) .foot-disc{animation:rise var(--t-card) var(--e-out) .24s both}
-/* 详情弹层内：指标卡与信息行在弹层过半后按 50–100ms / 20–40ms 交错入场 */
-.overlay.show .dm-key .k-item{animation:rise var(--t-card) var(--e-out) both}
-.overlay.show .dm-key .k-item:nth-child(1){animation-delay:100ms}
-.overlay.show .dm-key .k-item:nth-child(2){animation-delay:160ms}
-.overlay.show .dm-key .k-item:nth-child(3){animation-delay:220ms}
-.overlay.show .dm-key .k-item:nth-child(4){animation-delay:280ms}
+/* 详情弹层内：信息行在弹层过半后按 20–40ms 交错入场 */
 .overlay.show .dm-card .dm-row{animation:rise var(--t-card) var(--e-out) both}
 .overlay.show .dm-card .dm-row:nth-child(1){animation-delay:140ms}
 .overlay.show .dm-card .dm-row:nth-child(2){animation-delay:180ms}
@@ -986,21 +975,10 @@ const PICKS = __PICKS__;
     const gname = cls==='clash'?'Clash 系':cls==='v2ray'?'V2Ray 系':'Sing-box 系';
     dmSub.textContent='聚合订阅源 · '+gname;
     dmBody.replaceChildren();
-    // 核心指标只剩节点数一张卡（探测类标签已撤）
-    const key=document.createElement('div'); key.className='dm-key num';
-    const cnt=(it.count===null||it.count===undefined)?'—':it.count;
-    function kItem(v, label){
-      const el=document.createElement('div'); el.className='k-item';
-      el.innerHTML='<b>'+v+'</b><span>'+label+'</span>'; return el;
-    }
-    /* 数字用 data-count 挂到 countUp：有明确起点（0）与终点（真实值），不伪造 */
-    key.appendChild(kItem(typeof cnt==='number'?'<span data-count="'+cnt+'">0</span>':String(cnt),'节点数'));
     /* P7 治理数据仍用于下方的停用原因行 */
     const gov=(GOVERNANCE.by_source_id&&GOVERNANCE.by_source_id[it.sid])
            ||(GOVERNANCE.sources&&GOVERNANCE.sources[d.name])||null;
-    dmBody.appendChild(key);
-    key.querySelectorAll('[data-count]').forEach(sp=>countUp(sp, parseInt(sp.dataset.count,10), ''));
-    // 次级信息：仓库 / 订阅地址 / 样本 / 直连 / 客户端 / 更新时间
+    // 信息卡：订阅地址 / 备用链接 / 直连 / 客户端 / 更新时间 / 停用原因
     const box=document.createElement('div'); box.className='dm-card';
     box.appendChild(row('订阅地址',esc(it.url),true));
     /* P6：备用通道。GitHub 源给 jsDelivr 与 ghproxy 两个等价地址，主地址打不开时点任一按钮复制备用链接，内容相同 */
