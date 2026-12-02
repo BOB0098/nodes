@@ -22,7 +22,7 @@
   --coral:#FF7759; --coral-soft:#FFAD9B; --link:#1863DC; --focus:#4C6EE6;
   --logo-bg:#17171C; --logo-ink:#FFFFFF;
   /* 协议辅助色：小圆点/小标签用，不做大面积装饰 */
-  --c-clash:#8B84D6; --c-v2ray:#69B99A; --c-singbox:#A27BD2;
+  --c-clash:#8B84D6; --c-v2ray:#69B99A; --c-singbox:#FF7759;
   --ok:#5FA981; --warn:#D9954B; --bad:#D97070;
   /* ok/warn 文字色比原版略深一档：状态 pill 与降级 badge 都是彩色淡底，
      原 #3E7C5E/#A66724 在淡底上只有 4.4/3.7:1，加深后 pill 上 5.2/5.6:1、badge 上 5.1:1 */
@@ -34,7 +34,9 @@
   --e-in:cubic-bezier(.42,0,1,1);
   --e-move:cubic-bezier(.65,0,.35,1);
   --t-press:120ms; --t-icon:200ms; --t-card:300ms; --t-sheet:400ms; --t-page:300ms;
-  --sp:14px;
+  /* 间距刻度（4pt）：--sp-1/2/3/4/6；--sp-2.5:10px 仅用于指南页行间分隔（特例） */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px; --sp-2.5:10px;
+  --sp:16px;
   --font:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
@@ -85,7 +87,7 @@ a{color:inherit}
 .page{animation:pageIn var(--t-page) var(--e-move) both}
 
 /* ── 顶栏 ── */
-header{padding:20px 2px 10px}
+header{padding:16px 2px 10px}
 .brand{display:flex;align-items:center;gap:9px}
 .brand .logo{
   width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
@@ -94,40 +96,42 @@ header{padding:20px 2px 10px}
 .brand .logo svg{width:16px;height:16px}
 .brand h1{font-size:20px;font-weight:500;letter-spacing:-.4px;margin:0;line-height:1.2}
 .brand .tag{font-family:var(--mono);font-size:11px;letter-spacing:.28px;color:var(--ink-2);margin-left:2px;align-self:flex-end;padding-bottom:3px}
-.head-meta{margin-top:7px;font-size:12px;color:var(--ink-2);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.head-meta{margin-top:8px;font-size:12px;color:var(--ink-2);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .head-meta .dot{width:5px;height:5px;border-radius:50%;background:var(--ok);flex:none}
-.head-meta b{color:var(--ink);font-weight:650}
+.head-meta b{color:var(--ink);font-weight:600}
 .head-meta .sep{color:var(--ink-3)}
 /* P1：降级发布标记——本轮因审计隔离/缩水恢复而未全量更新时显示。
    降级是异常态：加粗、加深底色、加 "!" 标记、靠右对齐，不能淹没在灰色文字里。
    注意：display 覆盖了 [hidden] 的默认隐藏，必须显式补回 [hidden]{display:none} */
-.degraded-badge{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:11px;font-weight:700;color:var(--warn-ink);background:rgba(217,149,75,.18);border:1px solid rgba(217,149,75,.5);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.degraded-badge{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:11px;font-weight:600;color:var(--warn-ink);background:rgba(217,149,75,.18);border:1px solid rgba(217,149,75,.5);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .degraded-badge[hidden]{display:none}
 .degraded-badge::before{content:"!";font-size:11px;font-weight:800;line-height:1}
 
 /* ── 数据概览：紧凑单行指标条（去掉三张大统计卡）── */
 .ov-strip{
   display:flex;align-items:center;gap:0;
-  padding:9px 2px;margin:2px 0 14px;
+  padding:8px 2px;margin:2px 0 12px;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
 }
-.ov-strip .ov-item{flex:1;display:flex;align-items:baseline;gap:6px;min-width:0}
-.ov-strip .ov-item+.ov-item{padding-left:14px;border-left:1px solid var(--line);margin-left:14px}
+.ov-strip .ov-item{flex:0 0 auto;display:flex;align-items:baseline;gap:6px;min-width:0}
+.ov-strip .ov-item+.ov-item{padding-left:16px;border-left:1px solid var(--line);margin-left:16px}
 .ov-strip b{font-size:16px;font-weight:500;letter-spacing:-.2px;white-space:nowrap}
 .ov-strip .unit{font-size:12px;font-weight:600;color:var(--ink-2)}
 /* 关键字段完整可读：不用省略号隐藏内容（任务书 P23 三-1） */
 .ov-strip span{font-size:11px;color:var(--ink-2);white-space:nowrap}
 /* 窄屏（360~419）：收紧字号与间距，三项完整同屏显示 */
 @media (max-width:419px){
+  /* 降级 badge 窄屏换行时左对齐独占一行，不与 meta 文字形成锯齿右缘 */
+  .degraded-badge{margin-left:0}
   .ov-strip{flex-wrap:wrap;row-gap:4px}
   .ov-strip b{font-size:14px}
   .ov-strip .ov-item{gap:4px}
   .ov-strip .ov-item+.ov-item{padding-left:10px;margin-left:10px}
-  .ov-strip span{font-size:10.5px}
+  .ov-strip span{font-size:11px}
 }
 
 /* ── 协议分组 ── */
-.group{margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:4px 14px 10px}
+.group{margin-bottom:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:4px 14px 10px}
 .group.clash{border-color:var(--c-clash)}
 .group.v2ray{border-color:var(--c-v2ray)}
 .group.singbox{border-color:var(--c-singbox)}
@@ -148,9 +152,9 @@ header{padding:20px 2px 10px}
 .g-head.singbox .g-dot{background:var(--c-singbox)}
 .g-title{font-size:14px;font-weight:500;letter-spacing:-.2px}
 /* 条数做成淡底 pill，与标题文字分层 */
-.g-count{font-size:12px;color:var(--ink-2);font-weight:600;background:var(--surface-2);border-radius:999px;padding:2px 8px}
-.g-core{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.28px;text-transform:uppercase;color:var(--ink-3)}
-.g-chev{margin-left:2px;width:14px;height:14px;color:var(--ink-3);transition:transform var(--t-icon) var(--e-out)}
+.g-count{font-size:12px;color:var(--ink-2);font-weight:500;background:var(--surface-2);border-radius:999px;padding:2px 8px}
+.g-core{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.28px;text-transform:uppercase;color:var(--ink-3)}
+.g-chev{margin-left:6px;width:14px;height:14px;color:var(--ink-3);transition:transform var(--t-icon) var(--e-out)}
 .group.collapsed .g-chev{transform:rotate(-90deg)}
 
 /* ── 订阅列表：Cohere research-table 式规则分隔列表，无卡片盒子 ── */
@@ -161,27 +165,23 @@ header{padding:20px 2px 10px}
 /* 折叠：高度实测过渡 + 行按 20ms 交错淡出（列表档 20–40ms） */
 .group.collapsed .plist{opacity:0}
 .group.collapsed .row{opacity:0;transition-delay:calc(var(--ri,0)*20ms)}
-.row{padding:12px 2px;border-bottom:1px solid var(--hairline);transition:background var(--t-press) var(--e-out),transform var(--t-press) var(--e-out),opacity var(--t-card) var(--e-out)}
+.row{padding:10px 2px;border-bottom:1px solid var(--hairline);transition:background var(--t-press) var(--e-out),transform var(--t-press) var(--e-out),opacity var(--t-card) var(--e-out)}
 .row:last-child{border-bottom:0}
 .row:active{background:var(--surface-2);transform:translateY(1px)}
 .row.dim .r-name,.row.dim .r2{opacity:.72}
 .r1{display:flex;align-items:center;gap:8px;min-height:36px}
-/* 窄屏：状态 pill 加宽后行内更挤，收紧间距保住 44px 按钮不被推出可视区 */
-@media (max-width:419px){
-  .r1{gap:6px}
-  .r-status{padding:1px 6px}
-}
-.r-name{font-size:14px;font-weight:500;letter-spacing:-.2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:52%}
+/* 窄屏压缩标签的规则已删除：根因（名字定宽 52%）已由 .r-name 弹性宽度解决，全站只有一套 pill 规格 */
+.r-name{font-size:14px;font-weight:500;letter-spacing:-.2px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0;max-width:none}
 /* 状态标签只剩一种：已隔离（安全标签）；圆点保留 */
-.r-status{font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--ink-2);padding:2px 7px;border-radius:999px}
+.r-status{font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--ink-2);padding:2px 8px;border-radius:999px}
 .r-status i{width:6px;height:6px;border-radius:50%;flex:none}
 .r-status.bad{color:var(--bad-ink);background:var(--bad-soft)} .r-status.bad i{background:var(--bad)}
-.r-acts{margin-left:auto;display:flex;gap:2px;flex:none;margin-right:-6px}
+.r-acts{margin-left:auto;display:flex;gap:8px;flex:none;margin-right:-6px}
 .rbtn{
   width:44px;height:44px;display:grid;place-items:center;border-radius:8px;
   border:0;background:none;color:var(--ink-2);transition:transform var(--t-press) var(--e-out),background var(--t-press) var(--e-out),color var(--t-press) var(--e-out);
 }
-.rbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-icon) var(--e-out),opacity var(--t-icon) var(--e-out)}
+.rbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-icon) var(--e-out),opacity var(--t-icon) var(--e-out)}
 .rbtn:active{background:var(--surface-2);transform:translateY(1px)}
 .rbtn.copied{color:var(--ok-ink)}
 .rbtn.copied svg{animation:pop var(--t-icon) var(--e-out)}
@@ -195,9 +195,9 @@ header{padding:20px 2px 10px}
   .dm-close:hover{border-color:var(--d-ink-2)}
   .qr-x:hover{color:var(--d-ink)}
 }
-.r2{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin-top:1px}
+.r2{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:1px}
 .r2 .sep{color:var(--ink-3)}
-.r2 b{color:var(--ink);font-weight:650}
+.r2 b{color:var(--ink);font-weight:600}
 
 /* ── 底部导航 ── */
 .tabbar{
@@ -211,16 +211,16 @@ header{padding:20px 2px 10px}
 }
 .tab{
   position:relative;z-index:1;
-  min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  background:none;border:0;color:var(--ink-3);font-size:10px;font-weight:600;
+  min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:none;border:0;color:var(--ink-3);font-size:11px;font-weight:600;
 }
 .tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-icon) var(--e-out)}
 .tab.active{color:var(--accent)}
 .tab:active svg{transform:scale(.9)}
 /* 选中 pill：transform 平移 + scaleX 改宽（只动 transform，不动宽高），跟随选中 tab 滑动 */
 .tab-pill{
-  position:absolute;top:4px;bottom:calc(4px + env(safe-area-inset-bottom,0px));left:0;width:100px;
-  background:var(--surface-2);border-radius:16px;pointer-events:none;
+  position:absolute;top:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:0;width:100px;
+  background:var(--accent-soft);border-radius:16px;pointer-events:none;
   transform:translateX(0) scaleX(1);transform-origin:left center;
   transition:transform var(--t-page) var(--e-move);will-change:transform;
 }
@@ -228,7 +228,7 @@ header{padding:20px 2px 10px}
 /* ── Toast ── */
 .toast{
   position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);
-  background:var(--ink);color:var(--bg);padding:9px 17px;border-radius:8px;
+  background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;
   border:1px solid transparent; /* 阴影在 forced-colors 下会被去掉，透明边框留一条边 */
   font-size:13px;font-weight:600;z-index:90;
   opacity:0;pointer-events:none;transition:opacity .18s var(--e-out),transform .18s var(--e-out);
@@ -254,42 +254,42 @@ header{padding:20px 2px 10px}
 }
 .overlay.show .dmodal{transform:translateY(0)}
 .overlay:not(.show) .dmodal{transition:transform .25s var(--e-in)}
-.dm-head{display:flex;align-items:flex-start;gap:10px;padding:18px 18px 10px;position:sticky;top:0;background:var(--d-bg);z-index:1;border-bottom:1px solid var(--d-line)}
+.dm-head{display:flex;align-items:flex-start;gap:10px;padding:16px 16px 12px;position:sticky;top:0;background:var(--d-bg);z-index:1;border-bottom:1px solid var(--d-line)}
 .dm-head .grip{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:3px;background:var(--d-line)}
 .dm-title{font-size:17px;font-weight:500;letter-spacing:-.3px;line-height:1.25}
-.dm-status{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:650;margin-left:8px;vertical-align:2px;padding:2px 8px;border-radius:999px}
+.dm-status{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;margin-left:8px;vertical-align:2px;padding:2px 8px;border-radius:999px}
 .dm-status i{width:6px;height:6px;border-radius:50%}
 .dm-status.bad{color:var(--bad-ink);background:var(--bad-soft)} .dm-status.bad i{background:var(--bad)}
 .dm-sub{font-size:12px;color:var(--d-ink-2);margin-top:3px}
 .dm-close{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--d-line);background:var(--d-surface);color:var(--d-ink);display:grid;place-items:center;flex:none;font-size:16px;transition:transform var(--t-press) var(--e-out)}
 .dm-close:active{transform:translateY(1px)}
-.dm-body{padding:0 18px 8px}
+.dm-body{padding:0 16px 8px}
 /* 核心指标只剩节点数一张卡，占满整行 */
 .dm-key{display:grid;grid-template-columns:1fr;gap:8px;margin:2px 0 12px}
-.dm-key .k-item{background:var(--d-surface);border-radius:var(--r-sub);padding:10px 12px}
+.dm-key .k-item{background:var(--d-surface);border-radius:var(--r-sub);padding:12px}
 .dm-key b{display:block;font-size:16px;font-weight:500;letter-spacing:-.2px;line-height:1.3}
 .dm-key b .unit{font-size:11px;font-weight:600;color:var(--d-ink-2)}
 .dm-key span{font-size:11px;color:var(--d-ink-2)}
-.dm-card{background:var(--d-surface);border-radius:var(--r-sub);padding:2px 13px}
+.dm-card{background:var(--d-surface);border-radius:var(--r-sub);padding:2px 12px}
 .dm-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--d-line)}
 .dm-row:last-child{border-bottom:0}
 .dm-row .k{width:76px;flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.28px;color:var(--d-ink-2)}
 .dm-row .v{font-size:13px;font-weight:600;word-break:break-all;flex:1}
 .dm-row .v a{color:var(--link);text-decoration:none}
 .dm-row .v .sub{font-weight:500;color:var(--d-ink-2);font-size:12px}
-.dm-row .v.mono{font-size:11.5px;font-weight:500;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.dm-row .v.mono{font-size:12px;font-weight:500;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .dm-row .v.sub{font-weight:500;color:var(--d-ink-2);font-size:12px}
 /* P6：备用通道小按钮——Cohere button-pill-outline：透明底 + 1px 规则线描边 pill，
    与主「复制订阅」near-black 实心按钮分层 */
-.ch-btn{display:inline-flex;align-items:center;min-height:32px;padding:5px 12px;margin-right:8px;border:1px solid var(--d-line);border-radius:30px;background:transparent;color:var(--d-ink);font-size:12px;font-weight:650;transition:transform var(--t-press) var(--e-out),border-color var(--t-press) var(--e-out)}
+.ch-btn{display:inline-flex;align-items:center;min-height:32px;padding:5px 12px;margin-right:8px;border:1px solid var(--d-line);border-radius:30px;background:transparent;color:var(--d-ink);font-size:12px;font-weight:600;transition:transform var(--t-press) var(--e-out),border-color var(--t-press) var(--e-out)}
 .ch-btn:active{transform:translateY(1px)}
 @media (hover:hover){ .ch-btn:hover{border-color:var(--d-ink)} }
 /* 备用通道行：标签加粗、说明另起一行，与普通信息行分开 */
-.dm-row:has(.ch-btn) .k{color:var(--d-ink);font-weight:700}
+.dm-row:has(.ch-btn) .k{color:var(--d-ink);font-weight:600}
 .dm-row:has(.ch-btn) .v .sub{display:block;margin-top:7px}
-.dm-note{font-size:12px;color:var(--d-ink-2);line-height:1.6;margin:12px 2px 4px}
-.dm-warn{background:rgba(217,149,75,.12);border:1px solid rgba(217,149,75,.3);color:var(--warn-ink);border-radius:8px;padding:8px 12px;font-size:12px;margin:10px 2px}
-.dm-acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:var(--d-bg);border-top:1px solid var(--d-line)}
+.dm-note{font-size:12px;color:var(--d-ink-2);line-height:1.6;margin:12px 0 4px}
+.dm-warn{background:rgba(217,149,75,.12);border:1px solid rgba(217,149,75,.3);color:var(--warn-ink);border-radius:8px;padding:8px 12px;font-size:12px;margin:12px 0}
+.dm-acts{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:var(--d-bg);border-top:1px solid var(--d-line)}
 /* 主按钮：Cohere button-primary——near-black pill（深色下反白），32px 圆角 */
 .dm-btn{
   min-height:44px;border-radius:32px;border:1px solid transparent;padding:12px 24px;
@@ -305,40 +305,40 @@ header{padding:20px 2px 10px}
 .qr-sheet{
   position:relative;
   width:100%;max-width:340px;background:var(--d-bg);color:var(--d-ink);
-  border-radius:22px;border:1px solid var(--d-line);padding:20px;text-align:center;
+  border-radius:22px;border:1px solid var(--d-line);padding:16px;text-align:center;
   transform:translateY(10px) scale(.96);transition:transform var(--t-sheet) var(--e-out);
 }
 .overlay.show .qr-sheet{transform:none}
 .overlay:not(.show) .qr-sheet{transition:transform .25s var(--e-in)}
-.qr-sheet h3{font-size:15px;margin:0 0 14px;font-weight:500;letter-spacing:-.2px}
-.qr-sheet .qr-c{width:220px;height:220px;max-width:100%;background:#fff;border-radius:8px;padding:10px;margin:0 auto;display:block;outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
+.qr-sheet h3{font-size:17px;margin:0 0 14px;font-weight:500;letter-spacing:-.2px}
+.qr-sheet .qr-c{width:220px;height:220px;max-width:100%;background:#fff;border-radius:8px;padding:12px;margin:0 auto;display:block;outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
 .qr-sheet .qr-tip{font-size:12px;color:var(--d-ink-2);margin:14px 0 0}
 .qr-sheet .qr-copy{margin-top:14px;width:100%;min-height:46px}
 .qr-sheet .qr-x{position:absolute;top:14px;right:16px;width:46px;height:46px;border:0;background:none;color:var(--d-ink-2);font-size:18px}
 
 /* ── 内容页通用块（轻量：细边框，不用大阴影）── */
-.sec-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px;margin-bottom:12px}
-.sec-card h2{font-size:14px;margin:0 0 12px;font-weight:500;letter-spacing:-.2px}
+.sec-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;margin-bottom:12px}
+.sec-card h2{font-size:15px;margin:0 0 12px;font-weight:600;letter-spacing:-.2px}
 .sec-card p{font-size:13px;color:var(--ink-2);margin:0 0 8px;line-height:1.7}
 .sec-card p:last-child{margin-bottom:0}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.step{display:flex;gap:12px;padding:var(--sp-2.5) 0;border-bottom:1px solid var(--line)}
 .step:last-child{border-bottom:0}
 .step .i{width:24px;height:24px;border-radius:8px;background:var(--surface-2);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
-.step b{font-size:13px}
+.step b{font-size:13px;font-weight:600}
 .step p{font-size:12px;color:var(--ink-2);margin:2px 0 0}
 /* 客户端下载行 / 问答行：与 .step 同一套间距节奏（10px 上下、hairline 分隔），三张卡片对齐 */
-.dl-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.dl-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:var(--sp-2.5) 0;border-bottom:1px solid var(--line)}
 .dl-row:last-of-type{border-bottom:0}
-.dl-row b{font-size:13px}
+.dl-row b{font-size:13px;font-weight:600}
 .dl-row p{font-size:12px;color:var(--ink-2);margin:2px 0 0}
 .dl-link{color:var(--link);text-decoration:none;font-size:13px;flex:none}
 .sec-card .dl-note{margin:12px 0 0}
-.qa{padding:10px 0;border-bottom:1px solid var(--line)}
+.qa{padding:var(--sp-2.5) 0;border-bottom:1px solid var(--line)}
 .qa:last-of-type{border-bottom:0}
-.qa b{font-size:13px}
+.qa b{font-size:13px;font-weight:600}
 .qa p{font-size:12px;color:var(--ink-2);margin:2px 0 0;line-height:1.7}
-.page-h{font-size:18px;font-weight:500;letter-spacing:-.3px;margin:2px 0 14px}
+.page-h{font-size:17px;font-weight:500;letter-spacing:-.3px;margin:2px 0 14px}
 .foot-disc{font-size:11px;color:var(--ink-2);text-align:center;line-height:1.7;padding:14px 6px 8px}
 
 /* ── 动效（规范 v1.0 §04/§06）── */
@@ -376,7 +376,7 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 }
 @media (min-width:560px){
   .wrap{max-width:680px}
-  body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
   .overlay{align-items:center}
   .dmodal{border-radius:22px;max-height:86vh}
   .dm-head .grip{display:none}
@@ -388,18 +388,26 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
     border-radius:30px;border:1px solid var(--line);
     padding:4px 8px;
   }
-  .tab{flex-direction:row;gap:8px;padding:0 18px;min-height:48px;font-size:12.5px;border-radius:16px}
+  .tab{flex-direction:row;gap:8px;padding:0 18px;min-height:48px;font-size:12px;border-radius:16px}
 }
 /* 桌面：不简单拉伸手机布局——列表区加宽、行内信息横向展开（任务书 P23 四-4） */
-@media (min-width:1024px){
-  .wrap{max-width:760px}
-  header{padding-top:28px}
-  .r-name{max-width:60%}
-  /* 行内横向展开：名称与操作居左，次级信息右展，消除中部大片空白 */
-  .row{display:flex;align-items:center;gap:24px;padding:12px 2px}
-  .r1{flex:0 0 46%;min-height:0}
-  .r2{margin:0;margin-left:auto;flex-wrap:nowrap;gap:14px;font-size:12px}
+/* ≥720px 行改为三列式 Grid（名字 | 节点数 | 更新时间），数字右对齐成表；
+   r2 用 display:contents：只改 CSS，不改 JS 生成的 DOM，.sep 本来就 display:none。
+   行上下 padding 随 ③-3 一并收为 10px（与移动端一致） */
+@media (min-width:720px){
+  .row{display:grid;grid-template-columns:minmax(0,1fr) 110px 110px;gap:24px;align-items:center;padding:10px 2px}
+  .r1{min-height:0}
+  .r2{display:contents;margin:0;font-size:12px}
   .r2 .sep{display:none}
+  .r2>span:first-child{text-align:right}
+  .r2>span:last-child{text-align:right}
+}
+@media (min-width:1024px){
+  .wrap{max-width:880px}
+  header{padding-top:28px}
+}
+@media (min-width:1440px){
+  .wrap{max-width:960px}
 }
 </style>
 </head>
@@ -827,10 +835,11 @@ const PICKS = __PICKS__;
   }
   (function overview(){
     const st = DATA.stats || {};
-    document.getElementById('upd').textContent = DATA.updated || st.checked_at || '—';
+    /* 顶栏时间与概览时间同一取值、同一格式（①-2 口径统一） */
+    const updVal = DATA.updated || st.checked_at || '—';
+    document.getElementById('upd').textContent = updVal;
     countUp(document.getElementById('ovSrc'), st.sources ?? '—', '');
-    const t = st.checked_at || DATA.updated || '—';
-    document.getElementById('ovTime').textContent = String(t).slice(-5) || '—';
+    document.getElementById('ovTime').textContent = updVal;
     /* P1：降级发布标记。degraded 只在隔离/缩水恢复的轮次为 true，干净轮次不显示 */
     const dg = st.degraded || {};
     if (dg.degraded) {
