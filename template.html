@@ -400,8 +400,8 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 <body>
 
 <!-- ═══════════ 首页 ═══════════ -->
-<!-- 顶栏在两页共用：切 tab 时顶栏不动，只有下方内容按方向滑入（规范 §02.7） -->
-<div class="wrap">
+<!-- 顶栏在首页内部：切 tab 时整页（含顶栏）按方向滑入滑出，恢复原来那套过渡 -->
+<main class="page wrap" id="page-home">
   <header>
     <div class="brand">
       <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 8-8M4 12a8 8 0 0 0 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M16 6a8 8 0 0 1 4 6M16 18a8 8 0 0 0 4-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
@@ -414,14 +414,12 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
       <span class="degraded-badge" id="degradedBadge" hidden></span>
     </div>
   </header>
-
-<main class="page" id="page-home">
   <div id="groups"></div>
   <p class="foot-disc">本站仅收录第三方公开发布的订阅链接，不生产节点、不改写原始链接。<br>请遵守当地法律法规，违规使用后果自负。</p>
 </main>
 
 <!-- ═══════════ 使用指南 ═══════════ -->
-<main class="page" id="page-guide" hidden>
+<main class="page wrap" id="page-guide" hidden>
   <h2 class="page-h">使用指南</h2>
   <div class="sec-card">
     <h2>三步开始</h2>
@@ -448,7 +446,6 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
     <div class="qa"><b>二维码扫不出来？</b><p>链接太长时二维码可能放不下，改用「复制订阅链接」。</p></div>
   </div>
 </main>
-</div>
 
 <!-- ═══════════ 底部导航 ═══════════ -->
 <nav class="tabbar" role="navigation" aria-label="主导航">
@@ -1113,9 +1110,7 @@ const PICKS = __PICKS__;
       if(on) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
     });
     placePill(true); /* 指示 pill 平滑滑到选中项（规范 §02.7：指示器平滑移动、背景胶囊连续） */
-    /* 切 tab 直接回顶，不用平滑滚动：平滑滚动会和 pageIn 滑入抢时间，显得拖沓；
-       规范 §02.7 要求频繁切换保持响应速度，tab 切换本就该瞬时到位 */
-    window.scrollTo(0,0);
+    window.scrollTo({top:0,behavior:REDUCE?'auto':'smooth'}); /* 恢复原来：切 tab 平滑回顶 */
   }
   tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.page)));
   /* 首屏入场播完后标记，之后切 tab 不再重播入场动画 */
