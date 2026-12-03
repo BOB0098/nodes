@@ -1090,13 +1090,20 @@ const PICKS = __PICKS__;
     const tab=document.querySelector('.tab.active');
     const icon=tab && tab.querySelector('.tab-ic');
     if(!tabPill||!tab||!icon) return;
-    const x=tab.offsetLeft+icon.offsetLeft+(icon.offsetWidth-56)/2;
+    /* 横向按 tab 本身定位（tab 是 grid 等分，几何稳定；图标在 tab 内居中，定 tab 中央即定图标中央，
+       不再读图标的 offsetLeft——实测它在某些机型上会偏右，导致 pill 位移不对称） */
+    const x=tab.offsetLeft+(tab.offsetWidth-56)/2;
     const y=tab.offsetTop+icon.offsetTop+(icon.offsetHeight-32)/2;
     if(!animate) tabPill.style.transition='none';
     tabPill.style.transform='translate('+x+'px,'+y+'px)';
     if(!animate){ void tabPill.offsetWidth; tabPill.style.transition=''; }
   }
   placePill(false); /* 首屏直接落位，不播滑入 */
+  /* 布局一变就重新落位（视口变化、字体加载、横竖屏等）：只读位置不改尺寸，不会循环触发 */
+  if('ResizeObserver' in window){
+    const nav=document.querySelector('.tabbar');
+    if(nav) new ResizeObserver(()=>placePill(false)).observe(nav);
+  }
   let pillRaf=0;
   window.addEventListener('resize',()=>{ if(pillRaf) return; pillRaf=requestAnimationFrame(()=>{ pillRaf=0; placePill(false); }); });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>placePill(false));
