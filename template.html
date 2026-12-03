@@ -208,15 +208,17 @@ header{padding:16px 2px 10px}
   position:relative;z-index:1;
   min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   background:none;border:0;color:var(--ink-3);font-size:12px;font-weight:600;
+  transition:color .15s var(--e-out);
 }
 .tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-icon) var(--e-out)}
 .tab.active{color:var(--accent);font-weight:700}
 .tab:active svg{transform:scale(.9)}
-/* 选中指示：mobile-ux 技能（navigation §2 / components §3）——选中态至少两个信号，
-   不用整块滑动胶囊（定位算错就溢出）；改用图标后面 56×32 的小指示 pill（M3 规范尺寸），
-   属于 tab 自身，贴着图标走，永远碰不到屏幕边；再加文字颜色 + 加粗，共三个信号 */
+/* 选中指示：一只 56×32 的滑动 pill（M3 指示尺寸），由 JS 按选中图标的实际位置定位，
+   只改 transform（合成层，不触发布局），250ms ease-in-out 平滑滑到选中项；
+   pill 就是图标本身的大小、盖在图标正上方，几何上不可能溢出屏幕边；
+   文字颜色 + 加粗同步变，选中态共三个信号（mobile-ux 技能 navigation §2：至少两个信号） */
 .tab-ic{display:grid;place-items:center;width:56px;height:32px;border-radius:999px}
-.tab.active .tab-ic{background:var(--accent-soft)}
+.tab-pill{position:absolute;left:0;top:0;width:56px;height:32px;border-radius:999px;background:var(--accent-soft);pointer-events:none;z-index:0;transition:transform .25s var(--e-move)}
 
 /* ── Toast ── */
 .toast{
@@ -450,6 +452,7 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 
 <!-- ═══════════ 底部导航 ═══════════ -->
 <nav class="tabbar" role="navigation" aria-label="主导航">
+  <span class="tab-pill" aria-hidden="true"></span>
   <button class="tab active" type="button" data-page="home" aria-current="page"><span class="tab-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>首页</button>
   <button class="tab" type="button" data-page="guide"><span class="tab-ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5v16"/><path d="M9 7.5h7M9 11h7"/></svg></span>使用指南</button>
 </nav>
@@ -1083,6 +1086,23 @@ const PICKS = __PICKS__;
   /* ── 底部导航 ── */
   const tabs=document.querySelectorAll('.tab');
   const pages={home:document.getElementById('page-home'),guide:document.getElementById('page-guide')};
+  const tabPill=document.querySelector('.tab-pill');
+  /* 滑动指示 pill：按选中 tab 的图标实际位置定位（offset 读数，不触发布局抖动）；
+     只改 transform，浏览器用合成层平滑滑过去；中途再点就从当前位置接管，不重置（规范 §05） */
+  function placePill(animate){
+    const tab=document.querySelector('.tab.active');
+    const icon=tab && tab.querySelector('.tab-ic');
+    if(!tabPill||!tab||!icon) return;
+    const x=tab.offsetLeft+icon.offsetLeft+(icon.offsetWidth-56)/2;
+    const y=tab.offsetTop+icon.offsetTop+(icon.offsetHeight-32)/2;
+    if(!animate) tabPill.style.transition='none';
+    tabPill.style.transform='translate('+x+'px,'+y+'px)';
+    if(!animate){ void tabPill.offsetWidth; tabPill.style.transition=''; }
+  }
+  placePill(false); /* 首屏直接落位，不播滑入 */
+  let pillRaf=0;
+  window.addEventListener('resize',()=>{ if(pillRaf) return; pillRaf=requestAnimationFrame(()=>{ pillRaf=0; placePill(false); }); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>placePill(false));
   function go(page){
     /* 内容按方向进入（规范 2.7）：指南在右，从右侧滑入；首页在左，从左侧滑入 */
     pages[page].style.setProperty('--enter-x', page==='guide' ? '24px' : '-24px');
@@ -1092,6 +1112,7 @@ const PICKS = __PICKS__;
       t.classList.toggle('active',on);
       if(on) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
     });
+    placePill(true); /* 指示 pill 平滑滑到选中项（规范 §02.7：指示器平滑移动、背景胶囊连续） */
     /* 切 tab 直接回顶，不用平滑滚动：平滑滚动会和 pageIn 滑入抢时间，显得拖沓；
        规范 §02.7 要求频繁切换保持响应速度，tab 切换本就该瞬时到位 */
     window.scrollTo(0,0);
