@@ -107,29 +107,10 @@ header{padding:16px 2px 10px}
 .degraded-badge[hidden]{display:none}
 .degraded-badge::before{content:"!";font-size:11px;font-weight:800;line-height:1}
 
-/* ── 数据概览：紧凑单行指标条（去掉三张大统计卡）── */
-.ov-strip{
-  display:flex;align-items:center;gap:0;
-  padding:8px 2px;margin:2px 0 12px;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-}
-/* 数字与标签字号不同：baseline 对齐会受中西文字体基线差影响（手机实测差 2px），
-   改居中对齐 + 行高 1，让分隔线贴着文字走，不再比字高一倍 */
-.ov-strip .ov-item{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}
-.ov-strip .ov-item+.ov-item{padding-left:16px;border-left:1px solid var(--line);margin-left:16px}
-.ov-strip b{font-size:16px;font-weight:500;letter-spacing:-.2px;white-space:nowrap;line-height:1}
-.ov-strip .unit{font-size:12px;font-weight:600;color:var(--ink-2)}
-/* 关键字段完整可读：不用省略号隐藏内容（任务书 P23 三-1） */
-.ov-strip span{font-size:11px;line-height:1;color:var(--ink-2);white-space:nowrap}
-/* 窄屏（360~419）：收紧字号与间距，三项完整同屏显示 */
+/* 概览条已撤（2026-12-03）：与顶栏「数据更新」重复，数字/标签基线也难对齐；只留顶栏一个时间 */
 @media (max-width:419px){
   /* 降级 badge 窄屏换行时左对齐独占一行，不与 meta 文字形成锯齿右缘 */
   .degraded-badge{margin-left:0}
-  .ov-strip{flex-wrap:wrap;row-gap:4px}
-  .ov-strip b{font-size:14px}
-  .ov-strip .ov-item{gap:4px}
-  .ov-strip .ov-item+.ov-item{padding-left:10px;margin-left:10px}
-  .ov-strip span{font-size:11px}
 }
 
 /* ── 协议分组 ── */
@@ -223,15 +204,13 @@ header{padding:16px 2px 10px}
   background:none;border:0;color:var(--ink-3);font-size:11px;font-weight:600;
 }
 .tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-icon) var(--e-out)}
-.tab.active{color:var(--accent)}
+.tab.active{color:var(--accent);font-weight:700}
 .tab:active svg{transform:scale(.9)}
-/* 选中 pill：transform 平移 + scaleX 改宽（只动 transform，不动宽高），跟随选中 tab 滑动 */
-.tab-pill{
-  position:absolute;top:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:0;width:100px;
-  background:var(--accent-soft);border-radius:999px;pointer-events:none;
-  transform:translateX(0) scaleX(1);transform-origin:left center;
-  transition:transform var(--t-page) var(--e-move);will-change:transform;
-}
+/* 选中指示：mobile-ux 技能（navigation §2 / components §3）——选中态至少两个信号，
+   不用整块滑动胶囊（定位算错就溢出）；改用图标后面 56×32 的小指示 pill（M3 规范尺寸），
+   属于 tab 自身，贴着图标走，永远碰不到屏幕边；再加文字颜色 + 加粗，共三个信号 */
+.tab-ic{display:grid;place-items:center;width:56px;height:32px;border-radius:999px}
+.tab.active .tab-ic{background:var(--accent-soft)}
 
 /* ── Toast ── */
 .toast{
@@ -328,13 +307,16 @@ header{padding:16px 2px 10px}
 .step:last-child{border-bottom:0}
 .step .i{width:24px;height:24px;border-radius:8px;background:var(--surface-2);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
 .step b{font-size:13px;font-weight:600}
-.step p{font-size:12px;color:var(--ink-2);margin:2px 0 0}
+.step p{font-size:12px;color:var(--ink-2);margin:2px 0 0;line-height:1.6;overflow-wrap:break-word}
 /* 客户端下载行 / 问答行：与 .step 同一套间距节奏（10px 上下、hairline 分隔），三张卡片对齐 */
 .dl-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:var(--sp-2.5) 0;border-bottom:1px solid var(--line)}
 .dl-row:last-of-type{border-bottom:0}
+/* 文字列必须 min-width:0：flex 子项默认 min-width:auto，平台名一长就把「下载」顶到卡片边上，320px 宽屏必溢出 */
+.dl-row>div{min-width:0}
+.step>div{min-width:0}
 .dl-row b{font-size:13px;font-weight:600}
-.dl-row p{font-size:12px;color:var(--ink-2);margin:2px 0 0}
-.dl-link{color:var(--link);text-decoration:none;font-size:13px;flex:none}
+.dl-row p{font-size:12px;color:var(--ink-2);margin:2px 0 0;line-height:1.6;overflow-wrap:break-word}
+.dl-link{color:var(--link);text-decoration:none;font-size:13px;flex:none;min-height:44px;display:inline-flex;align-items:center}
 .sec-card .dl-note{margin:12px 0 0}
 .qa{padding:var(--sp-2.5) 0;border-bottom:1px solid var(--line)}
 .qa:last-of-type{border-bottom:0}
@@ -350,7 +332,6 @@ header{padding:16px 2px 10px}
 /* 首屏入场：主体先动，次级随后；交错跨度 200ms，不超过 500ms 上限。
    只在首次加载播一次（html.entered 后不再重播），切 tab 只播 pageIn */
 html:not(.entered) header{animation:rise var(--t-card) var(--e-out) both}
-html:not(.entered) .ov-strip{animation:rise var(--t-card) var(--e-out) .06s both}
 html:not(.entered) #groups .group{animation:rise var(--t-card) var(--e-out) both}
 html:not(.entered) #groups .group:nth-child(1){animation-delay:.12s}
 html:not(.entered) #groups .group:nth-child(2){animation-delay:.16s}
@@ -425,11 +406,6 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
     </div>
   </header>
 
-  <section class="ov-strip num" id="overview" aria-label="数据概览">
-    <div class="ov-item"><b id="ovSrc">—</b><span>数据来源</span></div>
-    <div class="ov-item"><b id="ovTime">—</b><span>检测时间</span></div>
-  </section>
-
   <div id="groups"></div>
   <p class="foot-disc">本站仅收录第三方公开发布的订阅链接，不生产节点、不改写原始链接。<br>请遵守当地法律法规，违规使用后果自负。</p>
 </main>
@@ -465,9 +441,8 @@ html.vt .overlay,html.vt .dmodal,html.vt .qr-sheet{transition:none!important}
 
 <!-- ═══════════ 底部导航 ═══════════ -->
 <nav class="tabbar" role="navigation" aria-label="主导航">
-  <span class="tab-pill" aria-hidden="true"></span>
-  <button class="tab active" type="button" data-page="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>首页</button>
-  <button class="tab" type="button" data-page="guide"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5v16"/></svg>使用指南</button>
+  <button class="tab active" type="button" data-page="home" aria-current="page"><span class="tab-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>首页</button>
+  <button class="tab" type="button" data-page="guide"><span class="tab-ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5v16"/></svg></span>使用指南</button>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -813,30 +788,11 @@ const PICKS = __PICKS__;
     }
   }
 
-  /* ── 概览（数字过渡）── */
-  function countUp(el, target, suffix){
-    if (REDUCE || LOW || target === null || target === undefined) {
-      el.textContent = (target===null||target===undefined) ? '—' : (target+suffix||'');
-      return;
-    }
-    const dur=700, t0=performance.now();
-    const num = typeof target === 'number' ? target : parseInt(target,10);
-    if (isNaN(num)) { el.textContent=target; return; }
-    function tick(t){
-      const k=Math.min(1,(t-t0)/dur);
-      const v=Math.round(num*(1-Math.pow(1-k,3)));
-      el.textContent=v+(suffix||'');
-      if(k<1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  (function overview(){
+  (function headState(){
     const st = DATA.stats || {};
-    /* 顶栏时间与概览时间同一取值、同一格式（①-2 口径统一） */
+    /* 顶栏时间唯一口径：DATA.updated（概览条已撤，不再另设时间） */
     const updVal = DATA.updated || st.checked_at || '—';
     document.getElementById('upd').textContent = updVal;
-    countUp(document.getElementById('ovSrc'), st.sources ?? '—', '');
-    document.getElementById('ovTime').textContent = updVal;
     /* P1：降级发布标记。degraded 只在隔离/缩水恢复的轮次为 true，干净轮次不显示 */
     const dg = st.degraded || {};
     if (dg.degraded) {
@@ -1112,14 +1068,6 @@ const PICKS = __PICKS__;
   /* ── 底部导航 ── */
   const tabs=document.querySelectorAll('.tab');
   const pages={home:document.getElementById('page-home'),guide:document.getElementById('page-guide')};
-  const tabPill=document.querySelector('.tab-pill');
-  /* 选中 pill 平滑滑动（规范 2.7）：只动 transform——平移 + scaleX 改宽 */
-  function movePill(){
-    const on=document.querySelector('.tab.active');
-    if(!on||!tabPill) return;
-    /* pill 左右各留 12px，不贴 tab 边缘：贴边会顶到屏幕边，看着像溢出 */
-    tabPill.style.transform='translateX('+(on.offsetLeft+12)+'px) scaleX('+((on.offsetWidth-24)/100)+')';
-  }
   function go(page){
     /* 内容按方向进入（规范 2.7）：指南在右，从右侧滑入；首页在左，从左侧滑入 */
     pages[page].style.setProperty('--enter-x', page==='guide' ? '24px' : '-24px');
@@ -1129,12 +1077,9 @@ const PICKS = __PICKS__;
       t.classList.toggle('active',on);
       if(on) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
     });
-    movePill();
     window.scrollTo({top:0,behavior:REDUCE?'auto':'smooth'});
   }
   tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.page)));
-  movePill();
-  window.addEventListener('resize',movePill);
   /* 首屏入场播完后标记，之后切 tab 不再重播入场动画 */
   setTimeout(()=>document.documentElement.classList.add('entered'), 700);
 
