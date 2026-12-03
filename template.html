@@ -68,7 +68,9 @@
   .degraded-badge{background:rgba(232,168,95,.18);border-color:rgba(232,168,95,.55)}
   .qr-c{outline-color:oklch(1 0 0 / .12)}
 }
-*{box-sizing:border-box}
+/* 去掉浏览器默认的点按高亮（安卓 Chrome 点按时整块变蓝的方框）：
+   站内每个可点元素已有自己的按压反馈（行变色、图标缩放、pill 淡入），不需要浏览器再叠一层蓝框 */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 /* 图标描边按文字粗细渲染：不随 viewBox 缩放变细（better-ui icons.md） */
 svg :is(path,rect,circle){vector-effect:non-scaling-stroke}
