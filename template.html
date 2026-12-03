@@ -18,7 +18,7 @@
   color-scheme:light dark;
   --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#EEECE7;
   --ink:#212121; --ink-2:#616161; --ink-3:#93939F; --line:#E5E7EB; --hairline:#D9D9DD;
-  --accent:#17171C; --accent-soft:rgba(23,23,28,.06); --accent-line:rgba(23,23,28,.16);
+  --accent:#17171C; --accent-soft:rgba(23,23,28,.12); --accent-line:rgba(23,23,28,.16);
   --coral:#FF7759; --coral-soft:#FFAD9B; --link:#1863DC; --focus:#4C6EE6;
   --logo-bg:#17171C; --logo-ink:#FFFFFF;
   /* 协议辅助色：小圆点/小标签用，不做大面积装饰 */
@@ -51,7 +51,7 @@
   :root{
     --bg:#17171C; --surface:#1E1E23; --surface-2:#071829;
     --ink:#F2F2F0; --ink-2:#A9A9B0; --ink-3:#8A8A93; --line:#2C2C33; --hairline:#33333A;
-    --accent:#FFFFFF; --accent-soft:rgba(255,255,255,.08); --accent-line:rgba(255,255,255,.18);
+    --accent:#FFFFFF; --accent-soft:rgba(255,255,255,.16); --accent-line:rgba(255,255,255,.18);
     --coral:#FF7759; --coral-soft:#FFAD9B; --link:#8AB4FF; --focus:#4C6EE6;
     --logo-bg:#FFFFFF; --logo-ink:#17171C;
     --ok:#6FCB98; --warn:#E8A85F; --bad:#E88484;
@@ -113,12 +113,14 @@ header{padding:16px 2px 10px}
   padding:8px 2px;margin:2px 0 12px;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
 }
-.ov-strip .ov-item{flex:0 0 auto;display:flex;align-items:baseline;gap:6px;min-width:0}
+/* 数字与标签字号不同：baseline 对齐会受中西文字体基线差影响（手机实测差 2px），
+   改居中对齐 + 行高 1，让分隔线贴着文字走，不再比字高一倍 */
+.ov-strip .ov-item{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}
 .ov-strip .ov-item+.ov-item{padding-left:16px;border-left:1px solid var(--line);margin-left:16px}
-.ov-strip b{font-size:16px;font-weight:500;letter-spacing:-.2px;white-space:nowrap}
+.ov-strip b{font-size:16px;font-weight:500;letter-spacing:-.2px;white-space:nowrap;line-height:1}
 .ov-strip .unit{font-size:12px;font-weight:600;color:var(--ink-2)}
 /* 关键字段完整可读：不用省略号隐藏内容（任务书 P23 三-1） */
-.ov-strip span{font-size:11px;color:var(--ink-2);white-space:nowrap}
+.ov-strip span{font-size:11px;line-height:1;color:var(--ink-2);white-space:nowrap}
 /* 窄屏（360~419）：收紧字号与间距，三项完整同屏显示 */
 @media (max-width:419px){
   /* 降级 badge 窄屏换行时左对齐独占一行，不与 meta 文字形成锯齿右缘 */
@@ -226,7 +228,7 @@ header{padding:16px 2px 10px}
 /* 选中 pill：transform 平移 + scaleX 改宽（只动 transform，不动宽高），跟随选中 tab 滑动 */
 .tab-pill{
   position:absolute;top:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:0;width:100px;
-  background:var(--accent-soft);border-radius:16px;pointer-events:none;
+  background:var(--accent-soft);border-radius:999px;pointer-events:none;
   transform:translateX(0) scaleX(1);transform-origin:left center;
   transition:transform var(--t-page) var(--e-move);will-change:transform;
 }
@@ -1115,7 +1117,8 @@ const PICKS = __PICKS__;
   function movePill(){
     const on=document.querySelector('.tab.active');
     if(!on||!tabPill) return;
-    tabPill.style.transform='translateX('+on.offsetLeft+'px) scaleX('+(on.offsetWidth/100)+')';
+    /* pill 左右各留 12px，不贴 tab 边缘：贴边会顶到屏幕边，看着像溢出 */
+    tabPill.style.transform='translateX('+(on.offsetLeft+12)+'px) scaleX('+((on.offsetWidth-24)/100)+')';
   }
   function go(page){
     /* 内容按方向进入（规范 2.7）：指南在右，从右侧滑入；首页在左，从左侧滑入 */
