@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-03 03:03",
- "total": 805,
+ "updated": "2026-12-03 08:41",
+ "total": 803,
  "by_reason": {
   "明文代理（流量与凭据均可被链路上任何人读取）": 321,
-  "凭据不是合法 UUID（vmess/vless 无法握手）": 385,
+  "凭据不是合法 UUID（vmess/vless 无法握手）": 383,
   "不支持的协议类型": 11,
-  "条目结构异常（不是对象或字段类型不对）": 40,
   "非公网地址（回环/私有/保留网段）": 47,
+  "条目结构异常（不是对象或字段类型不对）": 40,
   "缺少地址或端口": 1
  },
  "sources": [
@@ -85,17 +85,17 @@
    }
   },
   {
-   "src": "Au1rxx·免费订阅",
-   "count": 5,
-   "by_reason": {
-    "凭据不是合法 UUID（vmess/vless 无法握手）": 5
-   }
-  },
-  {
    "src": "radarhub·singbox",
    "count": 5,
    "by_reason": {
     "不支持的协议类型": 5
+   }
+  },
+  {
+   "src": "Au1rxx·免费订阅",
+   "count": 3,
+   "by_reason": {
+    "凭据不是合法 UUID（vmess/vless 无法握手）": 3
    }
   },
   {
@@ -268,7 +268,7 @@
   {
    "kind": "node",
    "type": "vless",
-   "name": "vless-2074021796",
+   "name": "vless-2074026678",
    "server": "v2ray.x0netbot.net",
    "port": 20302,
    "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
@@ -286,27 +286,9 @@
   {
    "kind": "node",
    "type": "vless",
-   "name": "vless-2074093309",
+   "name": "vless-2074021796",
    "server": "v2ray.x0netbot.net",
    "port": 20302,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "Au1rxx·免费订阅"
-  },
-  {
-   "kind": "node",
-   "type": "vless",
-   "name": "vless-2074026678",
-   "server": "v2ray.x0netbot.net",
-   "port": 20302,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "Au1rxx·免费订阅"
-  },
-  {
-   "kind": "node",
-   "type": "vmess",
-   "name": "vmess-2085534634",
-   "server": "0:0:0:0:0:ffff:8d0b:9561",
-   "port": 666,
    "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
    "src": "Au1rxx·免费订阅"
   },
@@ -356,87 +338,6 @@
    "src": "尔毛子·可连Clash"
   },
   {
-   "kind": "uri",
-   "type": "hysteria",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "尔毛子·V2Ray"
-  },
-  {
-   "kind": "uri",
-   "type": "hysteria",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "尔毛子·V2Ray"
-  },
-  {
-   "kind": "uri",
-   "type": "hysteria",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "尔毛子·V2Ray"
-  },
-  {
-   "kind": "uri",
-   "type": "hysteria",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "尔毛子·V2Ray"
-  },
-  {
-   "kind": "uri",
-   "type": "hysteria",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "尔毛子·V2Ray"
-  },
-  {
-   "kind": "node",
-   "type": "vless",
-   "name": "VLESS-804ms-092",
-   "server": "83.136.209.155",
-   "port": 443,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "FreeHarbor·verified"
-  },
-  {
-   "kind": "uri",
-   "type": "#support-url: https",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "v2go"
-  },
-  {
-   "kind": "uri",
-   "type": "#profile-web-page-url: https",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "v2go"
-  },
-  {
-   "kind": "node",
-   "type": "vless",
-   "name": "v2go | 🇫🇷 FR | VLESS | 111",
-   "server": "v2ray.x0netbot.net",
-   "port": 20302,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "v2go"
-  },
-  {
    "kind": "clash",
    "type": "vmess",
    "name": "其他 091",
@@ -483,21 +384,48 @@
   },
   {
    "kind": "uri",
-   "type": "hysteria2",
+   "type": "hysteria",
    "name": "",
    "server": "",
    "port": 0,
    "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "node-sub-zixf"
+   "src": "尔毛子·V2Ray"
   },
   {
-   "kind": "node",
-   "type": "vmess",
-   "name": "未知161",
-   "server": "153.56.230.20",
-   "port": 443,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "node-sub-zixf"
+   "kind": "uri",
+   "type": "hysteria",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "尔毛子·V2Ray"
+  },
+  {
+   "kind": "uri",
+   "type": "hysteria",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "尔毛子·V2Ray"
+  },
+  {
+   "kind": "uri",
+   "type": "hysteria",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "尔毛子·V2Ray"
+  },
+  {
+   "kind": "uri",
+   "type": "hysteria",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "尔毛子·V2Ray"
   },
   {
    "kind": "uri",
@@ -520,7 +448,7 @@
   {
    "kind": "node",
    "type": "vmess",
-   "name": "🕒 Last Update: 2026-12-02 - 21:29 (IR-🇮🇷",
+   "name": "🕒 Last Update: 2026-12-03 - 03:05 (IR-🇮🇷",
    "server": "time.ir",
    "port": 443,
    "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
@@ -543,6 +471,15 @@
    "port": 8080,
    "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
    "src": "ALIILAPRO"
+  },
+  {
+   "kind": "node",
+   "type": "vless",
+   "name": "VLESS-731ms-100",
+   "server": "83.136.209.155",
+   "port": 443,
+   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
+   "src": "FreeHarbor·verified"
   },
   {
    "kind": "uri",
@@ -591,12 +528,48 @@
   },
   {
    "kind": "uri",
+   "type": "hysteria2",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "node-sub-zixf"
+  },
+  {
+   "kind": "node",
+   "type": "vmess",
+   "name": "未知161",
+   "server": "153.56.230.20",
+   "port": 443,
+   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
+   "src": "node-sub-zixf"
+  },
+  {
+   "kind": "uri",
    "type": "#support-url: https",
    "name": "",
    "server": "",
    "port": 0,
    "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "Andrejewild"
+   "src": "v2go"
+  },
+  {
+   "kind": "uri",
+   "type": "#profile-web-page-url: https",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "v2go"
+  },
+  {
+   "kind": "node",
+   "type": "vless",
+   "name": "v2go | 🇫🇷 FR | VLESS | 111",
+   "server": "v2ray.x0netbot.net",
+   "port": 20302,
+   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
+   "src": "v2go"
   },
   {
    "kind": "singbox",
@@ -642,6 +615,15 @@
    "port": 24667,
    "reason": "不支持的协议类型",
    "src": "radarhub·singbox"
+  },
+  {
+   "kind": "uri",
+   "type": "#support-url: https",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "Andrejewild"
   },
   {
    "kind": "node",
