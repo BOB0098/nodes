@@ -17,7 +17,9 @@
 :root{
   color-scheme:light dark;
   --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#EEECE7;
-  --ink:#212121; --ink-2:#616161; --ink-3:#93939F; --line:#E5E7EB; --hairline:#D9D9DD;
+  --ink:#212121; --ink-2:#616161; --ink-3:#75757A; --line:#E5E7EB; --hairline:#D9D9DD;
+  /* --ink-3 浅色原 #93939F 在白底上只有 3.0:1，未选中 tab 文字、内核、分隔符都偏淡；
+     改 #75757A 后 4.58:1，过 WCAG AA 4.5:1；深色下仍用 #8A8A93（深底上 5.2:1） */
   --accent:#17171C; --accent-soft:rgba(23,23,28,.12); --accent-line:rgba(23,23,28,.16);
   --coral:#FF7759; --coral-soft:#FFAD9B; --link:#1863DC; --focus:#4C6EE6;
   --logo-bg:#17171C; --logo-ink:#FFFFFF;
@@ -151,6 +153,8 @@ header{padding:16px 2px 10px}
   overflow:hidden;
   transition:height var(--t-card) var(--e-move),opacity var(--t-card) var(--e-out);
 }
+/* 空分组：组里 0 条时只剩个分组头，给一行空态，不留白卡 */
+.plist .empty{padding:12px 2px;font-size:12px;color:var(--ink-2)}
 /* 折叠：高度实测过渡 + 行按 20ms 交错淡出（列表档 20–40ms） */
 .group.collapsed .plist{opacity:0}
 .group.collapsed .row{opacity:0;transition-delay:calc(var(--ri,0)*20ms)}
@@ -201,7 +205,7 @@ header{padding:16px 2px 10px}
 .tab{
   position:relative;z-index:1;
   min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  background:none;border:0;color:var(--ink-3);font-size:11px;font-weight:600;
+  background:none;border:0;color:var(--ink-3);font-size:12px;font-weight:600;
 }
 .tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t-icon) var(--e-out)}
 .tab.active{color:var(--accent);font-weight:700}
@@ -262,7 +266,7 @@ header{padding:16px 2px 10px}
 .dm-row .v.sub{font-weight:500;color:var(--d-ink-2);font-size:12px}
 /* P6：备用通道小按钮——Cohere button-pill-outline：透明底 + 1px 规则线描边 pill，
    与主「复制订阅」near-black 实心按钮分层 */
-.ch-btn{display:inline-flex;align-items:center;min-height:32px;padding:5px 12px;margin-right:8px;border:1px solid var(--d-line);border-radius:30px;background:transparent;color:var(--d-ink);font-size:12px;font-weight:600;transition:transform var(--t-press) var(--e-out),border-color var(--t-press) var(--e-out)}
+.ch-btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;margin-right:8px;border:1px solid var(--d-line);border-radius:30px;background:transparent;color:var(--d-ink);font-size:12px;font-weight:600;transition:transform var(--t-press) var(--e-out),border-color var(--t-press) var(--e-out)}
 .ch-btn:active{transform:translateY(1px)}
 @media (hover:hover){ .ch-btn:hover{border-color:var(--d-ink)} }
 /* 备用通道行：标签加粗、说明另起一行，与普通信息行分开 */
@@ -894,6 +898,10 @@ const PICKS = __PICKS__;
       });
       list.appendChild(row);
     });
+    if (g.items.length===0){
+      const em=document.createElement('div'); em.className='empty'; em.textContent='该分组暂无来源';
+      list.appendChild(em);
+    }
     sec.appendChild(list);
     frag.appendChild(sec);
   });
