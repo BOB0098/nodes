@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "updated": "2026-12-04 18:02",
+ "updated": "2026-12-05 05:11",
  "formats": [
   "clash",
   "singbox",
@@ -11,23 +11,23 @@
   {
    "key": "all",
    "label": "全部节点",
-   "count": 11242,
+   "count": 11368,
    "files": {
     "clash": {
      "file": "all.yaml",
-     "verified": 11242
+     "verified": 11368
     },
     "singbox": {
      "file": "all.json",
-     "verified": 11242
+     "verified": 11368
     },
     "uri": {
      "file": "all.txt",
-     "verified": 11242
+     "verified": 11368
     },
     "b64": {
      "file": "all.b64",
-     "verified": 11242
+     "verified": 11368
     }
    }
   },
@@ -57,23 +57,23 @@
   {
    "key": "verified",
    "label": "验证通过（稳定 + 本轮通过）",
-   "count": 181,
+   "count": 156,
    "files": {
     "clash": {
      "file": "verified.yaml",
-     "verified": 181
+     "verified": 156
     },
     "singbox": {
      "file": "verified.json",
-     "verified": 181
+     "verified": 156
     },
     "uri": {
      "file": "verified.txt",
-     "verified": 181
+     "verified": 156
     },
     "b64": {
      "file": "verified.b64",
-     "verified": 181
+     "verified": 156
     }
    }
   },
@@ -103,46 +103,46 @@
   {
    "key": "lowlat",
    "label": "低延迟（≤300ms）",
-   "count": 200,
+   "count": 175,
    "files": {
     "clash": {
      "file": "lowlat.yaml",
-     "verified": 200
+     "verified": 175
     },
     "singbox": {
      "file": "lowlat.json",
-     "verified": 200
+     "verified": 175
     },
     "uri": {
      "file": "lowlat.txt",
-     "verified": 200
+     "verified": 175
     },
     "b64": {
      "file": "lowlat.b64",
-     "verified": 200
+     "verified": 175
     }
    }
   },
   {
    "key": "fast",
    "label": "高速（≥1000KB/s）",
-   "count": 144,
+   "count": 113,
    "files": {
     "clash": {
      "file": "fast.yaml",
-     "verified": 144
+     "verified": 113
     },
     "singbox": {
      "file": "fast.json",
-     "verified": 144
+     "verified": 113
     },
     "uri": {
      "file": "fast.txt",
-     "verified": 144
+     "verified": 113
     },
     "b64": {
      "file": "fast.b64",
-     "verified": 144
+     "verified": 113
     }
    }
   },
@@ -195,69 +195,69 @@
   {
    "key": "jp",
    "label": "日本",
-   "count": 34,
+   "count": 22,
    "files": {
     "clash": {
      "file": "jp.yaml",
-     "verified": 34
+     "verified": 22
     },
     "singbox": {
      "file": "jp.json",
-     "verified": 34
+     "verified": 22
     },
     "uri": {
      "file": "jp.txt",
-     "verified": 34
+     "verified": 22
     },
     "b64": {
      "file": "jp.b64",
-     "verified": 34
+     "verified": 22
     }
    }
   },
   {
    "key": "sg",
    "label": "新加坡",
-   "count": 13,
+   "count": 16,
    "files": {
     "clash": {
      "file": "sg.yaml",
-     "verified": 13
+     "verified": 16
     },
     "singbox": {
      "file": "sg.json",
-     "verified": 13
+     "verified": 16
     },
     "uri": {
      "file": "sg.txt",
-     "verified": 13
+     "verified": 16
     },
     "b64": {
      "file": "sg.b64",
-     "verified": 13
+     "verified": 16
     }
    }
   },
   {
    "key": "us",
    "label": "美国",
-   "count": 113,
+   "count": 95,
    "files": {
     "clash": {
      "file": "us.yaml",
-     "verified": 113
+     "verified": 95
     },
     "singbox": {
      "file": "us.json",
-     "verified": 113
+     "verified": 95
     },
     "uri": {
      "file": "us.txt",
-     "verified": 113
+     "verified": 95
     },
     "b64": {
      "file": "us.b64",
-     "verified": 113
+     "verified": 95
     }
    }
   },
@@ -287,23 +287,23 @@
   {
    "key": "eu",
    "label": "欧洲",
-   "count": 152,
+   "count": 126,
    "files": {
     "clash": {
      "file": "eu.yaml",
-     "verified": 152
+     "verified": 126
     },
     "singbox": {
      "file": "eu.json",
-     "verified": 152
+     "verified": 126
     },
     "uri": {
      "file": "eu.txt",
-     "verified": 152
+     "verified": 126
     },
     "b64": {
      "file": "eu.b64",
-     "verified": 152
+     "verified": 126
     }
    }
   }
