@@ -1,19 +1,8 @@
 {
- "updated": "2026-12-06 04:29",
+ "updated": "2026-12-06 10:21",
  "rounds": 30,
  "sources": {
   "radarhub-clash": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 74.8,
-    "grade": "B",
-    "state": "ok",
-    "parsed": 495,
-    "unique": 6,
-    "alive_pct": 100,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 74.8,
@@ -416,20 +405,23 @@
     "rok": 61,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 79.0,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 492,
+    "unique": 6,
+    "alive_pct": 100,
+    "real_pct": 79.0,
+    "rtest": 81,
+    "rok": 64,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "radarhub-singbox": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 76.0,
-    "grade": "B",
-    "state": "ok",
-    "parsed": 495,
-    "unique": 12,
-    "alive_pct": 100,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 76.0,
@@ -832,20 +824,23 @@
     "rok": 3,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 69.0,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 485,
+    "unique": 4,
+    "alive_pct": 100,
+    "real_pct": 100.0,
+    "rtest": 4,
+    "rok": 4,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "awesome-vpn": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 86.1,
-    "grade": "A",
-    "state": "ok",
-    "parsed": 35,
-    "unique": 21,
-    "alive_pct": 100,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 86.1,
@@ -1248,20 +1243,23 @@
     "rok": 8,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 63.2,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 15,
+    "unique": 12,
+    "alive_pct": 100,
+    "real_pct": 36.4,
+    "rtest": 11,
+    "rok": 4,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "andrejewild": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 88.8,
-    "grade": "A",
-    "state": "ok",
-    "parsed": 20,
-    "unique": 18,
-    "alive_pct": 100,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 88.8,
@@ -1664,20 +1662,23 @@
     "rok": 0,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 61.2,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 20,
+    "unique": 18,
+    "alive_pct": 100,
+    "real_pct": 27.8,
+    "rtest": 18,
+    "rok": 5,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "pawdroid": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 73.0,
-    "grade": "B",
-    "state": "ok",
-    "parsed": 5,
-    "unique": 0,
-    "alive_pct": 100,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 73.0,
@@ -2080,20 +2081,23 @@
     "rok": 3,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 70.0,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 11,
+    "unique": 2,
+    "alive_pct": 100,
+    "real_pct": 100.0,
+    "rtest": 3,
+    "rok": 3,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "bzfq21": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 85.5,
-    "grade": "A",
-    "state": "ok",
-    "parsed": 337,
-    "unique": 181,
-    "alive_pct": 96,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 85.5,
@@ -2496,20 +2500,23 @@
     "rok": 20,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 64.7,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 283,
+    "unique": 159,
+    "alive_pct": 100,
+    "real_pct": 23.9,
+    "rtest": 88,
+    "rok": 21,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "ermao-clash-reachable": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 75.4,
-    "grade": "B",
-    "state": "ok",
-    "parsed": 219,
-    "unique": 0,
-    "alive_pct": 92,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 75.4,
@@ -2912,20 +2919,23 @@
     "rok": 38,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 73.7,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 284,
+    "unique": 157,
+    "alive_pct": 100,
+    "real_pct": 31.4,
+    "rtest": 86,
+    "rok": 27,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "free18": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 88.2,
-    "grade": "A",
-    "state": "ok",
-    "parsed": 176,
-    "unique": 150,
-    "alive_pct": 92,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 88.2,
@@ -3328,20 +3338,23 @@
     "rok": 18,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 66.1,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 215,
+    "unique": 164,
+    "alive_pct": 83,
+    "real_pct": 28.6,
+    "rtest": 84,
+    "rok": 24,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "anaer": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 87.0,
-    "grade": "A",
-    "state": "ok",
-    "parsed": 1770,
-    "unique": 1750,
-    "alive_pct": 67,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 87.0,
@@ -3744,20 +3757,23 @@
     "rok": 16,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 57.4,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 1770,
+    "unique": 1754,
+    "alive_pct": 67,
+    "real_pct": 5.7,
+    "rtest": 87,
+    "rok": 5,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "barabama": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 86.2,
-    "grade": "A",
-    "state": "ok",
-    "parsed": 1381,
-    "unique": 712,
-    "alive_pct": 83,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 86.2,
@@ -4160,20 +4176,23 @@
     "rok": 6,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 65.8,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 439,
+    "unique": 289,
+    "alive_pct": 92,
+    "real_pct": 20.5,
+    "rtest": 83,
+    "rok": 17,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "ermao-v2ray": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 91.7,
-    "grade": "S",
-    "state": "ok",
-    "parsed": 332,
-    "unique": 163,
-    "alive_pct": 83,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 91.7,
@@ -4576,6 +4595,20 @@
     "rok": 24,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 68.7,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 436,
+    "unique": 182,
+    "alive_pct": 100,
+    "real_pct": 20.9,
+    "rtest": 86,
+    "rok": 18,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "ermao-clash-full": [
@@ -4842,17 +4875,6 @@
    }
   ],
   "v2rayfree": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 81.0,
-    "grade": "A",
-    "state": "ok",
-    "parsed": 16,
-    "unique": 4,
-    "alive_pct": 81,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 81.0,
@@ -5255,20 +5277,23 @@
     "rok": 0,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 52.1,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 55,
+    "unique": 20,
+    "alive_pct": 96,
+    "real_pct": 14.3,
+    "rtest": 7,
+    "rok": 1,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "aliilapro": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 89.5,
-    "grade": "A",
-    "state": "ok",
-    "parsed": 4664,
-    "unique": 2439,
-    "alive_pct": 54,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 89.5,
@@ -5671,20 +5696,23 @@
     "rok": 20,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 71.6,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 5076,
+    "unique": 2654,
+    "alive_pct": 67,
+    "real_pct": 19.8,
+    "rtest": 86,
+    "rok": 17,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "matinghanbari": [
-   {
-    "ts": "2026-11-25 07:17",
-    "score": 87.3,
-    "grade": "A",
-    "state": "ok",
-    "parsed": 3884,
-    "unique": 1762,
-    "alive_pct": 54,
-    "fails_streak": 0,
-    "penalty": 0
-   },
    {
     "ts": "2026-11-25 07:37",
     "score": 87.3,
@@ -6087,6 +6115,20 @@
     "rok": 3,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 64.1,
+    "grade": "C",
+    "state": "ok",
+    "parsed": 3860,
+    "unique": 1641,
+    "alive_pct": 58,
+    "real_pct": 9.3,
+    "rtest": 86,
+    "rok": 8,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "au1rxx-clash": [
@@ -6367,6 +6409,20 @@
     "real_pct": 70.2,
     "rtest": 84,
     "rok": 59,
+    "fails_streak": 0,
+    "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 89.0,
+    "grade": "A",
+    "state": "ok",
+    "parsed": 1737,
+    "unique": 617,
+    "alive_pct": 100,
+    "real_pct": 61.6,
+    "rtest": 86,
+    "rok": 53,
     "fails_streak": 0,
     "penalty": 0
    }
@@ -6651,6 +6707,20 @@
     "rok": 48,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 80.9,
+    "grade": "A",
+    "state": "ok",
+    "parsed": 762,
+    "unique": 249,
+    "alive_pct": 100,
+    "real_pct": 61.4,
+    "rtest": 88,
+    "rok": 54,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "v2go-all": [
@@ -6931,6 +7001,20 @@
     "real_pct": 43.0,
     "rtest": 86,
     "rok": 37,
+    "fails_streak": 0,
+    "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 76.1,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 567,
+    "unique": 224,
+    "alive_pct": 100,
+    "real_pct": 46.2,
+    "rtest": 78,
+    "rok": 36,
     "fails_streak": 0,
     "penalty": 0
    }
@@ -7215,6 +7299,20 @@
     "rok": 46,
     "fails_streak": 0,
     "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 83.0,
+    "grade": "A",
+    "state": "ok",
+    "parsed": 230,
+    "unique": 105,
+    "alive_pct": 100,
+    "real_pct": 58.0,
+    "rtest": 88,
+    "rok": 51,
+    "fails_streak": 0,
+    "penalty": 0
    }
   ],
   "leilao-verified": [
@@ -7495,6 +7593,20 @@
     "real_pct": 29.8,
     "rtest": 47,
     "rok": 14,
+    "fails_streak": 0,
+    "penalty": 0
+   },
+   {
+    "ts": "2026-12-06 10:21",
+    "score": 70.1,
+    "grade": "B",
+    "state": "ok",
+    "parsed": 46,
+    "unique": 33,
+    "alive_pct": 100,
+    "real_pct": 34.0,
+    "rtest": 50,
+    "rok": 17,
     "fails_streak": 0,
     "penalty": 0
    }

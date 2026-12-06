@@ -1,34 +1,41 @@
 {
- "updated": "2026-12-06 04:29",
- "total": 597,
+ "updated": "2026-12-06 10:21",
+ "total": 649,
  "by_reason": {
-  "明文代理（流量与凭据均可被链路上任何人读取）": 145,
-  "凭据不是合法 UUID（vmess/vless 无法握手）": 360,
+  "明文代理（流量与凭据均可被链路上任何人读取）": 173,
+  "凭据不是合法 UUID（vmess/vless 无法握手）": 378,
   "不支持的协议类型": 17,
-  "条目结构异常（不是对象或字段类型不对）": 38,
-  "非公网地址（回环/私有/保留网段）": 34,
-  "缺少地址或端口": 3
+  "条目结构异常（不是对象或字段类型不对）": 43,
+  "非公网地址（回环/私有/保留网段）": 36,
+  "缺少地址或端口": 2
  },
  "sources": [
   {
    "src": "ALIILAPRO",
-   "count": 255,
+   "count": 256,
    "by_reason": {
     "条目结构异常（不是对象或字段类型不对）": 1,
-    "凭据不是合法 UUID（vmess/vless 无法握手）": 243,
+    "凭据不是合法 UUID（vmess/vless 无法握手）": 244,
     "非公网地址（回环/私有/保留网段）": 10,
     "缺少地址或端口": 1
    }
   },
   {
    "src": "v2ray-configs",
-   "count": 119,
+   "count": 141,
    "by_reason": {
-    "条目结构异常（不是对象或字段类型不对）": 27,
-    "凭据不是合法 UUID（vmess/vless 无法握手）": 87,
-    "缺少地址或端口": 1,
-    "明文代理（流量与凭据均可被链路上任何人读取）": 1,
-    "非公网地址（回环/私有/保留网段）": 3
+    "条目结构异常（不是对象或字段类型不对）": 32,
+    "凭据不是合法 UUID（vmess/vless 无法握手）": 104,
+    "非公网地址（回环/私有/保留网段）": 5
+   }
+  },
+  {
+   "src": "尔毛子·V2Ray",
+   "count": 67,
+   "by_reason": {
+    "条目结构异常（不是对象或字段类型不对）": 7,
+    "非公网地址（回环/私有/保留网段）": 10,
+    "明文代理（流量与凭据均可被链路上任何人读取）": 50
    }
   },
   {
@@ -40,19 +47,10 @@
    }
   },
   {
-   "src": "LeilaoMi·verified",
-   "count": 44,
+   "src": "尔毛子·可连Clash",
+   "count": 49,
    "by_reason": {
-    "明文代理（流量与凭据均可被链路上任何人读取）": 44
-   }
-  },
-  {
-   "src": "尔毛子·V2Ray",
-   "count": 39,
-   "by_reason": {
-    "条目结构异常（不是对象或字段类型不对）": 7,
-    "非公网地址（回环/私有/保留网段）": 10,
-    "明文代理（流量与凭据均可被链路上任何人读取）": 22
+    "明文代理（流量与凭据均可被链路上任何人读取）": 49
    }
   },
   {
@@ -65,17 +63,17 @@
    }
   },
   {
-   "src": "尔毛子·可连Clash",
-   "count": 21,
-   "by_reason": {
-    "明文代理（流量与凭据均可被链路上任何人读取）": 21
-   }
-  },
-  {
    "src": "Barabama",
    "count": 19,
    "by_reason": {
     "凭据不是合法 UUID（vmess/vless 无法握手）": 2,
+    "明文代理（流量与凭据均可被链路上任何人读取）": 17
+   }
+  },
+  {
+   "src": "LeilaoMi·verified",
+   "count": 17,
+   "by_reason": {
     "明文代理（流量与凭据均可被链路上任何人读取）": 17
    }
   },
@@ -103,13 +101,6 @@
    }
   },
   {
-   "src": "Au1rxx·免费订阅",
-   "count": 1,
-   "by_reason": {
-    "凭据不是合法 UUID（vmess/vless 无法握手）": 1
-   }
-  },
-  {
    "src": "free18",
    "count": 1,
    "by_reason": {
@@ -117,7 +108,14 @@
    }
   },
   {
-   "src": "node-sub-zixf",
+   "src": "Au1rxx·免费订阅",
+   "count": 1,
+   "by_reason": {
+    "凭据不是合法 UUID（vmess/vless 无法握手）": 1
+   }
+  },
+  {
+   "src": "FreeHarbor·verified",
    "count": 1,
    "by_reason": {
     "凭据不是合法 UUID（vmess/vless 无法握手）": 1
@@ -135,7 +133,7 @@
   {
    "kind": "node",
    "type": "http",
-   "name": "[301.8ms +/-3ms] http-172.64.69.89",
+   "name": "[318.2ms +/-1ms] http-172.64.69.89",
    "server": "172.64.69.89",
    "port": 443,
    "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
@@ -144,8 +142,17 @@
   {
    "kind": "node",
    "type": "http",
-   "name": "[383.1ms +/-9ms] http-138.199.35.198",
-   "server": "138.199.35.198",
+   "name": "[561.2ms +/-0ms] http-212.102.63.31",
+   "server": "212.102.63.31",
+   "port": 443,
+   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
+   "src": "LeilaoMi·verified"
+  },
+  {
+   "kind": "node",
+   "type": "http",
+   "name": "[524.2ms +/-3ms] http-84.17.47.148",
+   "server": "84.17.47.148",
    "port": 9002,
    "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
    "src": "LeilaoMi·verified"
@@ -153,26 +160,17 @@
   {
    "kind": "node",
    "type": "http",
-   "name": "[372.2ms +/-3ms] http-138.199.35.219",
-   "server": "138.199.35.219",
-   "port": 9002,
+   "name": "[566.5ms +/-0ms] http-149.36.50.1",
+   "server": "149.36.50.1",
+   "port": 443,
    "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
    "src": "LeilaoMi·verified"
   },
   {
    "kind": "node",
    "type": "http",
-   "name": "[398.2ms +/-2ms] http-138.199.35.212",
-   "server": "138.199.35.212",
-   "port": 9002,
-   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
-   "src": "LeilaoMi·verified"
-  },
-  {
-   "kind": "node",
-   "type": "http",
-   "name": "[405.7ms +/-3ms] http-138.199.35.211",
-   "server": "138.199.35.211",
+   "name": "[524.6ms +/-13ms] http-84.17.47.147",
+   "server": "84.17.47.147",
    "port": 9002,
    "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
    "src": "LeilaoMi·verified"
@@ -225,16 +223,16 @@
   {
    "kind": "clash",
    "type": "hysteria",
-   "name": "🇫🇷 France 40",
-   "server": "163.172.117.163",
-   "port": 36699,
+   "name": "🇫🇷 France 43",
+   "server": "62.210.28.175",
+   "port": 24667,
    "reason": "不支持的协议类型",
    "src": "radarhub"
   },
   {
    "kind": "clash",
    "type": "hysteria",
-   "name": "🇫🇷 France 41",
+   "name": "🇫🇷 France 44",
    "server": "62.210.124.132",
    "port": 24667,
    "reason": "不支持的协议类型",
@@ -243,16 +241,16 @@
   {
    "kind": "clash",
    "type": "hysteria",
-   "name": "🇺🇸 United States 124",
-   "server": "137.175.82.43",
-   "port": 20022,
+   "name": "🇫🇷 France 46",
+   "server": "163.172.117.163",
+   "port": 36699,
    "reason": "不支持的协议类型",
    "src": "radarhub"
   },
   {
    "kind": "clash",
    "type": "hysteria",
-   "name": "🇺🇸 United States 125",
+   "name": "🇺🇸 United States 118",
    "server": "137.175.82.44",
    "port": 20022,
    "reason": "不支持的协议类型",
@@ -261,8 +259,8 @@
   {
    "kind": "clash",
    "type": "hysteria",
-   "name": "🇺🇸 United States 126",
-   "server": "137.175.82.43",
+   "name": "🇺🇸 United States 119",
+   "server": "137.175.82.41",
    "port": 20022,
    "reason": "不支持的协议类型",
    "src": "radarhub"
@@ -311,51 +309,6 @@
    "port": 0,
    "reason": "条目结构异常（不是对象或字段类型不对）",
    "src": "尔毛子·V2Ray"
-  },
-  {
-   "kind": "node",
-   "type": "http",
-   "name": "US_speednode_0027",
-   "server": "172.64.69.89",
-   "port": 443,
-   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
-   "src": "尔毛子·可连Clash"
-  },
-  {
-   "kind": "node",
-   "type": "http",
-   "name": "DE_speednode_0003",
-   "server": "149.36.50.1",
-   "port": 443,
-   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
-   "src": "尔毛子·可连Clash"
-  },
-  {
-   "kind": "node",
-   "type": "http",
-   "name": "NL_speednode_0014",
-   "server": "149.36.51.129",
-   "port": 443,
-   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
-   "src": "尔毛子·可连Clash"
-  },
-  {
-   "kind": "node",
-   "type": "http",
-   "name": "BE_speednode_0001",
-   "server": "146.70.123.98",
-   "port": 443,
-   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
-   "src": "尔毛子·可连Clash"
-  },
-  {
-   "kind": "node",
-   "type": "http",
-   "name": "BR_speednode_0002",
-   "server": "152.233.16.174",
-   "port": 9443,
-   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
-   "src": "尔毛子·可连Clash"
   },
   {
    "kind": "clash",
@@ -404,12 +357,48 @@
   },
   {
    "kind": "node",
-   "type": "vmess",
-   "name": "vmess-2112139350",
-   "server": "bywxdhirqkjj8xaz.v.3dns.vip",
+   "type": "http",
+   "name": "US_speednode_0027",
+   "server": "172.64.69.89",
    "port": 443,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "Au1rxx·免费订阅"
+   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
+   "src": "尔毛子·可连Clash"
+  },
+  {
+   "kind": "node",
+   "type": "http",
+   "name": "DE_speednode_0003",
+   "server": "149.36.50.1",
+   "port": 443,
+   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
+   "src": "尔毛子·可连Clash"
+  },
+  {
+   "kind": "node",
+   "type": "http",
+   "name": "BE_speednode_0001",
+   "server": "146.70.123.98",
+   "port": 443,
+   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
+   "src": "尔毛子·可连Clash"
+  },
+  {
+   "kind": "node",
+   "type": "http",
+   "name": "FR_speednode_0007",
+   "server": "87.98.174.157",
+   "port": 6103,
+   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
+   "src": "尔毛子·可连Clash"
+  },
+  {
+   "kind": "node",
+   "type": "http",
+   "name": "GB_speednode_0008",
+   "server": "212.102.63.31",
+   "port": 443,
+   "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
+   "src": "尔毛子·可连Clash"
   },
   {
    "kind": "node",
@@ -421,130 +410,67 @@
    "src": "free18"
   },
   {
-   "kind": "singbox",
-   "type": "hysteria",
-   "name": "🇫🇷 France 40",
-   "server": "163.172.117.163",
-   "port": 36699,
-   "reason": "不支持的协议类型",
-   "src": "radarhub·singbox"
-  },
-  {
-   "kind": "singbox",
-   "type": "hysteria",
-   "name": "🇫🇷 France 41",
-   "server": "62.210.124.132",
-   "port": 24667,
-   "reason": "不支持的协议类型",
-   "src": "radarhub·singbox"
-  },
-  {
-   "kind": "singbox",
-   "type": "hysteria",
-   "name": "🇺🇸 United States 124",
-   "server": "137.175.82.43",
-   "port": 20022,
-   "reason": "不支持的协议类型",
-   "src": "radarhub·singbox"
-  },
-  {
-   "kind": "singbox",
-   "type": "hysteria",
-   "name": "🇺🇸 United States 125",
-   "server": "137.175.82.44",
-   "port": 20022,
-   "reason": "不支持的协议类型",
-   "src": "radarhub·singbox"
-  },
-  {
-   "kind": "singbox",
-   "type": "hysteria",
-   "name": "🇺🇸 United States 126",
-   "server": "137.175.82.43",
-   "port": 20022,
-   "reason": "不支持的协议类型",
-   "src": "radarhub·singbox"
-  },
-  {
-   "kind": "uri",
-   "type": "#profile-web-page-url: https",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "v2ray-configs"
-  },
-  {
-   "kind": "uri",
-   "type": "#support-url: https",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "v2ray-configs"
-  },
-  {
-   "kind": "uri",
-   "type": "ssr",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "v2ray-configs"
-  },
-  {
-   "kind": "uri",
-   "type": "ssr",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "v2ray-configs"
-  },
-  {
-   "kind": "uri",
-   "type": "ssr",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "v2ray-configs"
-  },
-  {
-   "kind": "uri",
-   "type": "#support-url: https",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "v2go"
-  },
-  {
-   "kind": "uri",
-   "type": "#profile-web-page-url: https",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "v2go"
-  },
-  {
-   "kind": "node",
-   "type": "ss",
-   "name": "v2go | 🇳🇱 NL | SS | 91",
-   "server": "",
-   "port": 0,
-   "reason": "缺少地址或端口",
-   "src": "v2go"
-  },
-  {
    "kind": "node",
    "type": "vmess",
-   "name": "v2go | 🇭🇰 HK | VMESS | 459",
-   "server": "0:0:0:0:0:ffff:8d0b:9561",
-   "port": 666,
+   "name": "vmess-2112139350",
+   "server": "bywxdhirqkjj8xaz.v.3dns.vip",
+   "port": 443,
    "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "v2go"
+   "src": "Au1rxx·免费订阅"
+  },
+  {
+   "kind": "node",
+   "type": "vless",
+   "name": "VLESS-815ms-140",
+   "server": "155.212.190.83",
+   "port": 443,
+   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
+   "src": "FreeHarbor·verified"
+  },
+  {
+   "kind": "uri",
+   "type": "#profile-web-page-url: https",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "v2ray-configs"
+  },
+  {
+   "kind": "uri",
+   "type": "#support-url: https",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "v2ray-configs"
+  },
+  {
+   "kind": "uri",
+   "type": "ssr",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "v2ray-configs"
+  },
+  {
+   "kind": "uri",
+   "type": "ssr",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "v2ray-configs"
+  },
+  {
+   "kind": "uri",
+   "type": "ssr",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "v2ray-configs"
   },
   {
    "kind": "uri",
@@ -567,7 +493,7 @@
   {
    "kind": "node",
    "type": "vmess",
-   "name": "🕒 Last Update: 2026-12-05 - 22:54 (IR-🇮🇷",
+   "name": "🕒 Last Update: 2026-12-06 - 04:24 (IR-🇮🇷",
    "server": "time.ir",
    "port": 443,
    "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
@@ -590,24 +516,6 @@
    "port": 8080,
    "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
    "src": "ALIILAPRO"
-  },
-  {
-   "kind": "node",
-   "type": "vmess",
-   "name": "HK 🇭🇰 | @Raydikalx | BB18E3",
-   "server": "47.243.92.155",
-   "port": 443,
-   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
-   "src": "node-sub-zixf"
-  },
-  {
-   "kind": "uri",
-   "type": "#support-url: https",
-   "name": "",
-   "server": "",
-   "port": 0,
-   "reason": "条目结构异常（不是对象或字段类型不对）",
-   "src": "Andrejewild"
   },
   {
    "kind": "node",
@@ -653,6 +561,96 @@
    "port": 9002,
    "reason": "明文代理（流量与凭据均可被链路上任何人读取）",
    "src": "bzfq21"
+  },
+  {
+   "kind": "singbox",
+   "type": "hysteria",
+   "name": "🇫🇷 France 43",
+   "server": "62.210.28.175",
+   "port": 24667,
+   "reason": "不支持的协议类型",
+   "src": "radarhub·singbox"
+  },
+  {
+   "kind": "singbox",
+   "type": "hysteria",
+   "name": "🇫🇷 France 44",
+   "server": "62.210.124.132",
+   "port": 24667,
+   "reason": "不支持的协议类型",
+   "src": "radarhub·singbox"
+  },
+  {
+   "kind": "singbox",
+   "type": "hysteria",
+   "name": "🇫🇷 France 46",
+   "server": "163.172.117.163",
+   "port": 36699,
+   "reason": "不支持的协议类型",
+   "src": "radarhub·singbox"
+  },
+  {
+   "kind": "singbox",
+   "type": "hysteria",
+   "name": "🇺🇸 United States 118",
+   "server": "137.175.82.44",
+   "port": 20022,
+   "reason": "不支持的协议类型",
+   "src": "radarhub·singbox"
+  },
+  {
+   "kind": "singbox",
+   "type": "hysteria",
+   "name": "🇺🇸 United States 119",
+   "server": "137.175.82.41",
+   "port": 20022,
+   "reason": "不支持的协议类型",
+   "src": "radarhub·singbox"
+  },
+  {
+   "kind": "uri",
+   "type": "#support-url: https",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "v2go"
+  },
+  {
+   "kind": "uri",
+   "type": "#profile-web-page-url: https",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "v2go"
+  },
+  {
+   "kind": "node",
+   "type": "ss",
+   "name": "v2go | 🇳🇱 NL | SS | 91",
+   "server": "",
+   "port": 0,
+   "reason": "缺少地址或端口",
+   "src": "v2go"
+  },
+  {
+   "kind": "node",
+   "type": "vmess",
+   "name": "v2go | 🇭🇰 HK | VMESS | 459",
+   "server": "0:0:0:0:0:ffff:8d0b:9561",
+   "port": 666,
+   "reason": "凭据不是合法 UUID（vmess/vless 无法握手）",
+   "src": "v2go"
+  },
+  {
+   "kind": "uri",
+   "type": "#support-url: https",
+   "name": "",
+   "server": "",
+   "port": 0,
+   "reason": "条目结构异常（不是对象或字段类型不对）",
+   "src": "Andrejewild"
   }
  ]
 }
