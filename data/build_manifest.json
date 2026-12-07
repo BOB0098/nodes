@@ -1,34 +1,34 @@
 {
   "schema_version": 2,
-  "build_id": "20261207T0456-0841dc8533",
-  "generated_at": "2026-12-07T04:57:02+08:00",
+  "build_id": "20261207T1057-9e698a17ea",
+  "generated_at": "2026-12-07T10:57:54+08:00",
   "timezone": "Asia/Shanghai (+08:00)",
-  "data_basis_ts": 1796590560,
+  "data_basis_ts": 1796612220,
   "counts": {
-    "nodes_total": 11880,
-    "dedup": 11880,
+    "nodes_total": 11889,
+    "dedup": 11889,
     "tested": 1200,
-    "real_ok": 433,
-    "real_ok_pct": 36.1,
+    "real_ok": 531,
+    "real_ok_pct": 44.2,
     "groups": {
-      "all": 11880,
+      "all": 11889,
       "best": 200,
       "verified": 200,
       "stable": 200,
       "lowlat": 200,
-      "fast": 132,
-      "hk": 19,
+      "fast": 164,
+      "hk": 20,
       "tw": 12,
-      "jp": 20,
-      "sg": 16,
-      "us": 98,
-      "kr": 4,
-      "eu": 162
+      "jp": 35,
+      "sg": 15,
+      "us": 143,
+      "kr": 6,
+      "eu": 211
     },
     "picks": {
       "stable": 200,
       "lowlat": 200,
-      "fast": 132,
+      "fast": 164,
       "best": 200,
       "verified": 200
     }
@@ -37,79 +37,79 @@
     "index_html": {
       "path": "index.html",
       "desc": "内嵌 DATA 的页面",
-      "sha256": "6c64210f041494cec6d83a20afc4d38a045b4cdbfb25091e0e83918217f84388",
-      "bytes": 619307,
-      "updated_raw": "12-07 04:31",
-      "updated_ts": 1796589060
+      "sha256": "bb53c6fdcf0790191153df33727254bba39b181e207b69b656b7d17bac71583a",
+      "bytes": 634851,
+      "updated_raw": "12-07 10:33",
+      "updated_ts": 1796610780
     },
     "nodes": {
       "path": "data/nodes.json",
       "desc": "节点库",
-      "sha256": "e9f588263e3ab63d81b61ace050ee0055d29fbcce3c5f997fcc4e0e2127f2205",
-      "bytes": 2684082,
-      "updated_raw": "12-07 04:31",
-      "updated_ts": 1796589060
+      "sha256": "2fb81c2a5cacb74484c8e041ddc9ef0f918e653619b335df476c2acf5df2422e",
+      "bytes": 2686024,
+      "updated_raw": "12-07 10:33",
+      "updated_ts": 1796610780
     },
     "nodecheck": {
       "path": "data/nodecheck.json",
       "desc": "真握手检测",
-      "sha256": "b986c82159cec2cd82a2235e65d0eda3dd8ae4c7d85073aceb2eba6e86d265fe",
-      "bytes": 173414,
-      "updated_raw": "2026-12-07 04:56",
-      "updated_ts": 1796590560
+      "sha256": "4f7bde42701f88a6cde8acb2bd59552b8b7d35a17d85f8839f571829b2c9d6d8",
+      "bytes": 187368,
+      "updated_raw": "2026-12-07 10:57",
+      "updated_ts": 1796612220
     },
     "scores": {
       "path": "data/node_scores.json",
       "desc": "源评分与标签",
-      "sha256": "1491e172f7581d914490dcb76a66b7e7eca31c38bfc1751a5b9c9981ab7f61ce",
-      "bytes": 266763,
-      "updated_raw": "2026-12-07 04:56",
-      "updated_ts": 1796590560
+      "sha256": "e0e331cb35bbe29eaeb63a4bbb36db36f52db4a1690e3673b17c35ab1ddfcc59",
+      "bytes": 273334,
+      "updated_raw": "2026-12-07 10:57",
+      "updated_ts": 1796612220
     },
     "picks": {
       "path": "data/picks.json",
       "desc": "四类优选榜单",
-      "sha256": "516f46fd3ae8e76c3b825269d427e952085f6f01bd24a8d9bc0df27b47c7c808",
-      "bytes": 262207,
-      "updated_raw": "2026-12-07 04:56",
-      "updated_ts": 1796590560
+      "sha256": "f3164b157b31bbb130c5d7235ff506faec3875387e2c68573ff41ad5dfa7204f",
+      "bytes": 271704,
+      "updated_raw": "2026-12-07 10:57",
+      "updated_ts": 1796612220
     },
     "subscriptions": {
       "path": "data/subscriptions.json",
       "desc": "多格式订阅清单",
-      "sha256": "376cf34fe33af691012ee3c3f07b953d0af442c6b8669d77ce47c76060923e5f",
-      "bytes": 5014,
-      "updated_raw": "2026-12-07 04:56",
-      "updated_ts": 1796590560
+      "sha256": "58e1fab45b4913b98258bc896437b0339197afefc43a447594561de9c4fecaf7",
+      "bytes": 5019,
+      "updated_raw": "2026-12-07 10:57",
+      "updated_ts": 1796612220
     },
     "status": {
       "path": "data/status.json",
       "desc": "源抓取状态",
-      "sha256": "fe8f68236cc15d87ef82ef821045cf682870b7adb6a9c92d475a4825cf8a64c7",
-      "bytes": 2356,
-      "updated_raw": "12-07 04:31",
-      "updated_ts": 1796589060
+      "sha256": "6c37251642c312445fcf03a52cc3610444a6cee4cea09002e8c332abf0c50a05",
+      "bytes": 2353,
+      "updated_raw": "12-07 10:33",
+      "updated_ts": 1796610780
     },
     "governance": {
       "path": "data/source_governance.json",
       "desc": "来源治理",
-      "sha256": "467c4687798ce346d84821ef05744591271806838330eda2ee517a89fc6b77c7",
-      "bytes": 316861,
-      "updated_raw": "2026-12-07 04:56",
-      "updated_ts": 1796590560
+      "sha256": "cab50f93330e4d2d9c96d01edfeffcf96e7b8a703b3202c3101e3f3a8eefac50",
+      "bytes": 323116,
+      "updated_raw": "2026-12-07 10:57",
+      "updated_ts": 1796612220
     },
     "trend": {
       "path": "data/trend.json",
       "desc": "日趋势",
-      "sha256": "64fcb049a3655e669cff2b72b023b2a585b76864d091ee252ab845aee78a1cff",
-      "bytes": 6718,
-      "updated_raw": "2026-12-07 04:56",
-      "updated_ts": 1796590560
+      "sha256": "b7f6b4eed499f57713d49197f234da1877f86f99d43360f1429eddd5c51bdeb2",
+      "bytes": 9586,
+      "updated_raw": "2026-12-07 10:57",
+      "updated_ts": 1796612220
     }
   },
   "pipeline": {
-    "run_id": "47698062768",
-    "started_at": "2026-12-07T04:30:43+08:00",
+    "run_id": "47736390786",
+    "started_at": "2026-12-07T10:33:39+08:00",
     "stages_ok": [
       "collect",
       "detect",
