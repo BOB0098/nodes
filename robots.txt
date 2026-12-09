@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bob0098.github.io/nodes/sitemap.xml
